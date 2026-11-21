@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus magique
 @namespace      glime32.stylus-magique
-@version        1.2.12
+@version        1.2.13
 @description    Noir OLED, violet et bleu, titres en Gloock : le style du Nouvel onglet sur plus de 250 sites
 @author         glime32
 @license        MIT
@@ -921,6 +921,13 @@ html body article button[aria-controls^="contextMenu-"][aria-expanded="true"] * 
   }
   html body [data-testid="web-vertical"]:not(:has(section[data-testid="sidebar"] li > *, section[data-testid="sidebar"] > :not(ol))) section[data-testid="mainline"] {
     width: min(712px, calc(100vw - 84px)) !important;
+  }
+}
+/* Téléphone : résultats en pleine largeur, barre des filtres sans marge en plus. */
+@media (max-width: 700px) {
+  html body [data-testid="web-vertical"] nav { padding: 0 !important; }
+  html body [data-testid="web-vertical"]:not(:has(section[data-testid="sidebar"] li > *, section[data-testid="sidebar"] > :not(ol))) section[data-testid="mainline"] {
+    width: 100% !important;
   }
 }
 }
