@@ -3,6 +3,12 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus téléphone 2.0.6 · Résultats de DuckDuckGo · 22 novembre 2026
+
+Corrigé :
+- DuckDuckGo sur le téléphone : les résultats prennent toute la largeur de l'écran, avec la marge normale (ils étaient serrés dans les trois quarts de l'écran, avec un grand vide à droite).
+- DuckDuckGo sur le téléphone : plus de grand vide entre la ligne « France / Date » et le premier résultat.
+
 ## 1.2.12, Stylus étude 1.1.10 et Stylus téléphone 2.0.5 · Bouton CAS de Moodle · 20 novembre 2026
 
 Changé :
