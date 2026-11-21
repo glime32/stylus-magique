@@ -3,6 +3,11 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## 1.2.13, Stylus étude 1.1.11 et Stylus téléphone 2.0.7 · DuckDuckGo sur téléphone, dans les trois styles · 22 novembre 2026
+
+Corrigé :
+- La correction de la 2.0.6 (résultats de DuckDuckGo en pleine largeur, sans grand vide sous « France / Date ») est maintenant dans Stylus magique, donc aussi dans Stylus étude et Stylus téléphone : elle marche quel que soit le style allumé sur le téléphone. Elle ne touche que les écrans de moins de 700 px.
+
 ## Stylus téléphone 2.0.6 · Résultats de DuckDuckGo · 22 novembre 2026
 
 Corrigé :

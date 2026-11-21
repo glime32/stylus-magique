@@ -4,7 +4,7 @@
     python3 tools/telephone.py        (après tools/etude.py)
 
 Stylus étude sans le bloc qui habille les pages de Stylus (fait pour l'interface du PC,
-illisible sur celle du téléphone), plus un flash violet transparent au toucher et les résultats de DuckDuckGo en pleine largeur.
+illisible sur celle du téléphone), plus un flash violet transparent au toucher.
 """
 
 import re
@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from etude import CIBLE as ETUDE, lire  # noqa: E402
 
 CIBLE = ETUDE.parent / "stylus-telephone.user.css"
-VERSION = "2.0.6"
+VERSION = "2.0.7"
 
 ENTETE = f"""/* ==UserStyle==
 @name           Stylus téléphone
@@ -39,15 +39,6 @@ TOUCHER = """
 html, html * { -webkit-tap-highlight-color: color-mix(in srgb, var(--sm-violet-vif, #d980ff) 30%, transparent) !important; }
 }
 
-/*@@ telephone duckduckgo @@*/
-@-moz-document domain("duckduckgo.com") {
-@media (max-width: 700px) {
-  html body [data-testid="web-vertical"] nav { padding: 0 !important; }
-  html body [data-testid="web-vertical"]:not(:has(section[data-testid="sidebar"] li > *, section[data-testid="sidebar"] > :not(ol))) section[data-testid="mainline"] {
-    width: 100% !important;
-  }
-}
-}
 """
 
 

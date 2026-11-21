@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus téléphone
 @namespace      glime32.stylus-telephone
-@version        2.0.6
+@version        2.0.7
 @description    Stylus étude pour le Galaxy A54 (Titanium) : à installer seul, sans Magique ni Étude
 @author         glime32
 @license        MIT
@@ -757,6 +757,12 @@ html body article button[aria-controls^="contextMenu-"][aria-expanded="true"] * 
   }
   html body [data-testid="web-vertical"]:not(:has(section[data-testid="sidebar"] li > *, section[data-testid="sidebar"] > :not(ol))) section[data-testid="mainline"] {
     width: min(712px, calc(100vw - 84px)) !important;
+  }
+}
+@media (max-width: 700px) {
+  html body [data-testid="web-vertical"] nav { padding: 0 !important; }
+  html body [data-testid="web-vertical"]:not(:has(section[data-testid="sidebar"] li > *, section[data-testid="sidebar"] > :not(ol))) section[data-testid="mainline"] {
+    width: 100% !important;
   }
 }
 }
@@ -4459,12 +4465,3 @@ div.body { font-size: 110% !important; }
 html, html * { -webkit-tap-highlight-color: color-mix(in srgb, var(--sm-violet-vif, #d980ff) 30%, transparent) !important; }
 }
 
-/*@@ telephone duckduckgo @@*/
-@-moz-document domain("duckduckgo.com") {
-@media (max-width: 700px) {
-  html body [data-testid="web-vertical"] nav { padding: 0 !important; }
-  html body [data-testid="web-vertical"]:not(:has(section[data-testid="sidebar"] li > *, section[data-testid="sidebar"] > :not(ol))) section[data-testid="mainline"] {
-    width: 100% !important;
-  }
-}
-}
