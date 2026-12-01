@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus magique
 @namespace      glime32.stylus-magique
-@version        1.2.15
+@version        1.2.16
 @description    Noir OLED, violet et bleu, titres en Gloock : le style du Nouvel onglet sur plus de 250 sites
 @author         glime32
 @license        MIT
@@ -2237,6 +2237,7 @@ html[data-bs-theme="dark"] {
 @-moz-document domain("chess.com") {
 :root, .dark-mode {
     --color-bg-opaque: #000000 !important; --globalOverlayBackground: #000000 !important;
+    --color-bg-primary: #000000 !important; --color-bg-opaque-lighter: #000000 !important;
     --theme-background-image: none !important; --theme-background-layers: none !important;
     color-scheme: dark !important;
   }
@@ -2249,7 +2250,7 @@ html[data-bs-theme="dark"] {
   }
   .cc-bg-primary:hover { background-image: linear-gradient(#ff3b3b 0%, #ff3b3b 100%) !important; }
   .cc-button-primary { box-shadow: inset 0 0.1rem 0 0 rgba(255, 255, 255, 0.2), 0 0.25rem 0 0 var(--sm-violet-moyen) !important; }
-  .sidebar-container { background-color: #000000 !important; border-right: 1px solid var(--sm-ligne) !important; }
+  .sidebar-container { background: #000000 !important; border-right: 1px solid var(--sm-ligne) !important; }
 }
 /* ===== Gemini (complète ton style Gemini : barre de gauche et zone de saisie) ===== */
 @-moz-document domain("gemini.google.com") {

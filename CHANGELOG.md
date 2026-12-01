@@ -3,6 +3,11 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## 1.2.16, Stylus étude 1.1.14 et Stylus téléphone 2.0.10 · chess.com · 2 décembre 2026
+
+Corrigé :
+- chess.com : le menu de gauche ouvert dans une fenêtre étroite (avec le ✕) était gris-brun (#2b2826), comme les fenêtres de chess.com qui reprennent sa couleur de fond. Ils sont maintenant noirs.
+
 ## 1.2.15, Stylus étude 1.1.13 et Stylus téléphone 2.0.9 · Prose · 1er décembre 2026
 
 Corrigé :
