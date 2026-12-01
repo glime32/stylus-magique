@@ -3,6 +3,11 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## 1.2.15, Stylus étude 1.1.13 et Stylus téléphone 2.0.9 · Prose · 1er décembre 2026
+
+Corrigé :
+- Prose (emploi du temps) : la carte d'un cours sur laquelle on clique ne devient plus vide. Prose réécrit sa couleur de fond sous une autre forme au clic, et le style la prenait pour une carte colorée : texte noir sur fond noir.
+
 ## Stylus étude 1.1.12, 1.2.14 et Stylus téléphone 2.0.8 · Console Claude · 1er décembre 2026
 
 Corrigé :
