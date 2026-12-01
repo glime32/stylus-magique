@@ -3,6 +3,11 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus étude 1.1.12, 1.2.14 et Stylus téléphone 2.0.8 · Console Claude · 1er décembre 2026
+
+Corrigé :
+- La Console Claude (platform.claude.com) n'était pas habillée : fond gris, cartes grises, bouton blanc. Elle reçoit maintenant le même thème que claude.ai, avec qui elle partage ses couleurs : fond noir, bordures discrètes, bouton principal violet.
+
 ## 1.2.13, Stylus étude 1.1.11 et Stylus téléphone 2.0.7 · DuckDuckGo sur téléphone, dans les trois styles · 22 novembre 2026
 
 Corrigé :
