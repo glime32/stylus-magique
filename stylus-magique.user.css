@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus magique
 @namespace      glime32.stylus-magique
-@version        1.2.18
+@version        1.2.19
 @description    Noir OLED, violet et bleu, titres en Gloock : le style du Nouvel onglet sur plus de 250 sites
 @author         glime32
 @license        MIT
@@ -2416,6 +2416,91 @@ html:root .masthead .logo-container img:not(#z#z){filter:invert(1) hue-rotate(18
 @-moz-document domain("code.claude.com") {
 html.dark{--background-dark:0 0 0!important}
 html.dark,html.dark body{background-color:#000!important}
+}
+/* ===== learn-ocaml (exercices OCaml de la fac) ===== */
+@-moz-document domain("learn-ocaml.app.dptinfo-fds.umontpellier.fr") {
+:root{color-scheme:dark!important}
+html body{background:#000!important;color:var(--sm-texte)!important}
+#learnocaml-main-toolbar,#learnocaml-exo-toolbar{background:#000!important;border-bottom:2px solid var(--sm-ligne)!important}
+#learnocaml-exo-toolbar::before,#learnocaml-exo-tab-buttons>button::after,#learnocaml-exo-prelude>h1::after,#learnocaml-exo-tab-text>h1::after,#learnocaml-exo-tab-meta>h1::after,.buttons::after,#learnocaml-exo-tab-toplevel::after,#learnocaml-main-lesson>.navigation::after,#learnocaml-main-tutorial>.navigation::after,#learnocaml-main-tutorial>.toplevel-pane>.toplevel-output::after,.toplevel-pane>div.toplevel-input::before{background:none!important}
+#learnocaml-exo-toolbar>button>*,#learnocaml-exo-toolbar a{color:var(--sm-texte)!important}
+#learnocaml-main-panel{background:#000!important;border-right:2px solid var(--sm-ligne)!important}
+#learnocaml-main-panel>hr.line::after{background:var(--sm-ligne)!important;box-shadow:none!important}
+#learnocaml-sync-buttons>button,#learnocaml-tab-buttons-container>button{background:var(--sm-bouton-fond)!important;border:2px solid var(--sm-bouton-bord)!important;box-shadow:none!important;color:var(--sm-titre)!important}
+#learnocaml-sync-buttons>button *{color:inherit!important}
+#learnocaml-tab-buttons-container>button.active{background:var(--sm-actif-fond)!important;border-color:var(--sm-lien)!important}
+#learnocaml-nickname{background:transparent!important;border:2px solid var(--sm-champ-bord)!important;box-shadow:none!important;color:var(--sm-titre)!important}
+#learnocaml-version{color:var(--sm-pale)!important}
+#learnocaml-hide-panel,#learnocaml-show-panel{background:var(--sm-surface)!important;border-color:var(--sm-ligne)!important;color:var(--sm-texte)!important;box-shadow:none!important}
+#learnocaml-main-content>.placeholder{background:#000!important}
+:is(#learnocaml-main-exercise-list,.learnocaml-exo-meta-category)>.pack{background:#000!important;border-bottom:2px solid var(--sm-ligne)!important;color:var(--sm-titre)!important}
+:is(#learnocaml-main-exercise-list,.learnocaml-exo-meta-category)>.exercise,.learnocaml-exo-meta-category~.exercise{background:#000!important;border-color:var(--sm-ligne)!important;color:var(--sm-texte)!important}
+:is(#learnocaml-main-exercise-list,.learnocaml-exo-meta-category)>.exercise h1{color:var(--sm-titre)!important}
+:is(#learnocaml-main-exercise-list,.learnocaml-exo-meta-category)>.exercise :is(.descr,.length){color:var(--sm-texte)!important}
+:is(#learnocaml-main-exercise-list,.learnocaml-exo-meta-category)>.exercise .score{color:var(--sm-pale)!important}
+:is(#learnocaml-main-exercise-list,.learnocaml-exo-meta-category)>.exercise .stats{background:var(--sm-surface)!important;border-left:2px solid var(--sm-ligne)!important}
+:is(#learnocaml-main-exercise-list,.learnocaml-exo-meta-category)>.exercise:hover::after,.learnocaml-exo-meta-category~.exercise:hover::after{background:var(--sm-survol)!important}
+.learnocaml-exo-meta-category-title{background:var(--sm-surface)!important;color:var(--sm-titre)!important}
+.loading-layer{background:rgb(0 0 0/.9)!important}
+div.dialog-overlay>div code{background:var(--sm-surface)!important;border-color:var(--sm-ligne)!important}
+#learnocaml-exo-tab-buttons>button{background:#000!important;border-color:var(--sm-ligne)!important;color:var(--sm-pale)!important}
+#learnocaml-exo-tab-buttons>button.front-tab{background:var(--sm-violet-fonce)!important;color:var(--sm-titre)!important;box-shadow:inset 0 -2px 0 var(--sm-lien)!important}
+#learnocaml-exo-tab-buttons>button:is(.success,.failure,.partial){color:#fff!important}
+#learnocaml-exo-tab-buttons>#learnocaml-exo-button-report.success{background:#0d5c1e!important}
+#learnocaml-exo-tab-buttons>#learnocaml-exo-button-report.failure{background:var(--sm-rouge-fonce)!important}
+#learnocaml-exo-tab-buttons>#learnocaml-exo-button-report.partial{background:#7a4a00!important}
+#learnocaml-exo-tabs>*,#learnocaml-exo-tab-toplevel{background:#000!important;border-left:2px solid var(--sm-ligne)!important}
+#learnocaml-exo-prelude{border-color:var(--sm-ligne)!important}
+:is(#learnocaml-exo-prelude,#learnocaml-exo-tab-text,#learnocaml-exo-tab-meta)>h1{background:#000!important;border-bottom:2px solid var(--sm-ligne)!important;color:var(--sm-titre)!important}
+:is(#learnocaml-exo-prelude,#learnocaml-exo-tab-text)>h1>button{background:var(--sm-bouton-fond)!important;border-color:var(--sm-bouton-bord)!important;color:var(--sm-texte)!important}
+#learnocaml-exo-tab-meta>h1::before{background:var(--sm-ligne)!important}
+#learnocaml-exo-tab-editor>.pane{background:#000!important;color:var(--sm-texte)!important}
+#learnocaml-exo-editor-pane :is(.ace_gutter,.ace_scroller,.ace_content){background-color:#000!important}
+#learnocaml-exo-editor-pane .ace_gutter{background-image:none!important;border-right:2px solid var(--sm-ligne)!important;color:color-mix(in srgb,var(--sm-texte) 45%,#000)!important}
+#learnocaml-exo-editor-pane .ace_gutter-active-line{background-image:none!important;background-color:var(--sm-survol)!important;color:var(--sm-texte)!important}
+#learnocaml-exo-editor-pane .ace_gutter-cell.ace_error{color:#fff!important}
+#learnocaml-exo-editor-pane .ace_active-line{background:var(--sm-survol)!important}
+#learnocaml-exo-editor-pane :is(.ace_selection,.ace_selected-word){background:color-mix(in srgb,var(--sm-lien) 32%,#000)!important}
+#learnocaml-exo-editor-pane .ace_cursor{border-left:.55em solid var(--sm-rouge)!important;opacity:.75!important;animation:none!important;visibility:visible!important}
+#learnocaml-exo-editor-pane .ace_hidden-cursors .ace_cursor{opacity:0!important}
+#learnocaml-exo-editor-pane .ace_print-margin{background:var(--sm-ligne)!important}
+button[disabled]::before{background:rgb(0 0 0/.55)!important}
+.buttons{background:#000!important;border-color:var(--sm-ligne)!important;color:var(--sm-texte)!important}
+.buttons>button{background:#000!important;border-color:var(--sm-ligne)!important;color:var(--sm-texte)!important}
+.buttons>button *{color:var(--sm-texte)!important}
+.buttons>button img{filter:none!important}
+#learnocaml-exo-editor-toolbar>button:last-of-type{background:var(--sm-violet)!important;color:#fff!important}
+#learnocaml-exo-editor-toolbar>button:last-of-type *{color:inherit!important}
+.dropup_content{background:var(--sm-fenetre-fond)!important;border:2px solid var(--sm-bouton-bord)!important;box-shadow:none!important}
+.dropup_content li:hover{background:var(--sm-survol)!important}
+button:hover:not([disabled])::after{background:var(--sm-survol)!important;opacity:.6}
+.toplevel-pane>div.toplevel-output{background:#000!important}
+.toplevel-pane :is(pre.toplevel-code,pre.toplevel-answer,pre.toplevel-output,.toplevel-html-block),#learnocaml-exo-prelude>pre.toplevel-code{background:var(--sm-code-fond)!important;border-color:var(--sm-ligne)!important;color:var(--sm-texte)!important}
+.toplevel-pane pre.toplevel-output .stdout{color:var(--sm-texte)!important}
+.toplevel-pane>div.toplevel-output .old::before{background:rgb(0 0 0/.45)!important}
+.toplevel-pane hr{background:none!important;border-color:var(--sm-ligne)!important}
+.toplevel-pane>div.toplevel-input{background:var(--sm-champ-fond)!important;border:2px solid var(--sm-champ-bord)!important;box-shadow:none!important}
+.toplevel-pane>div.toplevel-input:not(.disabled):hover{background:var(--sm-survol)!important}
+.toplevel-pane>div.toplevel-input>textarea{color:var(--sm-texte)!important}
+.toplevel-pane>div.dialog-container>div.dialog{border-color:var(--sm-bouton-bord)!important;box-shadow:none!important}
+.toplevel-pane>div.dialog-container>div.dialog>*{background:var(--sm-fenetre-fond)!important;color:var(--sm-texte)!important}
+.toplevel-pane>div.dialog-container>div.dialog>:is(h1:first-child,.buttons:last-child){background:#000!important;border-color:var(--sm-ligne)!important;color:var(--sm-titre)!important}
+:is(#learnocaml-main-lesson,#learnocaml-main-tutorial)>.navigation{background:#000!important;border-color:var(--sm-ligne)!important}
+:is(#learnocaml-main-lesson,#learnocaml-main-tutorial)>.navigation>:is(button>*,select){color:var(--sm-texte)!important}
+#learnocaml-main-lesson>.toplevel-pane>.toplevel-output>.toplevel-html-block>h3,#learnocaml-main-tutorial>.step-pane>h3{background:var(--sm-surface)!important;border-color:var(--sm-ligne)!important;color:var(--sm-titre)!important}
+#learnocaml-main-tutorial>.step-pane :is(pre,code).runnable{background:var(--sm-code-fond)!important;color:var(--sm-texte)!important}
+#learnocaml-main-tutorial>.step-pane :is(pre,code).runnable:hover{background:var(--sm-survol)!important}
+body:not(:has(#learnocaml-exo-toolbar,#learnocaml-main-toolbar)){background:#000!important;color:var(--sm-texte)!important}
+body:not(:has(#learnocaml-exo-toolbar,#learnocaml-main-toolbar)) :is(p>code,pre,h2){background:var(--sm-code-fond)!important;color:var(--sm-texte)!important}
+body:not(:has(#learnocaml-exo-toolbar,#learnocaml-main-toolbar)) h2{color:var(--sm-titre)!important;border-bottom:2px solid var(--sm-ligne)!important}
+#report :is(.text,.report,.title,.main){color:var(--sm-texte)!important}
+#report .output-block{background:var(--sm-code-fond)!important;border-color:var(--sm-ligne)!important}
+#report .success>.text{background:color-mix(in srgb,#00aa00 14%,#000)!important}
+#report .failure>.text{background:color-mix(in srgb,#bb0000 18%,#000)!important}
+#report .warning>.text{background:color-mix(in srgb,#ee8800 14%,#000)!important}
+#report .informative>.text{background:var(--sm-surface)!important}
+#report .important>.text{background:color-mix(in srgb,var(--sm-lien) 12%,#000)!important}
+#report :is(.success,.failure,.warning)>.title,#report :is(.success,.failure,.warning)>.title span{color:#fff!important}
 }
 /* ===== Modrinth ===== */
 @-moz-document domain("modrinth.com") {
