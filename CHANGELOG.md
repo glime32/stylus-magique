@@ -3,6 +3,12 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## 1.2.19, Stylus étude 1.1.17 et Stylus téléphone 2.0.13 · learn-ocaml · 2 décembre 2026
+
+Ajouté :
+- learn-ocaml (exercices OCaml de la fac) : toute la page passe au noir du style, liste des exercices, barre d'outils, onglets Exercice / Toplevel / Rapport / Détails, énoncé, prélude, toplevel et rapport de note. Seul « Exécuter le code » est violet. L'onglet ouvert a un trait de la couleur des liens. Le curseur de l'éditeur est un bloc rouge fixe, sans clignotement.
+- Stylus étude : le code prend des couleurs douces (choix SE1a). Mots-clés lavande, nombres sable, textes entre guillemets vert-gris, commentaires gris en italique, noms en gris clair.
+
 ## 1.2.18, Stylus étude 1.1.16 et Stylus téléphone 2.0.12 · cinq sites de plus · 2 décembre 2026
 
 Ajouté :

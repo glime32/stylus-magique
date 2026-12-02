@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus étude
 @namespace      glime32.stylus-etude
-@version        1.1.16
+@version        1.1.17
 @description    Noir OLED au calme pour travailler : texte gris clair, liens lavande, rien ne bouge, images adoucies, sur les mêmes sites que Stylus magique
 @author         glime32
 @license        MIT
@@ -130,4 +130,15 @@ div.body { font-size: 110% !important; }
 @-moz-document domain("ocaml.org") {
 .dark [class*="dark:bg-dark-white"]:not(#z) { filter: brightness(.7); }
 .dark [class*="dark:bg-dark-white"] img:not(#z) { filter: none; }
+}
+
+/*@@ etude-learn-ocaml @@*/
+@-moz-document domain("learn-ocaml.app.dptinfo-fds.umontpellier.fr") {
+:is(#learnocaml-exo-editor-pane .ace_keyword, :is(.toplevel-code, .toplevel-answer) .keyword) { color: var(--sm-lien) !important; font-weight: 400 !important; }
+:is(#learnocaml-exo-editor-pane .ace_constant, :is(.toplevel-code, .toplevel-answer) .constant) { color: #d8c49a !important; }
+:is(#learnocaml-exo-editor-pane .ace_string, :is(.toplevel-code, .toplevel-answer) .string) { color: #a8c49a !important; }
+:is(#learnocaml-exo-editor-pane .ace_comment, :is(.toplevel-code, .toplevel-answer) .comment) { color: var(--sm-pale) !important; font-style: italic !important; }
+:is(#learnocaml-exo-editor-pane, .toplevel-code, .toplevel-answer) :is(.ace_variable, .ace_function, .ace_type, .ace_meta, .variable, .function, .type, .meta) { color: var(--sm-titre) !important; }
+:is(#learnocaml-exo-editor-pane, .toplevel-code, .toplevel-answer) :is(.ace_operator, .ace_text, .operator, .text) { color: var(--sm-texte) !important; }
+#learnocaml-exo-editor-pane .ace_cursor { border-left-color: var(--sm-rouge) !important; }
 }
