@@ -3,6 +3,11 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus étude 1.1.19 et Stylus téléphone 2.0.15 · une accolade en trop · 2 décembre 2026
+
+Corrigé :
+- Une accolade fermante en trop depuis Stylus étude 1.1.0 (fin de la section des animations) faisait sauter, dans Stylus, la première règle propre à Étude sur chaque site. Sur YouTube, la colonne de droite et les Shorts restaient visibles. Sur Wikipédia, les docs Python, Moodle et Stack Overflow, le confort de lecture ne s'appliquait pas en entier. Sur ocaml.org, les plaques des logos n'étaient pas adoucies. Sur learn-ocaml, les mots-clés restaient orange. Tout s'applique maintenant.
+
 ## 1.2.20, Stylus étude 1.1.18 et Stylus téléphone 2.0.14 · learn-ocaml, deux corrections · 2 décembre 2026
 
 Corrigé :

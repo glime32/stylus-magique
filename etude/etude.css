@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus étude
 @namespace      glime32.stylus-etude
-@version        1.1.18
+@version        1.1.19
 @description    Noir OLED au calme pour travailler : texte gris clair, liens lavande, rien ne bouge, images adoucies, sur les mêmes sites que Stylus magique
 @author         glime32
 @license        MIT
@@ -74,7 +74,6 @@
   :is([class*=spin i], [class*=circular i], [role=progressbar], tp-yt-paper-spinner, tp-yt-paper-spinner-lite, mat-spinner, mat-progress-spinner, mat-progress-bar) > * > *,
   :is([class*=spin i], [class*=circular i], [role=progressbar])::before,
   :is([class*=spin i], [class*=circular i], [role=progressbar])::after { animation-iteration-count: infinite !important; }
-}
 }
 }
 
