@@ -3,6 +3,11 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## 1.2.17, Stylus étude 1.1.15 et Stylus téléphone 2.0.11 · claude.ai · 2 décembre 2026
+
+Changé :
+- claude.ai : les avis au-dessus de la case de saisie (« Vous avez utilisé 94 % de votre limite hebdomadaire. ») tiennent sur une ligne fine en petit texte gris, sans cadre ni bouton « Obtenir plus d'utilisation ». La croix reste toujours visible, avec une zone de clic de 44 px.
+
 ## 1.2.16, Stylus étude 1.1.14 et Stylus téléphone 2.0.10 · chess.com · 2 décembre 2026
 
 Corrigé :
