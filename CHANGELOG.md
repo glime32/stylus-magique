@@ -3,6 +3,12 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## 1.2.21, Stylus étude 1.1.20 et Stylus téléphone 2.0.16 · barre de Keep noire · 2 décembre 2026
+
+Corrigé :
+- Keep : la barre du haut et le champ de recherche étaient redevenus gris. Google a renommé les classes de sa barre (gb_Ta devenu gb_Za, gb_Rd devenu gb_4d). Le style passe maintenant par l'identifiant fixe de la barre (header#gb), qui ne change pas : barre noire, recherche noire bordée de violet.
+- Même correction pour la barre Google de Gmail, Drive, Docs, Agenda, Google Actualités et des autres sites Google.
+
 ## Stylus étude 1.1.19 et Stylus téléphone 2.0.15 · une accolade en trop · 2 décembre 2026
 
 Corrigé :
