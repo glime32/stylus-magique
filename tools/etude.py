@@ -421,6 +421,22 @@ def releve(texte):
                 note(f"jeton absent {j}", d)
         if d.parent is None or d.parent.tete.startswith("@-moz"):
             note("déclaration hors règle", d)
+    prof, i = 0, 0
+    while i < len(texte):
+        j = saut(texte, i)
+        if j is not None:
+            i = j
+            continue
+        if texte[i] == "{":
+            prof += 1
+        elif texte[i] == "}":
+            prof -= 1
+            if prof < 0:
+                compte.setdefault("accolade en trop (Stylus saute la règle suivante)", []).append(bisect(lignes, i))
+                prof = 0
+        i += 1
+    if prof:
+        compte.setdefault(f"{prof} accolade(s) jamais fermée(s)", []).append(len(lignes))
     for quoi, ou in sorted(compte.items()):
         print(f"{len(ou):4}  {quoi} : lignes {', '.join(map(str, ou[:12]))}{' …' if len(ou) > 12 else ''}")
     print(f"{len(texte) // 1024} Ko, {texte.count('@-moz-document')} blocs @-moz-document")
