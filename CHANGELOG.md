@@ -3,6 +3,13 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## 1.2.18, Stylus étude 1.1.16 et Stylus téléphone 2.0.12 · cinq sites de plus · 2 décembre 2026
+
+Ajouté :
+- Météo-France, Lycamobile et la page d'état de Claude (status.claude.com) n'avaient pas de mode sombre : ils passent au noir comme les autres sites sans mode sombre. Sur status.claude.com, le logo (texte sombre) est inversé pour rester lisible.
+- ocaml.org : fond noir pur au lieu de gris foncé, cartes et champ de recherche aux couleurs du style, bouton principal violet, liens dans la couleur des liens. Dans Stylus étude, les plaques blanches des logos sont adoucies comme les images.
+- Documentation de Claude Code (code.claude.com) : fond noir pur au lieu de presque noir.
+
 ## 1.2.17, Stylus étude 1.1.15 et Stylus téléphone 2.0.11 · claude.ai · 2 décembre 2026
 
 Changé :

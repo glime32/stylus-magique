@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus magique
 @namespace      glime32.stylus-magique
-@version        1.2.17
+@version        1.2.18
 @description    Noir OLED, violet et bleu, titres en Gloock : le style du Nouvel onglet sur plus de 250 sites
 @author         glime32
 @license        MIT
@@ -114,7 +114,8 @@ html:has(> body > pre:first-child[style]) > body > pre { color: var(--sm-texte) 
   domain("support.google.com"), domain("takeout.google.com"), domain("passwords.google.com"), domain("wallet.google.com"), domain("pay.google.com"), domain("myadcenter.google.com"),
   domain("adssettings.google.com"), domain("labs.google"), domain("artsandculture.google.com"), domain("developers.google.com"), domain("search.google.com"), domain("workspace.google.com"),
   domain("analytics.google.com"), domain("lookerstudio.google.com"), domain("about.google"), domain("blog.google"), domain("safety.google"),
-  domain("duck.ai"), domain("supercell.com"), domain("uniqlo.com"), domain("samsung.com"), domain("pagesjaunes.fr") {
+  domain("duck.ai"), domain("supercell.com"), domain("uniqlo.com"), domain("samsung.com"), domain("pagesjaunes.fr"), domain("meteofrance.com"),
+  domain("status.claude.com"), domain("lycamobile.fr") {
 html:root{color-scheme:dark!important;filter:none!important;background:#000!important}
 html:root :is(img,video,picture,canvas,iframe,svg image,embed,object,[style*="background-image"],[style*="background-image"] *):not(#z#z){filter:none!important}
 html body{background:#000!important;color:var(--sm-texte)!important}
@@ -2397,6 +2398,25 @@ html, body, div.related, div.sphinxsidebar, div.document, div.documentwrapper, d
 }
 /* ===== AliExpress (couleurs inversées, photos intactes) ===== */
 /* ===== Amazon (couleurs inversées, barre du haut et pied de page d'origine) ===== */
+/* ===== ocaml.org ===== */
+@-moz-document domain("ocaml.org") {
+html:has(body.dark),body.dark,.dark :is(main,header,footer,[class*="dark:bg-dark-background"]){background-color:#000!important}
+.dark [class*="dark:bg-dark-card"]:not(input,textarea){background-color:var(--sm-surface)!important}
+.dark :is(input,textarea){background-color:var(--sm-champ-fond)!important;border:2px solid var(--sm-champ-bord)!important;color:var(--sm-texte)!important}
+.dark [class*="bg-code-background"]{background-color:var(--sm-surface)!important;border:2px solid var(--sm-ligne)!important}
+.dark a[class*="text-primary"]{color:var(--sm-lien)!important}
+.dark :is(a,button):is([class~="bg-primary"],[class~="dark:bg-dark-primary"],.btn:is(.btn-lg,.btn-md):not(.btn-ghost)){background-color:var(--sm-violet)!important;border-color:var(--sm-violet)!important;color:#fff!important}
+.dark :is(a,button)[class*="border-primary"]{border-color:var(--sm-bouton-bord)!important;color:var(--sm-titre)!important}
+}
+/* ===== Statut de Claude : logo en texte sombre ===== */
+@-moz-document domain("status.claude.com") {
+html:root .masthead .logo-container img:not(#z#z){filter:invert(1) hue-rotate(180deg)!important}
+}
+/* ===== Documentation de Claude Code (Mintlify) ===== */
+@-moz-document domain("code.claude.com") {
+html.dark{--background-dark:0 0 0!important}
+html.dark,html.dark body{background-color:#000!important}
+}
 /* ===== Modrinth ===== */
 @-moz-document domain("modrinth.com") {
 :is(html.dark-mode, html.oled-mode, html.dark-mode body, html.oled-mode body) {

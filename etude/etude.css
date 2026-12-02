@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus étude
 @namespace      glime32.stylus-etude
-@version        1.1.15
+@version        1.1.16
 @description    Noir OLED au calme pour travailler : texte gris clair, liens lavande, rien ne bouge, images adoucies, sur les mêmes sites que Stylus magique
 @author         glime32
 @license        MIT
@@ -124,4 +124,10 @@ div.body { font-size: 110% !important; }
 @-moz-document domain("stackoverflow.com"), domain("stackexchange.com"), domain("superuser.com"), domain("askubuntu.com"), domain("serverfault.com"), domain("mathoverflow.net") {
 .s-prose > :is(p, ul, ol, blockquote, h1, h2, h3, h4) { max-width: 80ch; }
 .s-prose :is(p, li):not(table *) { line-height: 1.7 !important; }
+}
+
+/*@@ etude-ocaml @@*/
+@-moz-document domain("ocaml.org") {
+.dark [class*="dark:bg-dark-white"]:not(#z) { filter: brightness(.7); }
+.dark [class*="dark:bg-dark-white"] img:not(#z) { filter: none; }
 }
