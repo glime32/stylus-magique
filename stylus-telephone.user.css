@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus téléphone
 @namespace      glime32.stylus-telephone
-@version        2.0.11
+@version        2.0.12
 @description    Stylus étude pour le Galaxy A54 (Titanium) : à installer seul, sans Magique ni Étude
 @author         glime32
 @license        MIT
@@ -105,7 +105,8 @@ html:has(> body > pre:first-child[style]) > body > pre { color: var(--sm-texte) 
   domain("support.google.com"), domain("takeout.google.com"), domain("passwords.google.com"), domain("wallet.google.com"), domain("pay.google.com"), domain("myadcenter.google.com"),
   domain("adssettings.google.com"), domain("labs.google"), domain("artsandculture.google.com"), domain("developers.google.com"), domain("search.google.com"), domain("workspace.google.com"),
   domain("analytics.google.com"), domain("lookerstudio.google.com"), domain("about.google"), domain("blog.google"), domain("safety.google"),
-  domain("duck.ai"), domain("supercell.com"), domain("uniqlo.com"), domain("samsung.com"), domain("pagesjaunes.fr") {
+  domain("duck.ai"), domain("supercell.com"), domain("uniqlo.com"), domain("samsung.com"), domain("pagesjaunes.fr"), domain("meteofrance.com"),
+  domain("status.claude.com"), domain("lycamobile.fr") {
 html:root{color-scheme:dark!important;filter:none!important;background:#000!important}
 html:root :is(video,canvas,iframe,svg image,embed,object,[style*="background-image"],[style*="background-image"] *):not(#z#z){filter:none!important}
 html body{background:#000!important;color:var(--sm-texte)!important}
@@ -2075,6 +2076,22 @@ html, body, div.related, div.sphinxsidebar, div.document, div.documentwrapper, d
 .clock-component { background-color: var(--sm-violet-fonce) !important; color: var(--sm-texte) !important; box-shadow: inset 0 0 0 2px var(--sm-bouton-bord) !important; }
   .clock-component :is(.clock-time-monospace, .clock-icon-icon) { color: var(--sm-texte) !important; }
   .clock-component.clock-player-turn { background-color: var(--sm-violet) !important; }
+}
+@-moz-document domain("ocaml.org") {
+html:has(body.dark),body.dark,.dark :is(main,header,footer,[class*="dark:bg-dark-background"]){background-color:#000!important}
+.dark [class*="dark:bg-dark-card"]:not(input,textarea){background-color:var(--sm-surface)!important}
+.dark :is(input,textarea){background-color:var(--sm-champ-fond)!important;border:2px solid var(--sm-champ-bord)!important;color:var(--sm-texte)!important}
+.dark [class*="bg-code-background"]{background-color:var(--sm-surface)!important;border:2px solid var(--sm-ligne)!important}
+.dark a[class*="text-primary"]{color:var(--sm-lien)!important}
+.dark :is(a,button):is([class~="bg-primary"],[class~="dark:bg-dark-primary"],.btn:is(.btn-lg,.btn-md):not(.btn-ghost)){background-color:var(--sm-violet)!important;border-color:var(--sm-bouton-bord)!important;color:#fff!important}
+.dark :is(a,button)[class*="border-primary"]{border-color:var(--sm-bouton-bord)!important;color:var(--sm-titre)!important}
+}
+@-moz-document domain("status.claude.com") {
+html:root .masthead .logo-container img:not(#z#z){filter:invert(1) hue-rotate(180deg)!important}
+}
+@-moz-document domain("code.claude.com") {
+html.dark{--background-dark:0 0 0!important}
+html.dark,html.dark body{background-color:#000!important}
 }
 @-moz-document domain("modrinth.com") {
 :is(html.dark-mode, html.oled-mode, html.dark-mode body, html.oled-mode body) {
@@ -4465,6 +4482,12 @@ div.body { font-size: 110% !important; }
 @-moz-document domain("stackoverflow.com"), domain("stackexchange.com"), domain("superuser.com"), domain("askubuntu.com"), domain("serverfault.com"), domain("mathoverflow.net") {
 .s-prose > :is(p, ul, ol, blockquote, h1, h2, h3, h4) { max-width: 80ch; }
 .s-prose :is(p, li):not(table *) { line-height: 1.7 !important; }
+}
+
+/*@@ etude-ocaml @@*/
+@-moz-document domain("ocaml.org") {
+.dark [class*="dark:bg-dark-white"]:not(#z) { filter: brightness(.7); }
+.dark [class*="dark:bg-dark-white"] img:not(#z) { filter: none; }
 }
 
 /*@@ telephone @@*/
