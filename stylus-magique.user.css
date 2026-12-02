@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus magique
 @namespace      glime32.stylus-magique
-@version        1.2.19
+@version        1.2.20
 @description    Noir OLED, violet et bleu, titres en Gloock : le style du Nouvel onglet sur plus de 250 sites
 @author         glime32
 @license        MIT
@@ -2473,7 +2473,7 @@ button[disabled]::before{background:rgb(0 0 0/.55)!important}
 #learnocaml-exo-editor-toolbar>button:last-of-type *{color:inherit!important}
 .dropup_content{background:var(--sm-fenetre-fond)!important;border:2px solid var(--sm-bouton-bord)!important;box-shadow:none!important}
 .dropup_content li:hover{background:var(--sm-survol)!important}
-button:hover:not([disabled])::after{background:var(--sm-survol)!important;opacity:.6}
+button:hover:not([disabled])::after{background:rgb(255 255 255/.07)!important}
 .toplevel-pane>div.toplevel-output{background:#000!important}
 .toplevel-pane :is(pre.toplevel-code,pre.toplevel-answer,pre.toplevel-output,.toplevel-html-block),#learnocaml-exo-prelude>pre.toplevel-code{background:var(--sm-code-fond)!important;border-color:var(--sm-ligne)!important;color:var(--sm-texte)!important}
 .toplevel-pane pre.toplevel-output .stdout{color:var(--sm-texte)!important}
@@ -2488,6 +2488,7 @@ button:hover:not([disabled])::after{background:var(--sm-survol)!important;opacit
 :is(#learnocaml-main-lesson,#learnocaml-main-tutorial)>.navigation{background:#000!important;border-color:var(--sm-ligne)!important}
 :is(#learnocaml-main-lesson,#learnocaml-main-tutorial)>.navigation>:is(button>*,select){color:var(--sm-texte)!important}
 #learnocaml-main-lesson>.toplevel-pane>.toplevel-output>.toplevel-html-block>h3,#learnocaml-main-tutorial>.step-pane>h3{background:var(--sm-surface)!important;border-color:var(--sm-ligne)!important;color:var(--sm-titre)!important}
+#learnocaml-main-tutorial>.step-pane{background:#000!important;border-left:2px solid var(--sm-ligne)!important}
 #learnocaml-main-tutorial>.step-pane :is(pre,code).runnable{background:var(--sm-code-fond)!important;color:var(--sm-texte)!important}
 #learnocaml-main-tutorial>.step-pane :is(pre,code).runnable:hover{background:var(--sm-survol)!important}
 body:not(:has(#learnocaml-exo-toolbar,#learnocaml-main-toolbar)){background:#000!important;color:var(--sm-texte)!important}

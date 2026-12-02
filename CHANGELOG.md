@@ -3,6 +3,12 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## 1.2.20, Stylus étude 1.1.18 et Stylus téléphone 2.0.14 · learn-ocaml, deux corrections · 2 décembre 2026
+
+Corrigé :
+- learn-ocaml : le nom d'un bouton disparaissait sous le pointeur (calque de survol opaque). Le survol éclaircit maintenant à peine le bouton.
+- learn-ocaml : le volet des tutoriels restait jaune ; il passe au noir avec un trait à gauche.
+
 ## 1.2.19, Stylus étude 1.1.17 et Stylus téléphone 2.0.13 · learn-ocaml · 2 décembre 2026
 
 Ajouté :
