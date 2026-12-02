@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus étude
 @namespace      glime32.stylus-etude
-@version        1.1.19
+@version        1.1.20
 @description    Noir OLED au calme pour travailler : texte gris clair, liens lavande, rien ne bouge, images adoucies, sur les mêmes sites que Stylus magique
 @author         glime32
 @license        MIT
@@ -3419,8 +3419,8 @@ footer,.v-footer{display:none!important}
 /*@@ keep-opaque @@*/
 @-moz-document domain("keep.google.com") {
 html,body{background:#000!important}
-header.gb_Ta,.gb_Ta,.gb_kd,.PvRhvb-bN97Pc,.hSRGPd-e1YmVc-HiaYvf,.IZ65Hb-NGme3c,.IZ65Hb-TBnied.zTETae-h1U9Be-hxXJme{background-color:#000!important}
-.gb_Rd{background:#000!important;border:2px solid var(--sm-bouton-bord)!important;box-shadow:none!important;background-clip:padding-box!important}
+header#gb,header#gb div:has(form),header#gb>div:first-child>div:only-child,.PvRhvb-bN97Pc,.hSRGPd-e1YmVc-HiaYvf,.IZ65Hb-NGme3c,.IZ65Hb-TBnied.zTETae-h1U9Be-hxXJme{background-color:#000!important}
+header#gb form{background:#000!important;border:2px solid var(--sm-bouton-bord)!important;box-shadow:none!important;background-clip:padding-box!important}
 .PvRhvb-bN97Pc [role=tab]{background-color:transparent!important}
 .PvRhvb-bN97Pc [role=tab].gk6SMd{background-color:var(--sm-violet-moyen)!important}
 .hSRGPd-e1YmVc{background-color:color-mix(in srgb, var(--sm-violet) 12%, transparent)!important}
@@ -4068,7 +4068,7 @@ div.K4vxLd-aLs :is(a,[role=link],[role=button]){color:var(--sm-lien)!important}
 div.hN{background-color:var(--sm-violet-moyen)!important;color:var(--sm-texte)!important}
 div.hN *{color:var(--sm-texte)!important}
 span.il{background-color:var(--sm-violet)!important;color:#fff!important}
-div.gb_kd{background-color:#000!important}
+div.gb_kd,header#gb>div:first-child>div:only-child{background-color:#000!important}
 div.bzp,div.aYi.cQ{background-color:var(--sm-surface)!important;border:2px solid #fbbc04!important;border-radius:12px!important;background-clip:padding-box!important;color:var(--sm-texte)!important}
 div.bzp *:not(button),div.aYi.cQ *{color:var(--sm-texte)!important}
 div.bzp button.bzq{background-color:transparent!important;color:#fbbc04!important;border:2px solid #fbbc04!important;background-clip:padding-box!important}
@@ -4159,8 +4159,8 @@ html,body{background:#000!important;color:var(--sm-texte)}
 .VfPpkd-LgbsSe-OWXEXe-k8QpJ{background:var(--sm-violet)!important;color:#fff!important}
 .AxOyFc{background:#000!important;padding:0 4px!important}
 input.whsOnd{background:transparent!important;color:var(--sm-texte)!important}
-.gb_kd{background:#000!important}
-.gb_Rd{background:var(--sm-surface)!important;border:2px solid var(--sm-bouton-bord)!important;background-clip:padding-box!important}
+.gb_kd,header#gb>div:first-child>div:only-child{background:#000!important}
+.gb_Rd,header#gb form{background:var(--sm-surface)!important;border:2px solid var(--sm-bouton-bord)!important;background-clip:padding-box!important}
 footer,[role=contentinfo],.BXs2he{display:none!important}
 }
 
@@ -4169,7 +4169,7 @@ html,body{background:#000!important}
 body :where(div,section,header,nav,aside,main,form,c-wiz,g-section-with-header,g-card,g-inner-card,block-component,g-expandable-container,g-scrolling-carousel,ul,li,span,mat-sidenav-content):where(:not([role=img],[style*=background-image],[style*=background-color],g-img *,img)){background-color:transparent!important}
 [role=menu],[role=listbox],[role=dialog],[role=alertdialog],[aria-modal=true],dialog,[role=tooltip],mat-sidenav,.mat-drawer,mat-toolbar,.mat-toolbar,.mat-mdc-dialog-surface,.mdc-dialog__surface,g-popup,g-menu,g-dropdown-menu,.cdk-overlay-pane>*,.mat-mdc-menu-panel,.mat-mdc-select-panel,.mdc-menu-surface,.aajZCb,.UUbT9,.erkvQe,.sfbg,#searchform,.sticky-header,header,.gb_Ta,.gb_kd{background-color:#000!important}
 [role=dialog],[role=menu],g-popup>div{border:2px solid var(--sm-carte-bord)!important;border-radius:12px!important;background-clip:padding-box!important}
-.RNNXgb,.gb_Rd{background:#000!important;border:2px solid var(--sm-bouton-bord)!important;box-shadow:none!important;background-clip:padding-box!important}
+.RNNXgb,.gb_Rd,header#gb form{background:#000!important;border:2px solid var(--sm-bouton-bord)!important;box-shadow:none!important;background-clip:padding-box!important}
 .aajZCb,.UUbT9{border:2px solid var(--sm-bouton-bord)!important;box-shadow:none!important;background-clip:padding-box!important}
 footer,[role=contentinfo],#fbar,#footcnt,.fbar{display:none!important}
 }
