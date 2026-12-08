@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus magique
 @namespace      glime32.stylus-magique
-@version        1.2.21
+@version        1.2.22
 @description    Noir OLED, violet et bleu, titres en Gloock : le style du Nouvel onglet sur plus de 250 sites
 @author         glime32
 @license        MIT
@@ -3053,7 +3053,7 @@ table.hatching{background-image:repeating-linear-gradient(45deg,transparent 0 10
 .event{border:2px solid var(--sm-violet)!important;border-radius:6px!important;overflow:hidden;background-clip:padding-box!important}
 .event:is([style*="#FFFFFF" i],[style*="rgb(255, 255, 255)"]){background-color:#000!important}
 .eventText,.eventText *{color:var(--sm-texte)!important}
-div:has(>.event:not([style*="#FFFFFF" i],[style*="rgb(255, 255, 255)"])) .eventText,div:has(>.event:not([style*="#FFFFFF" i],[style*="rgb(255, 255, 255)"])) .eventText *{color:#000!important;font-weight:600}
+.event:not([style*="#FFFFFF" i],[style*="rgb(255, 255, 255)"]) ~ * .eventText,.event:not([style*="#FFFFFF" i],[style*="rgb(255, 255, 255)"]) ~ * .eventText *{color:#000!important;font-weight:600}
 .x-btn,.x-btn td{background-image:none!important}
 .x-btn{background:var(--sm-bouton-fond)!important;border:2px solid var(--sm-bouton-bord)!important;border-radius:var(--sm-r-bouton)!important;background-clip:padding-box!important;box-shadow:0 4px 0 var(--sm-violet)!important;transition:translate .3s var(--sm-snap),rotate .3s var(--sm-snap),box-shadow .3s var(--sm-snap)!important}
 .x-btn button,.x-btn-text,.x-btn em{color:var(--sm-titre)!important}
