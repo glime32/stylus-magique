@@ -3,6 +3,11 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## 1.2.22, Stylus étude 1.1.21 et Stylus téléphone 2.0.17 · Prose ne gèle plus à l'ouverture · 8 décembre 2026
+
+Corrigé :
+- Prose (emploi du temps ADE) : à l'ouverture, l'onglet restait figé 4 à 6 secondes. La règle qui met en noir le texte des cours colorés passait par `:has()`, et ADE recalcule la mise en page des centaines de fois en construisant le planning : chaque recalcul réévaluait ce `:has()`. Elle passe maintenant par un sélecteur de frère (`.event ~ * .eventText`), même résultat à l'écran. Mesuré dans Helium : 4,7 s figé avant, 1,9 s après, 0,6 s sans aucun style.
+
 ## 1.2.21, Stylus étude 1.1.20 et Stylus téléphone 2.0.16 · barre de Keep noire · 2 décembre 2026
 
 Corrigé :

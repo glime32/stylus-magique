@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus étude
 @namespace      glime32.stylus-etude
-@version        1.1.20
+@version        1.1.21
 @description    Noir OLED au calme pour travailler : texte gris clair, liens lavande, rien ne bouge, images adoucies, sur les mêmes sites que Stylus magique
 @author         glime32
 @license        MIT
@@ -2687,7 +2687,7 @@ table.hatching{background-image:repeating-linear-gradient(45deg,transparent 0 10
 .event{border:2px solid var(--sm-bouton-bord)!important;border-radius:6px!important;overflow:hidden;background-clip:padding-box!important}
 .event:is([style*="#FFFFFF" i],[style*="rgb(255, 255, 255)"]){background-color:#000!important}
 .eventText,.eventText *{color:var(--sm-texte)!important}
-div:has(>.event:not([style*="#FFFFFF" i],[style*="rgb(255, 255, 255)"])) .eventText,div:has(>.event:not([style*="#FFFFFF" i],[style*="rgb(255, 255, 255)"])) .eventText *{color:#000!important;font-weight:600}
+.event:not([style*="#FFFFFF" i],[style*="rgb(255, 255, 255)"]) ~ * .eventText,.event:not([style*="#FFFFFF" i],[style*="rgb(255, 255, 255)"]) ~ * .eventText *{color:#000!important;font-weight:600}
 .x-btn,.x-btn td{background-image:none!important}
 .x-btn{background:var(--sm-bouton-fond)!important;border:2px solid var(--sm-bouton-bord)!important;border-radius:var(--sm-r-bouton)!important;background-clip:padding-box!important;box-shadow:none!important;}
 .x-btn button,.x-btn-text,.x-btn em{color:var(--sm-titre)!important}
