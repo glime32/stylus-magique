@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus magique
 @namespace      glime32.stylus-magique
-@version        1.2.22
+@version        1.2.23
 @description    Noir OLED, violet et bleu, titres en Gloock : le style du Nouvel onglet sur plus de 250 sites
 @author         glime32
 @license        MIT
@@ -78,8 +78,11 @@
 :where(:focus-visible:not(input, textarea, select, [contenteditable], [role=textbox])) { outline: 3px solid var(--sm-rouge); outline-offset: 2px; }
 :where(html) { scrollbar-color: var(--sm-violet) transparent; }
 :where(body) { scrollbar-color: auto; }
+}
 
-/* Pages brutes du navigateur (image seule, vidéo seule, fichier texte) en noir */
+/* Pages brutes du navigateur (image seule, vidéo seule, fichier texte) en noir.
+   Pas sur Prose : ces :has() sur html ralentissent les recalculs qu'ADE force en dessinant le planning. */
+@-moz-document regexp("(?!https?://proseconsult\\.umontpellier\\.fr/)(https?|file):.*") {
 html:has(> body > img:only-child),
 html:has(> body > img:only-child) > body,
 html:has(> body > video:only-child),

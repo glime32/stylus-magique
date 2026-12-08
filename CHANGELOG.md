@@ -3,6 +3,11 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## 1.2.23, Stylus étude 1.1.22 et Stylus téléphone 2.0.18 · Prose encore plus rapide · 8 décembre 2026
+
+Corrigé :
+- Prose : deux règles valables sur tous les sites ne s'appliquent plus sur proseconsult. Celle qui met en noir les pages d'une image, d'une vidéo ou d'un texte seuls (des `:has()` sur `html`), et, dans Stylus étude, celle qui arrête les animations au bout d'un tour (`*::before`, `*::after`). Toutes deux étaient réévaluées à chaque recalcul forcé par ADE. Rien ne change à l'écran sur Prose. Mesuré dans Helium : 1,9 s figé à l'ouverture avant, environ 1,1 s après.
+
 ## 1.2.22, Stylus étude 1.1.21 et Stylus téléphone 2.0.17 · Prose ne gèle plus à l'ouverture · 8 décembre 2026
 
 Corrigé :
