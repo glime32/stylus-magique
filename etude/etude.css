@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus étude
 @namespace      glime32.stylus-etude
-@version        1.1.22
+@version        1.2.0
 @description    Noir OLED au calme pour travailler : texte gris clair, liens lavande, rien ne bouge, images adoucies, sur les mêmes sites que Stylus magique
 @author         glime32
 @license        MIT
@@ -140,4 +140,35 @@ div.body { font-size: 110% !important; }
 :is(#learnocaml-exo-editor-pane, .toplevel-code, .toplevel-answer) :is(.ace_variable, .ace_function, .ace_type, .ace_meta, .variable, .function, .type, .meta) { color: var(--sm-titre) !important; }
 :is(#learnocaml-exo-editor-pane, .toplevel-code, .toplevel-answer) :is(.ace_operator, .ace_text, .operator, .text) { color: var(--sm-texte) !important; }
 #learnocaml-exo-editor-pane .ace_cursor { border-left-color: var(--sm-rouge) !important; }
+}
+
+/*@@ etude-sites-en-plus @@*/
+/* Rejoignent les « sites sans mode sombre » dans Étude seulement (etude.py les y ajoute) : son historique Helium du 9/12, puis les sites qu'il visitera sûrement. */
+@-moz-document domain("startpage.com"), domain("userstyles.world"), domain("addons.mozilla.org"), domain("enablebanking.com"), domain("qsniyg.github.io"),
+  url-prefix("https://claude.com/"), url-prefix("https://www.claude.com/"), domain("support.claude.com"), domain("mos9527.com"), domain("softpedia.com"),
+  domain("csspicker.dev"), domain("lottiefiles.com"), domain("teams.microsoft.com"), domain("discuss.cachyos.org"), domain("darkreader.org"), domain("my.nextdns.io"),
+  domain("windscribe.com"), url-prefix("https://app.dptinfo-fds.umontpellier.fr/"), domain("lirmm.fr"), domain("gitkraken.dev"), domain("dash.cloudflare.com"),
+  domain("icons8.com"), domain("4kwallpapers.com"), domain("flaticon.com"), domain("tiermaker.com"), domain("widget-club.com"), domain("dribbble.com"),
+  domain("wallpapercave.com"), domain("behance.net"), domain("vecteezy.com"), domain("anticope.pages.dev"), domain("holepunchtoys.com"), domain("steamunlocked.org"),
+  domain("ubereats.com"), domain("aniclipse.com"), domain("steamrip.com"), domain("fitgirl-repacks.site"), domain("uploadhaven.com"), domain("subsplease.org"),
+  domain("steamcommunity.com"), domain("nautiljon.com"), domain("onlinealarmkur.com"), domain("4chan.org"), domain("animevost.fr"), domain("aadhu.com"),
+  domain("streamelements.com"), domain("uel.unisciel.fr"), domain("les-mathematiques.net"), domain("maths-france.fr"), domain("ctan.org"), domain("cplusplus.com"),
+  domain("cs3110.github.io"), domain("fun-mooc.fr"), domain("emath.fr"), domain("exo7math.github.io"), domain("cnrtl.fr"), domain("hal.science"),
+  domain("crates.io"), domain("docs.rs"), domain("doc.rust-lang.org"), domain("bugs.kde.org"), domain("discuss.kde.org"), domain("f-droid.org"),
+  domain("xda-developers.com"), domain("gsmarena.com"), domain("apkmirror.com"), domain("svgrepo.com"), domain("iconify.design"), domain("coolors.co"),
+  domain("fontawesome.com"), domain("unsplash.com"), domain("pexels.com"), domain("tinypng.com"), domain("jeuxvideo.com"), domain("pcgamingwiki.com"),
+  domain("nexusmods.com"), domain("boursorama.com"), domain("finary.com") {
+}
+
+/*@@ etude-startpage @@*/
+@-moz-document domain("startpage.com") {
+:is(header, nav.inline-nav, .header-inner-container, .mobile-nav) { background-color: #000 !important; }
+#search.search-form-form { background-color: var(--sm-champ-fond) !important; border: 2px solid var(--sm-champ-bord) !important; border-radius: 999px !important; }
+#search.search-form-form:focus-within { border-color: var(--sm-champ-actif) !important; }
+#search.search-form-form :is(input, button):not(#z) { background-color: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+:is(.categories, .private-search-dropdown-wrapper, .with_date-filter, .header-inner-container, .mobile-nav) :is(a, button, [role=button], select):not(#z),
+:is(.dropdown-select, .dropdown-button, .hamburger-button, .settings-button button):not(#z) {
+  background-color: transparent !important; border-color: transparent !important; box-shadow: none !important;
+}
+.private-search-dropdown .dropdown-button:not(#z) { background-color: var(--sm-bouton-fond) !important; }
 }

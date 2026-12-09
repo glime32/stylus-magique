@@ -27,6 +27,7 @@ AVEC_POLICE = {"font-stretch", "font-variation-settings", "font-weight", "font-s
 GARDE_ROUGE = re.compile(r"error|invalid|danger|destructive|problem|alert|progress|swatch|brand-red", re.I)
 BLANC = re.compile(r"#fff(?:fff)?\b|\bwhite\b|rgb\(\s*255\s*,\s*255\s*,\s*255\s*\)", re.I)
 VIOLET = re.compile(r"var\(--sm-violet\)|#610089\b", re.I)
+EN_PLUS = re.compile(r"/\*@@ etude-sites-en-plus @@\*/\n(?:/\*.*?\*/\n)?@-moz-document (.*?) \{\s*\}\n*", re.S)
 
 SECTIONS_ETOILES = {"etoiles-magique", "etoiles-exceptions"}
 GARDE_ETOILES = re.compile(
@@ -216,6 +217,19 @@ def lire_source():
     return entete, jetons, s[racine.fin:].strip("\n")
 
 
+def ajouter_sites(sortie):
+    """Les domaines du bloc etude-sites-en-plus rejoignent les sites sans mode sombre, dans Étude seulement."""
+    m = EN_PLUS.search(sortie)
+    if not m:
+        return sortie
+    sortie = sortie[:m.start()] + sortie[m.end():]
+    for section in ("sites sans mode sombre", "anti-blanc"):
+        i = sortie.index(f"/*@@ {section} @@*/")
+        fin = sortie.index(") {", sortie.index("@-moz-document", i)) + 1
+        sortie = sortie[:fin] + ",\n  " + m.group(1) + sortie[fin:]
+    return sortie
+
+
 def fabriquer():
     t = MAGIQUE.read_text()
     entete, jetons, ajouts = lire_source()
@@ -293,6 +307,7 @@ def fabriquer():
     morceaux.append(t[pos:])
     sortie = "".join(morceaux)
     sortie = re.sub(r"\n{3,}", "\n\n", sortie).rstrip() + "\n\n" + ajouts + "\n"
+    sortie = ajouter_sites(sortie)
     CIBLE.write_text(sortie)
     if "--retires" in sys.argv:
         for n in tout(noeuds):

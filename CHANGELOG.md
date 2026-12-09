@@ -3,6 +3,13 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus étude 1.2.0 et Stylus téléphone 2.1.0 · Startpage et 76 sites de plus · 9 décembre 2026
+
+Nouveau :
+- Startpage en noir, sur mesure : une seule boîte de recherche arrondie, onglets (Tout, Images…) et filtres à plat, sans cadre.
+- 76 sites passent en noir avec le texte gris et les liens lavande d'Étude : les sites fréquents de l'historique qu'Étude ne touchait pas encore (userstyles.world, icons8, flaticon, tiermaker, Uber Eats, Teams, Cloudflare…), puis des sites utiles probables (unisciel, les-mathematiques.net, cplusplus.com, crates.io, docs.rs, le livre Rust, f-droid, svgrepo, Boursorama, Finary…).
+- Dans Étude seulement pour l'instant : la liste est dans `etude/etude.css` (section `etude-sites-en-plus`), et `tools/etude.py` l'ajoute aux sites sans mode sombre. Stylus magique ne change pas.
+
 ## 1.2.23, Stylus étude 1.1.22 et Stylus téléphone 2.0.18 · Prose encore plus rapide · 8 décembre 2026
 
 Corrigé :
