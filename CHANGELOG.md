@@ -3,6 +3,11 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus étude 1.2.1 et Stylus téléphone 2.1.1 · onglet actif de Startpage · 9 décembre 2026
+
+Corrigé :
+- Startpage : l'onglet en cours (Tout, Images, Vidéos, Nouvelles) est de nouveau souligné en lavande, les autres sont gris. Il est deviné d'après l'adresse de la page (`cat=images`, `cat=video`, `cat=news`, sinon Tout) : si Startpage ne met pas la rubrique dans l'adresse, c'est « Tout » qui est souligné.
+
 ## Stylus étude 1.2.0 et Stylus téléphone 2.1.0 · Startpage et 76 sites de plus · 9 décembre 2026
 
 Nouveau :
