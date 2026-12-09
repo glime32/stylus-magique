@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus étude
 @namespace      glime32.stylus-etude
-@version        1.2.0
+@version        1.2.1
 @description    Noir OLED au calme pour travailler : texte gris clair, liens lavande, rien ne bouge, images adoucies, sur les mêmes sites que Stylus magique
 @author         glime32
 @license        MIT
@@ -171,4 +171,23 @@ div.body { font-size: 110% !important; }
   background-color: transparent !important; border-color: transparent !important; box-shadow: none !important;
 }
 .private-search-dropdown .dropdown-button:not(#z) { background-color: var(--sm-bouton-fond) !important; }
+.categories :is(a, button, [role=button]):not(#z) { color: var(--sm-pale) !important; }
+}
+
+/* onglet actif deviné d'après l'adresse (SH5a) : la page ne le dit pas autrement aux styles */
+@-moz-document regexp("https://(www\\.)?startpage\\.com/(sp|do)/[a-z]*search(?!.*[?&]cat=(images|video|news)).*") {
+.categories > .vertical-link-web:not(#z) { box-shadow: inset 0 -2px 0 var(--sm-accent) !important; }
+.categories > .vertical-link-web :is(a, button, [role=button]):not(#z) { color: var(--sm-titre) !important; }
+}
+@-moz-document regexp("https://(www\\.)?startpage\\.com/.*[?&]cat=images.*") {
+.categories > .vertical-link-images:not(#z) { box-shadow: inset 0 -2px 0 var(--sm-accent) !important; }
+.categories > .vertical-link-images :is(a, button, [role=button]):not(#z) { color: var(--sm-titre) !important; }
+}
+@-moz-document regexp("https://(www\\.)?startpage\\.com/.*[?&]cat=video.*") {
+.categories > [class*="vertical-link-vid"]:not(#z) { box-shadow: inset 0 -2px 0 var(--sm-accent) !important; }
+.categories > [class*="vertical-link-vid"] :is(a, button, [role=button]):not(#z) { color: var(--sm-titre) !important; }
+}
+@-moz-document regexp("https://(www\\.)?startpage\\.com/.*[?&]cat=news.*") {
+.categories > [class*="vertical-link-news"]:not(#z) { box-shadow: inset 0 -2px 0 var(--sm-accent) !important; }
+.categories > [class*="vertical-link-news"] :is(a, button, [role=button]):not(#z) { color: var(--sm-titre) !important; }
 }
