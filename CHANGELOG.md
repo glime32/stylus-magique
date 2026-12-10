@@ -3,6 +3,11 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus étude 1.2.3 et Stylus téléphone 2.1.3 · SoundCloud en noir · 10 décembre 2026
+
+Corrigé :
+- SoundCloud : la nouvelle page d'accueil (« Your likes », « More of what you like », « Mixed for… », et la colonne « Hey …, you got … plays ») est dessinée dans des cadres à part, aux fonds gris (#121212, #212121, #272727). Ces fonds passent au noir. Les cases de statistiques (Plays, Likes, Comments) gardent un fin bord gris pour rester lisibles. Stylus magique ne change pas.
+
 ## 1.2.24, Stylus étude 1.2.2 et Stylus téléphone 2.1.2 · barre de Bitwarden en noir · 10 décembre 2026
 
 Corrigé :

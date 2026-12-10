@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus étude
 @namespace      glime32.stylus-etude
-@version        1.2.2
+@version        1.2.3
 @description    Noir OLED au calme pour travailler : texte gris clair, liens lavande, rien ne bouge, images adoucies, sur les mêmes sites que Stylus magique
 @author         glime32
 @license        MIT
@@ -4662,4 +4662,12 @@ div.body { font-size: 110% !important; }
 @-moz-document regexp("https://(www\\.)?startpage\\.com/.*[?&]cat=news.*") {
 .categories > [class*="vertical-link-news"]:not(#z) { box-shadow: inset 0 -2px 0 var(--sm-accent) !important; }
 .categories > [class*="vertical-link-news"] :is(a, button, [role=button]):not(#z) { color: var(--sm-titre) !important; }
+}
+
+/*@@ etude-soundcloud @@*/
+/* nouvelle page d'accueil : des iframes MUI (/n/embeds/home-sdui, credit-tracker…) aux fonds gris #121212, #212121, #272727 */
+@-moz-document url-prefix("https://soundcloud.com/n/") {
+:is(html, body, body > .MuiBox-root):not(#z) { background-color: #000 !important; }
+:is(.MuiPaper-elevation0, .MuiPaper-outlined, section > ul > li > div.MuiBox-root, .MuiStack-root > a.MuiBox-root):not(#z) { background-color: #000 !important; }
+.MuiStack-root > a.MuiBox-root:not(#z) { border: 1px solid var(--sm-carte-bord) !important; }
 }
