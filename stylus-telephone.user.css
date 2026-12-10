@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus téléphone
 @namespace      glime32.stylus-telephone
-@version        2.1.1
+@version        2.1.2
 @description    Stylus étude pour le Galaxy A54 (Titanium) : à installer seul, sans Magique ni Étude
 @author         glime32
 @license        MIT
@@ -72,6 +72,7 @@
 :where(:focus-visible:not(input, textarea, select, [contenteditable], [role=textbox])) { outline: 3px solid var(--sm-accent); outline-offset: 2px; }
 :where(html) { scrollbar-color: var(--sm-violet) transparent; }
 :where(body) { scrollbar-color: auto; }
+bit-notification-bar-root { position: fixed !important; top: 0 !important; right: 0 !important; width: 100% !important; height: 0 !important; display: block !important; filter: contrast(1.6) drop-shadow(2px 0 0 #61008a) drop-shadow(-2px 0 0 #61008a) drop-shadow(0 2px 0 #61008a) drop-shadow(0 -2px 0 #61008a) !important; }
 }
 
 @-moz-document regexp("(?!https?://proseconsult\\.umontpellier\\.fr/)(https?|file):.*") {

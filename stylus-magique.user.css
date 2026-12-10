@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus magique
 @namespace      glime32.stylus-magique
-@version        1.2.23
+@version        1.2.24
 @description    Noir OLED, violet et bleu, titres en Gloock : le style du Nouvel onglet sur plus de 250 sites
 @author         glime32
 @license        MIT
@@ -78,6 +78,9 @@
 :where(:focus-visible:not(input, textarea, select, [contenteditable], [role=textbox])) { outline: 3px solid var(--sm-rouge); outline-offset: 2px; }
 :where(html) { scrollbar-color: var(--sm-violet) transparent; }
 :where(body) { scrollbar-color: auto; }
+/* Barre « Identifiant enregistré » de Bitwarden (thème Sombre) : noire, bord violet.
+   L'intérieur est une iframe de l'extension ; on ne peut que filtrer l'élément hôte. */
+bit-notification-bar-root { position: fixed !important; top: 0 !important; right: 0 !important; width: 100% !important; height: 0 !important; display: block !important; filter: contrast(1.6) drop-shadow(2px 0 0 #61008a) drop-shadow(-2px 0 0 #61008a) drop-shadow(0 2px 0 #61008a) drop-shadow(0 -2px 0 #61008a) !important; }
 }
 
 /* Pages brutes du navigateur (image seule, vidéo seule, fichier texte) en noir.

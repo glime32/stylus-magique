@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus étude
 @namespace      glime32.stylus-etude
-@version        1.2.1
+@version        1.2.2
 @description    Noir OLED au calme pour travailler : texte gris clair, liens lavande, rien ne bouge, images adoucies, sur les mêmes sites que Stylus magique
 @author         glime32
 @license        MIT
@@ -70,6 +70,7 @@
 :where(:focus-visible:not(input, textarea, select, [contenteditable], [role=textbox])) { outline: 3px solid var(--sm-accent); outline-offset: 2px; }
 :where(html) { scrollbar-color: var(--sm-violet) transparent; }
 :where(body) { scrollbar-color: auto; }
+bit-notification-bar-root { position: fixed !important; top: 0 !important; right: 0 !important; width: 100% !important; height: 0 !important; display: block !important; filter: contrast(1.6) drop-shadow(2px 0 0 #61008a) drop-shadow(-2px 0 0 #61008a) drop-shadow(0 2px 0 #61008a) drop-shadow(0 -2px 0 #61008a) !important; }
 }
 
 @-moz-document regexp("(?!https?://proseconsult\\.umontpellier\\.fr/)(https?|file):.*") {
