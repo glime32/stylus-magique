@@ -3,6 +3,11 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus magique 1.2.25 · bandeau de limite de claude.ai de nouveau petit · 10 décembre 2026
+
+Corrigé :
+- claude.ai : le bandeau « Vous avez utilisé … % de votre limite hebdomadaire » était revenu en grand, parce que le site a changé sa structure. Il redevient une ligne fine en petit texte gris, sans cadre ni bouton « Obtenir plus d'utilisation », avec le ✕ gardé (ton choix OP9a).
+
 ## Stylus étude 1.2.4 et Stylus téléphone 2.1.4 · écran de vérification de Startpage · 10 décembre 2026
 
 Corrigé :
