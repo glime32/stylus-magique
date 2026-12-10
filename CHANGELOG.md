@@ -3,6 +3,11 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus étude 1.2.4 et Stylus téléphone 2.1.4 · écran de vérification de Startpage · 10 décembre 2026
+
+Corrigé :
+- Startpage : l'écran « Vérification de votre demande... » (l'anti-robot de Startpage) n'est plus gris-bleu avec un logo qui clignote. Il est noir, sans logo ni message, avec une fine barre lavande tout en haut qui avance pendant la vérification. À la place des résultats qui vont arriver, un squelette gris très sombre (la barre de recherche, puis des lignes de titres et de texte) apparaît en douceur. La vérification elle-même ne va pas plus vite : c'est un calcul que Startpage demande au navigateur.
+
 ## Stylus étude 1.2.3 et Stylus téléphone 2.1.3 · SoundCloud en noir · 10 décembre 2026
 
 Corrigé :
