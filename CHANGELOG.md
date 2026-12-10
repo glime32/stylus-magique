@@ -3,6 +3,11 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## 1.2.24, Stylus étude 1.2.2 et Stylus téléphone 2.1.2 · barre de Bitwarden en noir · 10 décembre 2026
+
+Corrigé :
+- La petite barre de Bitwarden (« Identifiant enregistré », « Enregistrer l'identifiant ? ») n'est plus un rectangle gris clair : elle devient noire, texte blanc, avec un bord violet #61008A de 2 px qui suit ses coins arrondis. Son intérieur appartient à l'extension, donc le style ne peut que filtrer le cadre entier (contraste fort) : il faut mettre le thème **Sombre** dans Bitwarden (Paramètres → Apparence → Thème), sinon la barre reste claire.
+
 ## Stylus étude 1.2.1 et Stylus téléphone 2.1.1 · onglet actif de Startpage · 9 décembre 2026
 
 Corrigé :
