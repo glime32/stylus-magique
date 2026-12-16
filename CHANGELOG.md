@@ -3,6 +3,12 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus étude 1.2.5 et Stylus téléphone 2.1.5 · squelette de Startpage visible tout de suite · 16 décembre 2026
+
+Corrigé :
+- Startpage : sur l'écran « Vérification de votre demande... », le squelette gris attendait 0,15 s puis mettait une demi-seconde à apparaître. La vérification dure environ une seconde, donc souvent on ne voyait qu'un écran noir. Il est là dès le début, sans fondu.
+- claude.ai : le bandeau de limite en petite ligne grise (Stylus magique 1.2.25, ton choix OP9a) arrive aussi dans Étude et Téléphone, qui n'avaient pas été refabriqués depuis.
+
 ## Stylus magique 1.2.25 · bandeau de limite de claude.ai de nouveau petit · 10 décembre 2026
 
 Corrigé :
