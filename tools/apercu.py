@@ -100,7 +100,7 @@ def main():
     sortie.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         navigateur = p.chromium.launch(executable_path=HELIUM, headless=True)
-        contexte = navigateur.new_context(**reglage, color_scheme="dark", locale="fr-FR")
+        contexte = navigateur.new_context(**reglage, color_scheme="dark", locale="fr-FR", bypass_csp=True)
         contexte.add_cookies([{"name": "SOCS", "value": "CAI", "domain": ".youtube.com", "path": "/"}]
                              + [{"name": f"{w}wikimwclientpreferences", "value": "skin-theme-clientpref-os",
                                  "domain": f"{w}.wikipedia.org", "path": "/"} for w in ("fr", "en")])

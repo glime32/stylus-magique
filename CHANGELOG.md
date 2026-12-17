@@ -3,6 +3,16 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus magique 1.2.26, Stylus étude 1.2.6 et Stylus téléphone 2.1.6 · moins de blanc, avancement visible · 17 décembre 2026
+
+Corrigé (sites sans mode sombre, dans les trois styles) :
+- Les barres et les boutons dessinés avec un dégradé clair (Bootstrap, comme sur paste.fitgirl-repacks.site, et les boutons d'Amazon) restaient blancs, avec un texte gris illisible dessus. Le dégradé est retiré des barres du haut, des menus, des onglets et des boutons ; les icônes dessinées en image de fond restent.
+- Le fond gris clair posé par `::before` ou `::after` sur certaines barres du haut (GSMArena) disparaît aussi.
+- Les suivis d'avancement (barre de progression, étapes « Commandé, Expédié, En cours de livraison, Livré » d'un colis) ne sont plus effacés : leurs traits, leurs points et leur partie remplie gardent leurs couleurs.
+
+Nouveau (Stylus étude et Stylus téléphone) :
+- Tant qu'une page n'a encore rien affiché, son fond est noir au lieu du blanc par défaut : moins de flash blanc entre deux pages.
+
 ## Stylus étude 1.2.5 et Stylus téléphone 2.1.5 · squelette de Startpage visible tout de suite · 16 décembre 2026
 
 Corrigé :
