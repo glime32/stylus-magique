@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus téléphone
 @namespace      glime32.stylus-telephone
-@version        2.1.5
+@version        2.1.6
 @description    Stylus étude pour le Galaxy A54 (Titanium) : à installer seul, sans Magique ni Étude
 @author         glime32
 @license        MIT
@@ -127,7 +127,9 @@ html:has(> body > pre:first-child[style]) > body > pre { color: var(--sm-texte) 
 html:root{color-scheme:dark!important;filter:none!important;background:#000!important}
 html:root :is(video,canvas,iframe,svg image,embed,object,[style*="background-image"],[style*="background-image"] *):not(#z#z){filter:none!important}
 html body{background:#000!important;color:var(--sm-texte)!important}
-body :not(img,video,canvas,svg,svg *,picture,iframe,embed,object,[style*="background-image"],[role=img],[role=progressbar],[role=progressbar] *){background-color:transparent!important;border-color:var(--sm-ligne)!important;box-shadow:none!important}
+body :not(img,video,canvas,svg,svg *,picture,iframe,embed,object,[style*="background-image"],[role=img],[role=progressbar],[role=progressbar] *,progress,meter,:is([class*=progress i],[class*=milestone i],[class*=tracker i],[class*=stepper i],[class*=timeline i],[class*=meter i]):is(:empty,:has(> *):not(:has(> :not(:empty)))),:is([class*=progress i],[class*=milestone i],[class*=tracker i],[class*=stepper i],[class*=timeline i],[class*=meter i]) :empty){background-color:transparent!important;border-color:var(--sm-ligne)!important;box-shadow:none!important}
+body :is(header,[role=banner],nav,[role=navigation],[class*=navbar i],[class*=toolbar i],[class*=appbar i],button,[role=button],[role=tab],input[type=submit],input[type=button],[class*=button i],[class*=btn i]):not([class*=icon i],[class*=sprite i],[class*=logo i],input:not([value]),:not(input):empty){background-image:none!important}
+body :is(header,[role=banner],nav,[role=navigation],[class*=navbar i])::before,body :is(header,[role=banner],nav,[role=navigation],[class*=navbar i])::after{background-color:transparent!important;background-image:none!important}
 body :not(svg,svg *,a,a *,button,button *,[role=button],[role=button] *,[role=tab],[role=tab] *,mark,code,pre,input,textarea){color:var(--sm-texte)!important}
 body :is(h1,h2,h3,h4,h5,h6),body :is(h1,h2,h3,h4,h5,h6) :not(a,a *){color:var(--sm-titre)!important}
 body :is(th,legend,h6,label[for]:not(:has(input,select,textarea))){color:var(--sm-pale)!important}
@@ -4535,6 +4537,12 @@ html, body { background-color: #000 !important; }
 [data-testid="wa-web-loading-screen"] progress { background-color: var(--sm-violet-moyen) !important; }
 [data-testid="wa-web-loading-screen"] progress::-webkit-progress-bar { background-color: var(--sm-violet-moyen) !important; }
 [data-testid="wa-web-loading-screen"] progress::-webkit-progress-value { background-color: var(--sm-violet) !important; }
+}
+
+/*@@ etude-anti-flash @@*/
+/* tant que la page n'a encore rien dans body, le fond reste noir au lieu du blanc par défaut */
+@-moz-document url-prefix("http"), url-prefix("file:") {
+:root:not(:has(> body > *)) { background-color: #000 !important; }
 }
 
 /*@@ etude-images @@*/

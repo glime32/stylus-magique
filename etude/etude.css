@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus étude
 @namespace      glime32.stylus-etude
-@version        1.2.5
+@version        1.2.6
 @description    Noir OLED au calme pour travailler : texte gris clair, liens lavande, rien ne bouge, images adoucies, sur les mêmes sites que Stylus magique
 @author         glime32
 @license        MIT
@@ -57,6 +57,12 @@
   --sm-r-champ: 10px;
   --sm-r-carte: 14px;
   --sm-r-menu: 14px;
+}
+
+/*@@ etude-anti-flash @@*/
+/* tant que la page n'a encore rien dans body, le fond reste noir au lieu du blanc par défaut */
+@-moz-document url-prefix("http"), url-prefix("file:") {
+:root:not(:has(> body > *)) { background-color: #000 !important; }
 }
 
 /*@@ etude-images @@*/
