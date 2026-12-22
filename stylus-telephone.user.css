@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus téléphone
 @namespace      glime32.stylus-telephone
-@version        2.1.6
+@version        2.1.7
 @description    Stylus étude pour le Galaxy A54 (Titanium) : à installer seul, sans Magique ni Étude
 @author         glime32
 @license        MIT
@@ -2326,6 +2326,9 @@ body.dark {
   #pane-side [data-testid="icon-unread-count"] { display: inline-flex !important; align-items: center; gap: 4px; padding-inline: 6px 8px !important; }
   [data-testid="intro_panel_v2_title_card"] svg [fill="rgb(37,211,102)"] { fill: var(--sm-violet-vif) !important; }
   [data-testid="intro_panel_v2_title_card"] svg [fill="rgb(230,255,218)"] { fill: var(--sm-icone) !important; }
+  header:has([data-testid="navbar-primary-section"]) { display: none !important; }
+  [data-testid="drawer-left"] { margin-inline-start: 0 !important; }
+  [data-testid="drawer-fullscreen"] { inset-inline-start: 0 !important; width: 100% !important; }
 }
 @-moz-document domain("snapchat.com") {
 :root[theme="dark"], :root[theme="dark"] [class] {

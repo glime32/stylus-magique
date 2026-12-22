@@ -3,6 +3,11 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus magique 1.2.27, Stylus étude 1.2.7 et Stylus téléphone 2.1.7 · WhatsApp sans la barre de gauche · 22 décembre 2026
+
+Changé :
+- WhatsApp Web : la barre d'icônes grise tout à gauche (Discussions, Appels, Actus, Communautés, Paramètres, profil) est cachée. La liste des discussions et les panneaux prennent sa place, sans trait restant. Pour retrouver ces boutons un moment, éteindre le style dans Stylus.
+
 ## Stylus magique 1.2.26, Stylus étude 1.2.6 et Stylus téléphone 2.1.6 · moins de blanc, avancement visible · 17 décembre 2026
 
 Corrigé (sites sans mode sombre, dans les trois styles) :
