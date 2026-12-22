@@ -3,6 +3,11 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus magique 1.2.29, Stylus étude 1.2.10 et Stylus téléphone 2.1.10 · formules de Wikipédia lisibles · 22 décembre 2026
+
+Corrigé :
+- Wikipédia réglé sur « Clair » : depuis la version précédente, la page était bien sombre, mais les formules un peu longues, le nom « Wikipédia » et quelques icônes restaient noirs sur noir. Helium n'éclaircit que les petits dessins. Leurs couleurs sont maintenant posées par le style. Vu dans le vrai Helium, formules courtes, longues et centrées.
+
 ## Stylus étude 1.2.9 et Stylus téléphone 2.1.9 · Startpage : bon onglet souligné, plus de trou noir · 22 décembre 2026
 
 Corrigé :

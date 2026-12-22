@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus magique
 @namespace      glime32.stylus-magique
-@version        1.2.28
+@version        1.2.29
 @description    Noir OLED, violet et bleu, titres en Gloock : le style du Nouvel onglet sur plus de 250 sites
 @author         glime32
 @license        MIT
@@ -4911,6 +4911,10 @@ gem-nav-list-item:is(.selected, [aria-current="page"]) a {
 /* Wikipédia réglé sur « Clair » : le style ne sait habiller que ses thèmes sombres ; on laisse alors
    le fond sombre d'Helium faire (color-scheme: dark l'en empêchait, la page restait blanche) */
 html.skin-theme-clientpref-day { color-scheme: light !important; background: #fff !important; }
+/* Helium laisse noirs les formules un peu longues, le nom du logo et les icônes : couleurs posées ici */
+html.skin-theme-clientpref-day mjx-container { color-scheme: only light !important; color: var(--sm-texte) !important; }
+html.skin-theme-clientpref-day :is(.mwe-math-fallback-image-inline, .mwe-math-fallback-image-display, .mw-logo-wordmark, .mw-logo-tagline):not(#z) { color-scheme: only light !important; filter: invert(1) !important; }
+html.skin-theme-clientpref-day :is(.vector-icon, .cdx-text-input__icon):not([class*=progressive], #z) { color-scheme: only light !important; background-color: var(--sm-pale) !important; }
 /* Sommaire, Apparence, Outils : petites majuscules larges */
 .vector-pinnable-header-label, .vector-menu-heading-label, .vector-toc-title {
   color: var(--sm-violet-vif) !important;

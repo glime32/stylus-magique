@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus étude
 @namespace      glime32.stylus-etude
-@version        1.2.9
+@version        1.2.10
 @description    Noir OLED au calme pour travailler : texte gris clair, liens lavande, rien ne bouge, images adoucies, sur les mêmes sites que Stylus magique
 @author         glime32
 @license        MIT
@@ -4412,6 +4412,9 @@ gem-nav-list-item:is(.selected, [aria-current="page"]) a {
 /*@@ wikipedia-magique @@*/
 @-moz-document domain("wikipedia.org"), domain("wiktionary.org"), domain("wikibooks.org"), domain("wikiversity.org"), domain("wikisource.org"), domain("wikiquote.org"), domain("wikivoyage.org"), domain("wikinews.org"), domain("wikidata.org"), domain("wikimedia.org"), domain("mediawiki.org") {
 html.skin-theme-clientpref-day { color-scheme: light !important; background: #fff !important; }
+html.skin-theme-clientpref-day mjx-container { color-scheme: only light !important; color: var(--sm-texte) !important; }
+html.skin-theme-clientpref-day :is(.mwe-math-fallback-image-inline, .mwe-math-fallback-image-display, .mw-logo-wordmark, .mw-logo-tagline):not(#z) { color-scheme: only light !important; filter: invert(1) brightness(.785) !important; }
+html.skin-theme-clientpref-day :is(.vector-icon, .cdx-text-input__icon):not([class*=progressive], #z) { color-scheme: only light !important; background-color: var(--sm-pale) !important; }
 .vector-pinnable-header-label, .vector-menu-heading-label, .vector-toc-title {
   color: var(--sm-pale) !important;
 }
