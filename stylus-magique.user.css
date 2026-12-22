@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus magique
 @namespace      glime32.stylus-magique
-@version        1.2.27
+@version        1.2.28
 @description    Noir OLED, violet et bleu, titres en Gloock : le style du Nouvel onglet sur plus de 250 sites
 @author         glime32
 @license        MIT
@@ -4908,6 +4908,9 @@ gem-nav-list-item:is(.selected, [aria-current="page"]) a {
 
 /*@@ wikipedia-magique @@*/
 @-moz-document domain("wikipedia.org"), domain("wiktionary.org"), domain("wikibooks.org"), domain("wikiversity.org"), domain("wikisource.org"), domain("wikiquote.org"), domain("wikivoyage.org"), domain("wikinews.org"), domain("wikidata.org"), domain("wikimedia.org"), domain("mediawiki.org") {
+/* Wikipédia réglé sur « Clair » : le style ne sait habiller que ses thèmes sombres ; on laisse alors
+   le fond sombre d'Helium faire (color-scheme: dark l'en empêchait, la page restait blanche) */
+html.skin-theme-clientpref-day { color-scheme: light !important; background: #fff !important; }
 /* Sommaire, Apparence, Outils : petites majuscules larges */
 .vector-pinnable-header-label, .vector-menu-heading-label, .vector-toc-title {
   color: var(--sm-violet-vif) !important;

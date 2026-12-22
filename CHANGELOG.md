@@ -3,6 +3,11 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus magique 1.2.28, Stylus étude 1.2.8 et Stylus téléphone 2.1.8 · Wikipédia plus jamais blanc · 22 décembre 2026
+
+Corrigé :
+- Wikipédia (et Wiktionnaire, Wikilivres…) réglé sur « Clair » restait blanc avec le style, avec des bandes noires illisibles : le style n'habille que les thèmes sombres de Wikipédia, mais empêchait Helium d'assombrir la page. Elle est maintenant sombre et lisible. Le noir pur du style revient en choisissant « Automatique » ou « Sombre » dans le panneau « Apparence » de Wikipédia.
+
 ## Stylus magique 1.2.27, Stylus étude 1.2.7 et Stylus téléphone 2.1.7 · WhatsApp sans la barre de gauche · 22 décembre 2026
 
 Changé :
