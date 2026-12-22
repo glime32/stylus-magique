@@ -3,6 +3,17 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus étude 1.2.9 et Stylus téléphone 2.1.9 · Startpage : bon onglet souligné, plus de trou noir · 22 décembre 2026
+
+Corrigé :
+- Startpage : dans Images, Vidéos ou Nouvelles, c'était « Tout » qui restait souligné quand la rubrique n'était pas dans l'adresse. Le trait suit maintenant l'onglet que Startpage écrit lui-même en gras. Si rien ne permet de savoir, rien n'est souligné, jamais le mauvais onglet.
+- Startpage : entre l'écran de vérification et les résultats, l'écran repassait au noir une demi-seconde. Le squelette gris reste maintenant jusqu'à l'arrivée de la page.
+
+Changé :
+- Startpage : plus de logo Startpage, ni d'icône cadeau devant « Achats ».
+
+Essayé sur des copies de la barre d'onglets et un faux Startpage, avec le vrai Stylus ; pas encore sur la vraie page de résultats, qui n'est pas enregistrée.
+
 ## Stylus magique 1.2.28, Stylus étude 1.2.8 et Stylus téléphone 2.1.8 · Wikipédia plus jamais blanc · 22 décembre 2026
 
 Corrigé :
