@@ -3,6 +3,13 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus étude 1.2.11 · Amazon lisible sur PC · 23 décembre 2026
+
+Corrigé (ton choix AZ1a : barres noires, images adoucies) :
+- Amazon : le style effaçait la loupe, les flèches et des filtres, et laissait du blanc. Il n'essaie plus de repeindre tout le site : Helium l'assombrit lui-même, et le style répare seulement ce que ce fond abîme. La loupe, les prix rouges et les filtres de gauche se lisent de nouveau, les barres du haut sont noires, les photos sont adoucies à 70 % et reprennent leurs couleurs au survol.
+- Vu sur l'accueil et une recherche, sans compte. Pas vu : panier et commande.
+- Le téléphone ne change pas.
+
 ## Stylus magique 1.2.29, Stylus étude 1.2.10 et Stylus téléphone 2.1.10 · formules de Wikipédia lisibles · 22 décembre 2026
 
 Corrigé :
