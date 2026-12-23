@@ -166,6 +166,21 @@ div.body { font-size: 110% !important; }
   domain("nexusmods.com"), domain("boursorama.com"), domain("finary.com") {
 }
 
+/*@@ etude-amazon @@*/
+/* AZ1a. Amazon n'a pas de mode sombre : Helium assombrit la page lui-même (enable-force-dark), le style ne fait que réparer ce que
+   ce fond abîme. etude.py retire Amazon de tous les blocs venus de Magique, qui effaçaient la loupe, les flèches et des filtres. */
+@-moz-document domain("amazon.fr"), domain("amazon.com") {
+:root { color-scheme: light !important; }
+/* photos et étiquettes de prix en fondu « multiply » : noires sur fond sombre */
+#a-page :is([class*="asin-"], [class*="badge" i], [class*="dm-img"], .s-image, .a-dynamic-image, .a-amazon-image), #a-page [class*="asin-"] * { mix-blend-mode: normal !important; }
+/* les grandes affiches gardent leurs couleurs et leurs titres d'origine */
+#gwm-window { color-scheme: only light; }
+#nav-belt, #nav-main, #navbar, #nav-logo { background-color: #000 !important; }
+.theming-card-background { filter: brightness(.7); }
+.theming-card-background:hover { filter: none; }
+[class*="theming-background-override"] { background-color: transparent !important; }
+}
+
 /*@@ etude-startpage @@*/
 @-moz-document domain("startpage.com") {
 :is(header, nav.inline-nav, .header-inner-container, .mobile-nav) { background-color: #000 !important; }

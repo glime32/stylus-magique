@@ -28,6 +28,7 @@ GARDE_ROUGE = re.compile(r"error|invalid|danger|destructive|problem|alert|progre
 BLANC = re.compile(r"#fff(?:fff)?\b|\bwhite\b|rgb\(\s*255\s*,\s*255\s*,\s*255\s*\)", re.I)
 VIOLET = re.compile(r"var\(--sm-violet\)|#610089\b", re.I)
 EN_PLUS = re.compile(r"/\*@@ etude-sites-en-plus @@\*/\n(?:/\*.*?\*/\n)?@-moz-document (.*?) \{\s*\}\n*", re.S)
+REFAITS = re.compile(r'"(?:https://www\.)?amazon\.(?:fr|com)')
 
 SECTIONS_ETOILES = {"etoiles-magique", "etoiles-exceptions"}
 GARDE_ETOILES = re.compile(
@@ -230,7 +231,18 @@ def ajouter_sites(sortie):
     return sortie
 
 
-def fabriquer():
+def refaire(sortie):
+    """PC : Amazon sort des blocs venus de Magique, seul etude-amazon l'habille, par-dessus le fond sombre d'Helium."""
+    for n in reversed(lire(sortie, sortie.index("==/UserStyle== */") + 17, sortie.index("/*@@ etude-"))):
+        if n.sorte != "bloc" or not REFAITS.search(n.tete):
+            continue
+        gardes = [c for c in decouper(n.tete.removeprefix("@-moz-document ")) if not REFAITS.search(c)]
+        a, b = (n.debut, n.ouvre) if gardes else etendue(sortie, n)
+        sortie = sortie[:a] + ("@-moz-document " + ", ".join(gardes) + " " if gardes else "") + sortie[b:]
+    return sortie
+
+
+def fabriquer(pc=True):
     t = MAGIQUE.read_text()
     entete, jetons, ajouts = lire_source()
     debut = t.index("==/UserStyle== */") + len("==/UserStyle== */")
@@ -308,7 +320,8 @@ def fabriquer():
     sortie = "".join(morceaux)
     sortie = re.sub(r"\n{3,}", "\n\n", sortie).rstrip() + "\n\n" + ajouts + "\n"
     sortie = ajouter_sites(sortie)
-    CIBLE.write_text(sortie)
+    # le téléphone n'a peut-être pas ce fond sombre : il garde l'habillage de Magique
+    sortie = refaire(sortie) if pc else re.sub(r"/\*@@ etude-amazon @@\*/.*?(?=/\*@@|\Z)", "", sortie, flags=re.S)
     if "--retires" in sys.argv:
         for n in tout(noeuds):
             if n in suppr and n.sorte == "bloc" and not n.tete.startswith("@") and n.section not in SECTIONS_ETOILES:
@@ -458,5 +471,6 @@ def releve(texte):
 
 
 if __name__ == "__main__":
-    texte = CIBLE.read_text() if "--releve" in sys.argv else fabriquer()
-    releve(texte)
+    if "--releve" not in sys.argv:
+        CIBLE.write_text(fabriquer())
+    releve(CIBLE.read_text())

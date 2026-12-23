@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from etude import CIBLE as ETUDE, lire  # noqa: E402
+from etude import CIBLE as ETUDE, fabriquer as assembler, lire  # noqa: E402
 
 CIBLE = ETUDE.parent / "stylus-telephone.user.css"
 VERSION = "2.1.10"
@@ -43,7 +43,7 @@ html, html * { -webkit-tap-highlight-color: color-mix(in srgb, var(--sm-violet-v
 
 
 def fabriquer():
-    t = ETUDE.read_text()
+    t = assembler(pc=False)
     debut = t.index("==/UserStyle== */") + len("==/UserStyle== */")
     retirer = [(n.debut, n.fin) for n in lire(t, debut, len(t))
                if n.sorte == "bloc" and n.tete.startswith('@-moz-document url-prefix("chrome-extension://')]
