@@ -3,6 +3,17 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus étude 1.3.0 et Stylus téléphone 2.1.11 · Startpage en deux colonnes, photos d'AliExpress · 23 décembre 2026
+
+Nouveau, Startpage sur une fenêtre d'au moins 1300 px :
+- Les résultats sont sur deux colonnes, de gauche à droite puis ligne par ligne. 10 résultats entiers à l'écran au lieu de 5. La fiche, quand il y en a une, prend le haut de la colonne de droite.
+- Les filtres et les onglets sont à droite de la barre de recherche, sur deux petites lignes. Les filtres partent quand on descend, les onglets restent.
+- Le logo ne prend plus de place, les numéros de page sont au milieu, et le squelette gris a la même forme que la page.
+- Plus étroit, rien ne change. Fait d'après la structure de la rubrique « Tout » ; Images, Vidéos et Nouvelles gardent leurs résultats comme avant.
+
+Corrigé, AliExpress :
+- Les photos des produits étaient cachées par un voile que le style prenait pour une fenêtre et peignait en noir. Les étoiles et le logo, sombres sur fond noir, sont éclaircis.
+
 ## Stylus étude 1.2.11 · Amazon lisible sur PC · 23 décembre 2026
 
 Corrigé (ton choix AZ1a : barres noires, images adoucies) :
