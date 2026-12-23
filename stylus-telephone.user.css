@@ -4836,6 +4836,7 @@ html { --bs-body-color: var(--sm-texte) !important; --bs-emphasis-color: var(--s
 }
 @-moz-document domain("bbs.archlinux.org") {
 :is(#punindex, #punviewforum, #punviewtopic, #punsearch, #punlogin, #punprofile, .pun, .punwrap, #brdmenu, #brdheader, .box, .inbox) { background: #000 !important; }
+#brdmenu :is(ul, li, a, span) { background: #000 !important; }
 #brdmenu a { color: var(--sm-lien-menu) !important; }
 }
 @-moz-document domain("codechef.com") {

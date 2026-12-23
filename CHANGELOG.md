@@ -9,6 +9,7 @@ Corrigé (téléphone seulement, pour l'écran OLED) :
 - Wikipédia, Wiktionnaire, Wikiversité et les autres wikis de Wikimedia restaient blancs quand ils sont réglés sur « Clair » : le style comptait sur le fond sombre forcé d'Helium, qui n'est pas garanti sur le téléphone. Ils sont maintenant en noir pur, texte gris clair. Les schémas noirs sur fond transparent gardent un fond clair, sinon ils disparaîtraient.
 - Minecraft Wiki, Mathraining et la version mobile de Fandom : l'habillage noir s'applique aussi à leur thème clair.
 - Bandeaux du haut restés blancs : forum d'Arch Linux, CodeChef, Webtoons, Stack Overflow et ses voisins.
+- Vu sur un écran simulé de la taille de l'A54, pas encore sur le téléphone. Pas revus, faute de réponse pendant l'essai : Webtoons, le menu du forum d'Arch Linux et les initiales de Mathraining.
 
 Nouveau :
 - `tools/noir.py` mesure la part de noir, de gris et de clair d'une liste de sites publics, à la taille de l'A54, sans et avec le style ; `noir-tri.py` classe les résultats, `noir-tout.sh` et `noir-essai.sh` les lancent, `liste-sites.py` fait la liste à partir du style.

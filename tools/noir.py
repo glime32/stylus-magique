@@ -82,7 +82,8 @@ async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
         force = ["--blink-settings=forceDarkModeEnabled=true", "--enable-features=WebContentsForceDark"] if args.force else []
-        nav = await p.chromium.launch(executable_path=HELIUM, headless=True, args=force)
+        # sans carte graphique : sinon la capture attend les rendus Blender du PC fixe
+        nav = await p.chromium.launch(executable_path=HELIUM, headless=True, args=["--disable-gpu", *force])
         contexte = await nav.new_context(**A54, color_scheme="dark", locale="fr-FR", bypass_csp=True)
         verrou = asyncio.Semaphore(args.pages)
 
