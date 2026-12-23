@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus téléphone
 @namespace      glime32.stylus-telephone
-@version        2.1.11
+@version        2.2.0
 @description    Stylus étude pour le Galaxy A54 (Titanium) : à installer seul, sans Magique ni Étude
 @author         glime32
 @license        MIT
@@ -1847,7 +1847,7 @@ html.skin-theme-clientpref-night {
 
 /*@@ bcp de site @@*/
 @-moz-document domain("mathraining.be") {
-html[data-bs-theme="dark"] {
+html[data-bs-theme] {
     --bs-body-bg: #000000 !important; --bs-body-bg-rgb: 0, 0, 0 !important;
     --bs-secondary-bg: var(--sm-violet-fonce) !important; --bs-secondary-bg-rgb: 26, 0, 38 !important;
     --bs-tertiary-bg: #000000 !important; --bs-tertiary-bg-rgb: 0, 0, 0 !important;
@@ -1859,21 +1859,21 @@ html[data-bs-theme="dark"] {
     --bs-primary-text-emphasis: var(--sm-texte) !important; --bs-focus-ring-color: color-mix(in srgb, var(--sm-violet) 60%, transparent) !important;
     color-scheme: dark !important;
   }
-  html[data-bs-theme="dark"] body { background: #000000 !important; }
-  html[data-bs-theme="dark"] nav.navbar.fixed-top { background: #000000 !important; border-bottom: 2px solid var(--sm-bouton-bord) !important; }
-  html[data-bs-theme="dark"] :is(.home, .home-stats, .module, .card, .card-header) { background-color: #000000 !important; border-color: var(--sm-bouton-bord) !important; }
-  html[data-bs-theme="dark"] :is(.table-ld-primary, .bg-as-table-ld-primary, td.title) { background-color: var(--sm-violet-fonce) !important; border-color: var(--sm-bouton-bord) !important; color: var(--sm-titre) !important; }
-  html[data-bs-theme="dark"] .text-color-mt-blue { color: var(--sm-texte) !important; }
-  html[data-bs-theme="dark"] nav.navbar .text-color-mt-blue { color: var(--sm-violet-vif) !important; }
-  html[data-bs-theme="dark"] .btn-ld-light-dark { background-color: var(--sm-bouton-fond) !important; border-color: var(--sm-bouton-bord) !important; color: var(--sm-texte) !important; }
-  html[data-bs-theme="dark"] .btn-ld-light-dark:hover { background-color: var(--sm-violet) !important; }
-  html[data-bs-theme="dark"] .btn-primary { --bs-btn-bg: var(--sm-violet); --bs-btn-border-color: var(--sm-bouton-bord); --bs-btn-hover-bg: var(--sm-bouton-fond); --bs-btn-hover-border-color: var(--sm-violet-vif); --bs-btn-active-bg: var(--sm-actif-fond); --bs-btn-active-border-color: var(--sm-bouton-bord); --bs-btn-disabled-bg: var(--sm-violet-moyen); --bs-btn-disabled-border-color: var(--sm-ligne); }
-  html[data-bs-theme="dark"] .btn-outline-primary { --bs-btn-color: var(--sm-texte); --bs-btn-border-color: var(--sm-bouton-bord); --bs-btn-hover-bg: var(--sm-survol); --bs-btn-hover-border-color: var(--sm-bouton-bord); --bs-btn-active-bg: var(--sm-actif-fond); }
-  html[data-bs-theme="dark"] .pagination { --bs-pagination-bg: #000000; --bs-pagination-color: #ffffff; --bs-pagination-border-color: var(--sm-bouton-bord); --bs-pagination-hover-bg: var(--sm-survol); --bs-pagination-hover-color: var(--sm-texte); --bs-pagination-hover-border-color: var(--sm-bouton-bord); --bs-pagination-active-bg: var(--sm-actif-fond); --bs-pagination-active-border-color: var(--sm-bouton-bord); --bs-pagination-disabled-bg: #000000; --bs-pagination-disabled-border-color: var(--sm-ligne); }
-  html[data-bs-theme="dark"] .dropdown-menu { --bs-dropdown-bg: #000000; --bs-dropdown-border-color: var(--sm-bouton-bord); --bs-dropdown-link-hover-bg: var(--sm-lien); --bs-dropdown-link-active-bg: var(--sm-lien); }
-  html[data-bs-theme="dark"] :is(.form-control, .form-select) { background-color: #000000 !important; border-color: var(--sm-champ-bord) !important; color: var(--sm-texte) !important; }
-  html[data-bs-theme="dark"] :is(.form-control, .form-select):focus { box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--sm-bouton-bord) 60%, transparent) !important; }
-  html[data-bs-theme="dark"] :is(main, .container) a:not(.btn):not(.page-link):not(.dropdown-item):not(.nav-link):not(.navbar-brand) {
+  html[data-bs-theme] body { background: #000000 !important; }
+  html[data-bs-theme] nav.navbar.fixed-top { background: #000000 !important; border-bottom: 2px solid var(--sm-bouton-bord) !important; }
+  html[data-bs-theme] :is(.home, .home-stats, .module, .card, .card-header) { background-color: #000000 !important; border-color: var(--sm-bouton-bord) !important; }
+  html[data-bs-theme] :is(.table-ld-primary, .bg-as-table-ld-primary, td.title) { background-color: var(--sm-violet-fonce) !important; border-color: var(--sm-bouton-bord) !important; color: var(--sm-titre) !important; }
+  html[data-bs-theme] .text-color-mt-blue { color: var(--sm-texte) !important; }
+  html[data-bs-theme] nav.navbar .text-color-mt-blue { color: var(--sm-violet-vif) !important; }
+  html[data-bs-theme] .btn-ld-light-dark { background-color: var(--sm-bouton-fond) !important; border-color: var(--sm-bouton-bord) !important; color: var(--sm-texte) !important; }
+  html[data-bs-theme] .btn-ld-light-dark:hover { background-color: var(--sm-violet) !important; }
+  html[data-bs-theme] .btn-primary { --bs-btn-bg: var(--sm-violet); --bs-btn-border-color: var(--sm-bouton-bord); --bs-btn-hover-bg: var(--sm-bouton-fond); --bs-btn-hover-border-color: var(--sm-violet-vif); --bs-btn-active-bg: var(--sm-actif-fond); --bs-btn-active-border-color: var(--sm-bouton-bord); --bs-btn-disabled-bg: var(--sm-violet-moyen); --bs-btn-disabled-border-color: var(--sm-ligne); }
+  html[data-bs-theme] .btn-outline-primary { --bs-btn-color: var(--sm-texte); --bs-btn-border-color: var(--sm-bouton-bord); --bs-btn-hover-bg: var(--sm-survol); --bs-btn-hover-border-color: var(--sm-bouton-bord); --bs-btn-active-bg: var(--sm-actif-fond); }
+  html[data-bs-theme] .pagination { --bs-pagination-bg: #000000; --bs-pagination-color: #ffffff; --bs-pagination-border-color: var(--sm-bouton-bord); --bs-pagination-hover-bg: var(--sm-survol); --bs-pagination-hover-color: var(--sm-texte); --bs-pagination-hover-border-color: var(--sm-bouton-bord); --bs-pagination-active-bg: var(--sm-actif-fond); --bs-pagination-active-border-color: var(--sm-bouton-bord); --bs-pagination-disabled-bg: #000000; --bs-pagination-disabled-border-color: var(--sm-ligne); }
+  html[data-bs-theme] .dropdown-menu { --bs-dropdown-bg: #000000; --bs-dropdown-border-color: var(--sm-bouton-bord); --bs-dropdown-link-hover-bg: var(--sm-lien); --bs-dropdown-link-active-bg: var(--sm-lien); }
+  html[data-bs-theme] :is(.form-control, .form-select) { background-color: #000000 !important; border-color: var(--sm-champ-bord) !important; color: var(--sm-texte) !important; }
+  html[data-bs-theme] :is(.form-control, .form-select):focus { box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--sm-bouton-bord) 60%, transparent) !important; }
+  html[data-bs-theme] :is(main, .container) a:not(.btn):not(.page-link):not(.dropdown-item):not(.nav-link):not(.navbar-brand) {
     text-decoration: underline !important; text-decoration-color: var(--sm-lien-trait) !important;
     text-decoration-thickness: 2px !important; text-underline-offset: 3px !important;
   }
@@ -2232,26 +2232,26 @@ body:not(:has(#learnocaml-exo-toolbar,#learnocaml-main-toolbar)) h2{color:var(--
   }
 }
 @-moz-document domain("minecraft.wiki") {
-body.wgl-theme-dark {
+body[class*="wgl-theme-"] {
     --background-color-base: #000000 !important; --background-color-neutral-subtle: var(--sm-surface) !important;
     --background-color-neutral: var(--sm-violet-fonce) !important; --background-color-interactive-subtle: #000000 !important;
     --background-color-interactive: var(--sm-actif-fond) !important; --border-color-base: var(--sm-bouton-bord) !important;
     --border-color-subtle: var(--sm-ligne) !important; --color-progressive: var(--sm-texte) !important;
     color-scheme: dark !important; background-color: #000000 !important;
   }
-  body.wgl-theme-dark :is(#content, .mw-body) { background-color: #000000 !important; border-color: var(--sm-bouton-bord) !important; }
-  body.wgl-theme-dark :is(figure, figcaption, .thumbinner, .infobox, .notaninfobox, .wikitable, .toc, #toc, .navbox) { background-color: var(--sm-surface) !important; border-color: var(--sm-ligne) !important; }
-  body.wgl-theme-dark :is(.wikitable > * > tr > th, .infobox th, .notaninfobox th, .navbox-title) { background-color: var(--sm-violet-fonce) !important; }
-  body.wgl-theme-dark #p-personal { background-color: #000000 !important; }
-  body.wgl-theme-dark :is(#simpleSearch, #searchInput, .cdx-search-input__input-wrapper, .cdx-text-input__input) { background-color: #000000 !important; border-color: var(--sm-champ-bord) !important; color: var(--sm-texte) !important; }
-  body.wgl-theme-dark .vector-menu-heading { background-color: var(--sm-violet-fonce) !important; }
-  body.wgl-theme-dark #bodyContent a:not(.new):not(.image):not(.mw-file-description) {
+  body[class*="wgl-theme-"] :is(#content, .mw-body) { background-color: #000000 !important; border-color: var(--sm-bouton-bord) !important; }
+  body[class*="wgl-theme-"] :is(figure, figcaption, .thumbinner, .infobox, .notaninfobox, .wikitable, .toc, #toc, .navbox) { background-color: var(--sm-surface) !important; border-color: var(--sm-ligne) !important; }
+  body[class*="wgl-theme-"] :is(.wikitable > * > tr > th, .infobox th, .notaninfobox th, .navbox-title) { background-color: var(--sm-violet-fonce) !important; }
+  body[class*="wgl-theme-"] #p-personal { background-color: #000000 !important; }
+  body[class*="wgl-theme-"] :is(#simpleSearch, #searchInput, .cdx-search-input__input-wrapper, .cdx-text-input__input) { background-color: #000000 !important; border-color: var(--sm-champ-bord) !important; color: var(--sm-texte) !important; }
+  body[class*="wgl-theme-"] .vector-menu-heading { background-color: var(--sm-violet-fonce) !important; }
+  body[class*="wgl-theme-"] #bodyContent a:not(.new):not(.image):not(.mw-file-description) {
     color: var(--sm-lien) !important; text-decoration: underline !important; text-decoration-color: var(--sm-lien-trait) !important;
     text-decoration-thickness: 2px !important; text-underline-offset: 3px !important;
   }
 }
 @-moz-document domain("fandom.com") {
-body[class*="theme-fandomdesktop"] {
+body[class*="theme-fandom"] {
     --theme-page-background-color: #000000 !important; --theme-page-background-color--rgb: 0, 0, 0 !important;
     --theme-page-background-color--secondary: var(--sm-surface) !important; --theme-page-background-color--secondary--rgb: 10, 0, 16 !important;
     --theme-page-text-color: var(--sm-texte) !important; --theme-page-text-color--rgb: 230, 230, 230 !important;
@@ -2278,12 +2278,12 @@ body[class*="theme-fandomdesktop"] {
     --fandom-global-nav-icon-border-color--hover: var(--sm-bouton-bord) !important;
     color-scheme: dark !important;
   }
-  body[class*="theme-fandomdesktop"] .page-content a:not(.wds-button):not(.image) {
+  body[class*="theme-fandom"] .page-content a:not(.wds-button):not(.image) {
     text-decoration: underline !important; text-decoration-color: var(--sm-lien-trait) !important;
     text-decoration-thickness: 2px !important; text-underline-offset: 3px !important;
   }
-  body[class*="theme-fandomdesktop"] :is(.global-top-navigation, .global-navigation) { background-color: #000000 !important; border-color: var(--sm-ligne) !important; }
-  body[class*="theme-fandomdesktop"] .global-top-navigation input { background-color: #000000 !important; color: var(--sm-texte) !important; border-color: var(--sm-champ-bord) !important; }
+  body[class*="theme-fandom"] :is(.global-top-navigation, .global-navigation) { background-color: #000000 !important; border-color: var(--sm-ligne) !important; }
+  body[class*="theme-fandom"] .global-top-navigation input { background-color: #000000 !important; color: var(--sm-texte) !important; border-color: var(--sm-champ-bord) !important; }
 }
 @-moz-document domain("desmos.com"), domain("geogebra.org") {
 :root { color-scheme: only light !important; filter: invert(1) hue-rotate(180deg) brightness(.785) !important; background-color: #ffffff !important; caret-color: #ff7171 !important; }
@@ -4794,6 +4794,59 @@ html:is(:has(#anubis_challenge), :not(:has(> body > *))) body {
 :is(html, body, body > .MuiBox-root):not(#z) { background-color: #000 !important; }
 :is(.MuiPaper-elevation0, .MuiPaper-outlined, section > ul > li > div.MuiBox-root, .MuiStack-root > a.MuiBox-root):not(#z) { background-color: #000 !important; }
 .MuiStack-root > a.MuiBox-root:not(#z) { border: 1px solid var(--sm-carte-bord) !important; }
+}
+
+/*@@ telephone-wikis @@*/
+/* réglés sur « Clair », les wikis comptent sur le fond forcé d'Helium, absent du téléphone */
+@-moz-document domain("wikipedia.org"), domain("wiktionary.org"), domain("wikibooks.org"), domain("wikiversity.org"), domain("wikisource.org"), domain("wikiquote.org"), domain("wikivoyage.org"), domain("wikinews.org"), domain("wikidata.org"), domain("wikimedia.org"), domain("mediawiki.org"), domain("minecraft.wiki") {
+html.skin-theme-clientpref-day {
+  color-scheme: dark !important; background: #000 !important;
+  --color-base: var(--sm-texte) !important; --color-emphasized: var(--sm-titre) !important; --color-neutral: var(--sm-texte) !important;
+  --color-subtle: var(--sm-pale) !important; --color-placeholder: var(--sm-pale) !important; --color-disabled: #6a6a6a !important;
+  --color-progressive: var(--sm-lien) !important; --color-progressive--hover: var(--sm-lien) !important; --color-visited: var(--sm-lien-vu) !important;
+  --color-destructive: var(--sm-rouge-vif) !important; --color-error: var(--sm-rouge-vif) !important; --color-destructive--visited: #c98a8a !important;
+  --background-color-base: #000 !important; --background-color-neutral: var(--sm-violet-fonce) !important; --background-color-neutral-subtle: #000 !important;
+  --background-color-interactive: var(--sm-actif-fond) !important; --background-color-interactive-subtle: #000 !important;
+  --background-color-progressive: var(--sm-violet) !important; --background-color-progressive-subtle: var(--sm-actif-fond) !important;
+  --background-color-disabled: #1a1a1a !important; --background-color-disabled-subtle: #0a0a0c !important;
+  --background-color-notice-subtle: var(--sm-violet-fonce) !important; --background-color-warning-subtle: #171204 !important;
+  --background-color-error-subtle: #1a0808 !important; --background-color-success-subtle: #07140d !important;
+  --border-color-base: var(--sm-bouton-bord) !important; --border-color-subtle: var(--sm-ligne) !important; --border-color-muted: var(--sm-ligne) !important;
+  --border-color-interactive: #6a6a6a !important;
+}
+html.skin-theme-clientpref-day :is(body, #mw-mf-page-center, #content, .mw-body, .header-container, .banner-container, .minerva-header, .mw-footer, .pre-content, .post-content) { background-color: #000 !important; color: var(--sm-texte) !important; }
+html.skin-theme-clientpref-day #content :is(table, tr, th, td, caption, div, p):is([style*="background"], .infobox, .infobox_v2, .infobox_v3, .navbox, .wikitable, .wikitable *, .toc) { background-color: #000 !important; color: var(--sm-texte) !important; border-color: var(--sm-ligne) !important; }
+html.skin-theme-clientpref-day #content :is(th, caption) { color: var(--sm-titre) !important; }
+html.skin-theme-clientpref-day #content a:not(.new, .mw-file-description, .cdx-button, [role=button]) { color: var(--sm-lien) !important; }
+html.skin-theme-clientpref-day :is(.minerva-icon, .mw-ui-icon) { filter: none !important; }
+/* schémas noirs sur fond transparent : le fond clair ne se voit qu'à travers eux */
+html.skin-theme-clientpref-day body:not([class*="wgl-theme"]) #content .mw-file-element:is([src*=".svg"], [src*=".png"]) { background-color: #c8c8c8 !important; }
+html.skin-theme-clientpref-day :is(body, #mw-mf-viewport, #mw-mf-page-center, .header-container) { background-image: none !important; }
+html.skin-theme-clientpref-day .branding-box img { filter: invert(1) brightness(.785) !important; }
+}
+
+@-moz-document domain("minecraft.wiki") {
+:root { --base-background: linear-gradient(#000, #000) !important; --mobile-header-background: linear-gradient(#000, #000) !important; --mobile-header-background-color: #000 !important; --content-background-color: #000 !important; --content-text-color: var(--sm-texte) !important; }
+}
+
+/*@@ telephone-clairs @@*/
+@-moz-document domain("mathraining.be") {
+html { --bs-body-color: var(--sm-texte) !important; --bs-emphasis-color: var(--sm-titre) !important; --bs-heading-color: var(--sm-titre) !important; --bs-secondary-color: var(--sm-pale) !important; }
+.text-color-black-white { color: var(--sm-titre) !important; }
+}
+@-moz-document domain("bbs.archlinux.org") {
+:is(#punindex, #punviewforum, #punviewtopic, #punsearch, #punlogin, #punprofile, .pun, .punwrap, #brdmenu, #brdheader, .box, .inbox) { background: #000 !important; }
+#brdmenu a { color: var(--sm-lien-menu) !important; }
+}
+@-moz-document domain("codechef.com") {
+:is(header, .mobileNavigation, .l-main-header) { background: #000 !important; }
+:is(header, .mobileNavigation) a { color: var(--sm-lien-menu) !important; }
+}
+@-moz-document domain("stackexchange.com"), domain("stackoverflow.com"), domain("superuser.com"), domain("askubuntu.com"), domain("serverfault.com"), domain("mathoverflow.net") {
+.site-header { background: #000 !important; }
+}
+@-moz-document domain("webtoons.com") {
+header { background: #000 !important; }
 }
 
 /*@@ telephone @@*/

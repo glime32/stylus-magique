@@ -1,0 +1,52 @@
+/*@@ telephone-wikis @@*/
+/* réglés sur « Clair », les wikis comptent sur le fond forcé d'Helium, absent du téléphone */
+@-moz-document domain("wikipedia.org"), domain("wiktionary.org"), domain("wikibooks.org"), domain("wikiversity.org"), domain("wikisource.org"), domain("wikiquote.org"), domain("wikivoyage.org"), domain("wikinews.org"), domain("wikidata.org"), domain("wikimedia.org"), domain("mediawiki.org"), domain("minecraft.wiki") {
+html.skin-theme-clientpref-day {
+  color-scheme: dark !important; background: #000 !important;
+  --color-base: var(--sm-texte) !important; --color-emphasized: var(--sm-titre) !important; --color-neutral: var(--sm-texte) !important;
+  --color-subtle: var(--sm-pale) !important; --color-placeholder: var(--sm-pale) !important; --color-disabled: #6a6a6a !important;
+  --color-progressive: var(--sm-lien) !important; --color-progressive--hover: var(--sm-lien) !important; --color-visited: var(--sm-lien-vu) !important;
+  --color-destructive: var(--sm-rouge-vif) !important; --color-error: var(--sm-rouge-vif) !important; --color-destructive--visited: #c98a8a !important;
+  --background-color-base: #000 !important; --background-color-neutral: var(--sm-violet-fonce) !important; --background-color-neutral-subtle: #000 !important;
+  --background-color-interactive: var(--sm-actif-fond) !important; --background-color-interactive-subtle: #000 !important;
+  --background-color-progressive: var(--sm-violet) !important; --background-color-progressive-subtle: var(--sm-actif-fond) !important;
+  --background-color-disabled: #1a1a1a !important; --background-color-disabled-subtle: #0a0a0c !important;
+  --background-color-notice-subtle: var(--sm-violet-fonce) !important; --background-color-warning-subtle: #171204 !important;
+  --background-color-error-subtle: #1a0808 !important; --background-color-success-subtle: #07140d !important;
+  --border-color-base: var(--sm-bouton-bord) !important; --border-color-subtle: var(--sm-ligne) !important; --border-color-muted: var(--sm-ligne) !important;
+  --border-color-interactive: #6a6a6a !important;
+}
+html.skin-theme-clientpref-day :is(body, #mw-mf-page-center, #content, .mw-body, .header-container, .banner-container, .minerva-header, .mw-footer, .pre-content, .post-content) { background-color: #000 !important; color: var(--sm-texte) !important; }
+html.skin-theme-clientpref-day #content :is(table, tr, th, td, caption, div, p):is([style*="background"], .infobox, .infobox_v2, .infobox_v3, .navbox, .wikitable, .wikitable *, .toc) { background-color: #000 !important; color: var(--sm-texte) !important; border-color: var(--sm-ligne) !important; }
+html.skin-theme-clientpref-day #content :is(th, caption) { color: var(--sm-titre) !important; }
+html.skin-theme-clientpref-day #content a:not(.new, .mw-file-description, .cdx-button, [role=button]) { color: var(--sm-lien) !important; }
+html.skin-theme-clientpref-day :is(.minerva-icon, .mw-ui-icon) { filter: none !important; }
+/* schémas noirs sur fond transparent : le fond clair ne se voit qu'à travers eux */
+html.skin-theme-clientpref-day body:not([class*="wgl-theme"]) #content .mw-file-element:is([src*=".svg"], [src*=".png"]) { background-color: #c8c8c8 !important; }
+html.skin-theme-clientpref-day :is(body, #mw-mf-viewport, #mw-mf-page-center, .header-container) { background-image: none !important; }
+html.skin-theme-clientpref-day .branding-box img { filter: invert(1) brightness(.785) !important; }
+}
+
+@-moz-document domain("minecraft.wiki") {
+:root { --base-background: linear-gradient(#000, #000) !important; --mobile-header-background: linear-gradient(#000, #000) !important; --mobile-header-background-color: #000 !important; --content-background-color: #000 !important; --content-text-color: var(--sm-texte) !important; }
+}
+
+/*@@ telephone-clairs @@*/
+@-moz-document domain("mathraining.be") {
+html { --bs-body-color: var(--sm-texte) !important; --bs-emphasis-color: var(--sm-titre) !important; --bs-heading-color: var(--sm-titre) !important; --bs-secondary-color: var(--sm-pale) !important; }
+.text-color-black-white { color: var(--sm-titre) !important; }
+}
+@-moz-document domain("bbs.archlinux.org") {
+:is(#punindex, #punviewforum, #punviewtopic, #punsearch, #punlogin, #punprofile, .pun, .punwrap, #brdmenu, #brdheader, .box, .inbox) { background: #000 !important; }
+#brdmenu a { color: var(--sm-lien-menu) !important; }
+}
+@-moz-document domain("codechef.com") {
+:is(header, .mobileNavigation, .l-main-header) { background: #000 !important; }
+:is(header, .mobileNavigation) a { color: var(--sm-lien-menu) !important; }
+}
+@-moz-document domain("stackexchange.com"), domain("stackoverflow.com"), domain("superuser.com"), domain("askubuntu.com"), domain("serverfault.com"), domain("mathoverflow.net") {
+.site-header { background: #000 !important; }
+}
+@-moz-document domain("webtoons.com") {
+header { background: #000 !important; }
+}

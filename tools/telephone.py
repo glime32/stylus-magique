@@ -16,7 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from etude import CIBLE as ETUDE, fabriquer as assembler, lire  # noqa: E402
 
 CIBLE = ETUDE.parent / "stylus-telephone.user.css"
-VERSION = "2.1.11"
+AJOUTS = ETUDE.parent / "etude" / "telephone.css"
+VERSION = "2.2.0"
 
 ENTETE = f"""/* ==UserStyle==
 @name           Stylus téléphone
@@ -53,7 +54,13 @@ def fabriquer():
         pos = b
     corps.append(t[pos:])
     texte = re.sub(r"\n{3,}", "\n\n", "".join(corps)).strip("\n")
-    CIBLE.write_text(ENTETE + "\n" + texte + "\n" + TOUCHER)
+    # ces trois sites arrivent en clair sur le téléphone : leur habillage sombre vaut pour tous leurs thèmes
+    for ancien, nouveau in (("theme-fandomdesktop", "theme-fandom"), ("body.wgl-theme-dark", 'body[class*="wgl-theme-"]'),
+                            ('html[data-bs-theme="dark"]', "html[data-bs-theme]")):
+        if ancien not in texte:
+            sys.exit(f"« {ancien} » n'est plus dans Magique : revoir telephone.py")
+        texte = texte.replace(ancien, nouveau)
+    CIBLE.write_text(ENTETE + "\n" + texte + "\n\n" + AJOUTS.read_text() + TOUCHER)
     print(f"{len(retirer)} bloc(s) des pages de Stylus retiré(s), {CIBLE.stat().st_size // 1024} Ko")
 
 
