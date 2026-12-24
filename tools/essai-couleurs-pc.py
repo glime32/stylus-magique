@@ -66,18 +66,19 @@ def attendre(page, code, voulu=None, delai=15):
         time.sleep(0.2)
 
 
-def ouvrir(adresse, pret, delai=25):
-    """Se rattache à chaque essai : une liaison prise pendant le chargement reste sur la page vide."""
-    ident = nav.appel("Target.createTarget", url=adresse)["targetId"]
-    fin = time.time() + delai
-    while True:
-        time.sleep(0.4)
-        page = WS(f"ws://127.0.0.1:{h.port}/devtools/page/{ident}")
-        if page.js(f"location.href !== 'about:blank' && document.readyState === 'complete' && !!({pret})"):
-            return ident, page
-        if time.time() > fin:
-            sys.exit(f"RATÉ  {adresse} ne s'ouvre pas : {page.js('location.href + ` ` + document.readyState')}")
-        page.s.close()
+def ouvrir(adresse, pret):
+    """Helium sans fenêtre laisse parfois un onglet neuf sur about:blank, même sans extension : on le rouvre."""
+    for essai in range(6):
+        ident = nav.appel("Target.createTarget", url=adresse)["targetId"]
+        fin = time.time() + (4 if essai < 4 else 15)
+        while time.time() < fin:
+            time.sleep(0.4)
+            page = WS(f"ws://127.0.0.1:{h.port}/devtools/page/{ident}")
+            if page.js(f"location.href !== 'about:blank' && document.readyState === 'complete' && !!({pret})"):
+                return ident, page
+            page.s.close()
+        nav.appel("Target.closeTarget", targetId=ident)
+    sys.exit(f"RATÉ  {adresse} ne s'ouvre pas")
 
 
 def theme(couleur):

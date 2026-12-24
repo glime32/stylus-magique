@@ -11,7 +11,7 @@ Changé, sans différence à l'écran :
 - Le téléphone ne suit pas le thème du PC : son fichier n'a pas changé.
 
 Nouveau, pas encore allumé :
-- `couleurs-pc/`, une petite extension qui donne aux sites les couleurs écrites par la commande `couleur`. Pas encore essayée dans un navigateur : `tools/essai-couleurs-pc.py` le fera.
+- `couleurs-pc/`, une petite extension qui donne aux sites les couleurs écrites par la commande `couleur`. Essayée dans un Helium jetable (`tools/essai-couleurs-pc.py`) : les pages ouvertes changent sans recharger, les neuves ont la bonne couleur dès le début.
 
 ## Stylus téléphone 2.2.0 · wikis en noir sur l'A54 · 23 décembre 2026
 
