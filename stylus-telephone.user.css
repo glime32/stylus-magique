@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus téléphone
 @namespace      glime32.stylus-telephone
-@version        2.2.2
+@version        2.2.3
 @description    Stylus étude pour le Galaxy A54 (Titanium) : à installer seul, sans Magique ni Étude
 @author         glime32
 @license        MIT
@@ -4645,10 +4645,35 @@ div.body { font-size: 110% !important; }
 #learnocaml-exo-editor-pane .ace_cursor { border-left-color: var(--sm-rouge) !important; }
 }
 
+/*@@ etude-clair-sur-clair @@*/
+/* Texte clair sur fond clair, trouvé par tools/contraste.py. Bouton clair du site : le fond forcé d'Helium retournait son texte noir en
+   blanc, on lui rend ses couleurs. Dégradé ou carte resté clair sous un texte éclairci par le gabarit : fond sombre. */
+@-moz-document domain("store.steampowered.com") {
+:is(.btnv6_white_transparent, .home_seasonal_banner_button) { color-scheme: only light !important; }
+}
+@-moz-document domain("gog.com") {
+.button-primary.add-to-cart { color-scheme: only light !important; }
+}
+@-moz-document domain("minecraft.wiki") {
+li[id^="ca-"].mw-list-item:not(.selected) { color-scheme: only light !important; }
+}
+@-moz-document domain("openclassrooms.edu") {
+section:has(p.MuiTypography-subheading) { background: var(--sm-surface) !important; }
+}
+@-moz-document domain("geeksforgeeks.org") {
+[class*="homePageArticleCard__"] { background: var(--sm-surface) !important; }
+:is(#topMainHeader, .containerSubheader) { background-color: #000 !important; }
+}
+@-moz-document domain("meteofrance.com") {
+.mf-map-wrapper :is(.liste_timepicker li, .mf-location-picker, .forecast-marker-badge .icon_text, li > a:has(> .wp-label)):not(#z) { background-color: var(--sm-surface) !important; }
+}
+
 /*@@ etude-aliexpress @@*/
 /* Un voile transparent posé sur chaque photo s'appelle « hoverModal » : pris pour une fenêtre, il était peint en noir. */
 @-moz-document domain("aliexpress.com") {
 [class*="hoverModal"]:not(#z) { background-color: transparent !important; border: 0 !important; box-shadow: none !important; }
+/* bande des soldes et des frais d'importation : son fond clair est une image, que le gabarit laissait sous un texte clair */
+[class*="cards2023--sale"][class*="Carousel"] { background: var(--sm-surface) !important; }
 /* étoiles et logo : dessins sombres faits pour une page blanche */
 [class*="star" i] img { filter: invert(1) !important; }
 [class*="logo" i]:not([class*="logo" i] *, [class*="login" i]) { filter: invert(1) hue-rotate(180deg) !important; }

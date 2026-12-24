@@ -3,6 +3,17 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus étude 1.3.5 et Stylus téléphone 2.2.3 · plus de texte clair sur fond clair · 24 décembre 2026
+
+Corrigé, contraste mesuré au pixel avec le fond sombre forcé d'Helium :
+- Amazon : boutons jaunes et orange (panier, achat, lots) et badge vert de réduction, en texte noir comme sur le site. « Ajouter au panier » : 1,39 → 13,61. Helium retournait leur texte en blanc, avec ou sans Étude.
+- AliExpress : bande « Des frais d'importation… » en fond sombre. 1,57 → 11,82.
+- Même retournement, même remède : « Tout voir » et la rétrospective de Steam, « Ajouter au panier » de GOG, onglets de Minecraft Wiki.
+- Fond resté clair sous un texte clair, maintenant sombre : cartes et barre du haut de GeeksforGeeks, étiquettes de la carte de Météo-France, bannière d'OpenClassrooms.
+- Sur les pages essayées de ces huit sites, plus aucun texte sous 4,5 sur un fond clair. Le reste ne change pas : 259 693 éléments comparés sur des pages fabriquées, aucun écart. Panier d'Amazon et paiement pas essayés. Amazon n'est corrigé que sur le PC.
+
+Nouveau : `tools/contraste.py` trouve les textes illisibles d'une vraie page.
+
 ## Stylus étude 1.3.4 et Stylus téléphone 2.2.2 · Startpage, plus d'écran noir · 24 décembre 2026
 
 Corrigé :
