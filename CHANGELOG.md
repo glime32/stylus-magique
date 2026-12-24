@@ -3,6 +3,11 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus étude 1.3.2 et Stylus magique 1.2.31 · variables renommées · 24 décembre 2026
+
+Changé, sans différence à l'écran :
+- Les couleurs du thème du PC passent par des variables `--pc-*`, un nom neutre : l'ancien donnait un pseudo que n'importe quel site pouvait lire. Aucun autre changement, `tools/meme-aspect.py` le vérifie.
+
 ## Stylus étude 1.3.1 et Stylus magique 1.2.30 · prêts à suivre le thème du PC · 24 décembre 2026
 
 Changé, sans différence à l'écran :

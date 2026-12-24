@@ -409,8 +409,8 @@ def couleurs(sel, nom, v, decls, etroite):
 
 
 def sans_theme(texte):
-    """var(--glime-x, couleur) devient couleur : ce que voit un navigateur sans les couleurs du PC."""
-    return re.sub(r"var\(--glime-[\w-]+,\s*((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)", r"\1", texte)
+    """var(--pc-x, couleur) devient couleur : ce que voit un navigateur sans les couleurs du PC."""
+    return re.sub(r"var\(--(?:pc|glime)-[\w-]+,\s*((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)", r"\1", texte)
 
 
 def vider(noeuds, suppr):

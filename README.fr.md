@@ -57,7 +57,7 @@ Le style de ma page [Nouvel onglet](https://github.com/glime32/nouvel-onglet-cou
 - rouge seulement pour le danger et les erreurs, le curseur de texte, le contour au clavier et le champ où l'on tape ;
 - les pieds de page, liens Aide / Confidentialité et bannières « Essayer Premium » restent cachés.
 
-Toutes les couleurs sont des variables `--sm-*` déclarées une seule fois en haut du fichier. Les accents acceptent aussi des variables `--glime-*` venues d'ailleurs (l'extension Nouvel onglet, `theme-sites.js`, y met la couleur du thème du PC) ; sans elles, rien ne change.
+Toutes les couleurs sont des variables `--sm-*` déclarées une seule fois en haut du fichier. Les accents acceptent aussi des variables `--pc-*` venues d'ailleurs (l'extension Nouvel onglet, `theme-sites.js`, y met la couleur du thème du PC) ; sans elles, rien ne change.
 
 ## Sites
 

@@ -82,7 +82,7 @@ def ouvrir(adresse, pret):
 
 
 def theme(couleur):
-    (ext / "neuf.css").write_text(f":root {{ --glime-accent: {couleur}; }}\n")
+    (ext / "neuf.css").write_text(f":root {{ --pc-accent: {couleur}; }}\n")
     (ext / "neuf.css").replace(ext / "theme-sites.css")
 
 
@@ -122,7 +122,7 @@ ancien = tmp / "ancien.user.css"
 ancien.write_text(subprocess.run(["git", "show", f"{AVANT}:stylus-etude.user.css"], cwd=ICI, capture_output=True, text=True, check=True).stdout)
 modele = (palette.ICI / "moteur/modeles/sites.css").read_text()
 rouge = palette.remplir(modele, palette.palette("rouge", "oled"))
-liens = rouge + ":root { --glime-lien: var(--glime-accent); }"
+liens = rouge + ":root { --pc-lien: var(--pc-accent); }"
 CAPTURES = Path.home() / "claude/point/captures"
 h = Helium(args=["--headless=new", "--hide-scrollbars"], port=0, profil=str(tmp / "profil2"), visible=True)
 try:

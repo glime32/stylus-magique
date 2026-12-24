@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus étude
 @namespace      glime32.stylus-etude
-@version        1.3.1
+@version        1.3.2
 @description    Noir OLED au calme pour travailler : texte gris clair, liens lavande, rien ne bouge, images adoucies, sur les mêmes sites que Stylus magique
 @author         glime32
 @license        MIT
@@ -14,28 +14,28 @@
   --sm-texte: #c8c8c8;
   --sm-pale: #8c8c8c;
   --sm-titre: #ededed;
-  --sm-violet: var(--glime-bouton, #490067);
-  --sm-violet-vif: var(--glime-accent, #b7a6f2);
+  --sm-violet: var(--pc-bouton, #490067);
+  --sm-violet-vif: var(--pc-accent, #b7a6f2);
   --sm-violet-pale: #d8d8d8;
   --sm-violet-fonce: #0f0f11;
   --sm-violet-moyen: #262626;
   --sm-bleu: #34343a;
-  --sm-bleu-vif: var(--glime-lien, #b7a6f2);
+  --sm-bleu-vif: var(--pc-lien, #b7a6f2);
   --sm-glace: #ededed;
   --sm-nuit: #0a0a0c;
   --sm-rouge: #ff3b3b;
   --sm-rouge-vif: #ff6b6b;
   --sm-rouge-fonce: #8a1010;
   --sm-surface: #0a0a0c;
-  --sm-accent: var(--glime-accent, #b7a6f2);
+  --sm-accent: var(--pc-accent, #b7a6f2);
 
   --sm-ligne: var(--sm-violet-moyen);
   --sm-icone: var(--sm-texte);
-  --sm-lien: var(--glime-lien, var(--sm-accent));
-  --sm-lien-trait: var(--glime-lien-trait, color-mix(in srgb, var(--sm-lien) 50%, transparent));
+  --sm-lien: var(--pc-lien, var(--sm-accent));
+  --sm-lien-trait: var(--pc-lien-trait, color-mix(in srgb, var(--sm-lien) 50%, transparent));
   --sm-lien-survol: var(--sm-lien);
-  --sm-lien-survol-fond: var(--glime-survol, #17131f);
-  --sm-lien-vu: var(--glime-vu, #8f86b5);
+  --sm-lien-survol-fond: var(--pc-survol, #17131f);
+  --sm-lien-vu: var(--pc-vu, #8f86b5);
   --sm-lien-menu: var(--sm-titre);
   --sm-bouton-fond: var(--sm-violet-fonce);
   --sm-bouton-bord: #3a3a40;
@@ -44,9 +44,9 @@
   --sm-champ-bord: #34343a;
   --sm-champ-actif: var(--sm-accent);
   --sm-fenetre-fond: #000;
-  --sm-survol: var(--glime-survol, #17131f);
-  --sm-actif-fond: var(--glime-survol, #17131f);
-  --sm-nonlu-fond: var(--glime-nonlu, #0e0c13);
+  --sm-survol: var(--pc-survol, #17131f);
+  --sm-actif-fond: var(--pc-survol, #17131f);
+  --sm-nonlu-fond: var(--pc-nonlu, #0e0c13);
   --sm-code-fond: var(--sm-nuit);
   --sm-code-texte: var(--sm-texte);
   --sm-code-bord: var(--sm-ligne);

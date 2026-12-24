@@ -48,7 +48,7 @@ for nom in ("magique", "etude", "telephone"):
     pareil = not ecarts and len(avant) == len(apres)
     rate |= not pareil
     print(f"{'PAREIL' if pareil else 'DIFFÉRENT'}  {f} : {len(avant)} puis {len(apres)} déclarations, {len(ecarts)} écart(s), "
-          f"{texte.count('var(--glime-')} endroits branchés sur le thème")
+          f"{texte.count('var(--pc-')} endroits branchés sur le thème")
     for a, b in ecarts[:10]:
         print("   avant", *a, "\n   après", *b)
 sys.exit(rate)

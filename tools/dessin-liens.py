@@ -19,7 +19,7 @@ ETUDE = {"accent": "#b7a6f2", "lien": "#b7a6f2", "lien-trait": "#5c5379", "bouto
 
 def couleurs(ton, liens_colores):
     css = palette.remplir(MODELE, palette.palette(ton, "oled"))
-    c = dict(re.findall(r"--glime-([\w-]+): ([^;]+);", css))
+    c = dict(re.findall(r"--pc-([\w-]+): ([^;]+);", css))
     if liens_colores:
         c["lien"] = c["accent"]
     return c

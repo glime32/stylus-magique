@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus magique
 @namespace      glime32.stylus-magique
-@version        1.2.30
+@version        1.2.31
 @description    Noir OLED, violet et bleu, titres en Gloock : le style du Nouvel onglet sur plus de 250 sites
 @author         glime32
 @license        MIT
@@ -20,26 +20,26 @@
 :root {
   --sm-texte: #ebebeb;
   --sm-pale: #969696;
-  /* --glime-* : couleurs du thème du PC (couleurs-pc/). Sans elles, la couleur écrite après la virgule. */
-  --sm-titre: var(--glime-titre, #c5f9fc);
-  --sm-violet: var(--glime-bouton, #610089);
-  --sm-violet-vif: var(--glime-accent, #d980ff);
-  --sm-violet-pale: var(--glime-titre, #f1dcff);
-  --sm-violet-fonce: var(--glime-fonce, #14001e);
-  --sm-violet-moyen: var(--glime-trait, #2a003b);
-  --sm-bleu: var(--glime-bouton, #1b2cc1);
-  --sm-bleu-vif: var(--glime-lien, #7692ff);
-  --sm-glace: var(--glime-titre, #abd2fa);
-  --sm-nuit: var(--glime-fonce, #091540);
+  /* --pc-* : couleurs du thème du PC (couleurs-pc/). Sans elles, la couleur écrite après la virgule. */
+  --sm-titre: var(--pc-titre, #c5f9fc);
+  --sm-violet: var(--pc-bouton, #610089);
+  --sm-violet-vif: var(--pc-accent, #d980ff);
+  --sm-violet-pale: var(--pc-titre, #f1dcff);
+  --sm-violet-fonce: var(--pc-fonce, #14001e);
+  --sm-violet-moyen: var(--pc-trait, #2a003b);
+  --sm-bleu: var(--pc-bouton, #1b2cc1);
+  --sm-bleu-vif: var(--pc-lien, #7692ff);
+  --sm-glace: var(--pc-titre, #abd2fa);
+  --sm-nuit: var(--pc-fonce, #091540);
   --sm-rouge: #ff3b3b;
   --sm-rouge-vif: #ff6b6b;
   --sm-rouge-fonce: #8a1010;
-  --sm-surface: var(--glime-surface, #0a0010);
+  --sm-surface: var(--pc-surface, #0a0010);
 
   --sm-ligne: var(--sm-violet-moyen);
   --sm-icone: var(--sm-violet-vif);
   --sm-lien: var(--sm-bleu-vif);
-  --sm-lien-trait: var(--glime-lien-trait, color-mix(in srgb, var(--sm-bleu-vif) 45%, transparent));
+  --sm-lien-trait: var(--pc-lien-trait, color-mix(in srgb, var(--sm-bleu-vif) 45%, transparent));
   --sm-lien-survol: var(--sm-lien);
   --sm-lien-survol-fond: color-mix(in srgb, var(--sm-bleu) 38%, #000);
   --sm-lien-vu: var(--sm-violet-vif);
@@ -81,7 +81,7 @@
 :where(body) { scrollbar-color: auto; }
 /* Barre « Identifiant enregistré » de Bitwarden (thème Sombre) : noire, bord violet.
    L'intérieur est une iframe de l'extension ; on ne peut que filtrer l'élément hôte. */
-bit-notification-bar-root { position: fixed !important; top: 0 !important; right: 0 !important; width: 100% !important; height: 0 !important; display: block !important; filter: contrast(1.6) drop-shadow(2px 0 0 var(--glime-bouton, #61008a)) drop-shadow(-2px 0 0 var(--glime-bouton, #61008a)) drop-shadow(0 2px 0 var(--glime-bouton, #61008a)) drop-shadow(0 -2px 0 var(--glime-bouton, #61008a)) !important; }
+bit-notification-bar-root { position: fixed !important; top: 0 !important; right: 0 !important; width: 100% !important; height: 0 !important; display: block !important; filter: contrast(1.6) drop-shadow(2px 0 0 var(--pc-bouton, #61008a)) drop-shadow(-2px 0 0 var(--pc-bouton, #61008a)) drop-shadow(0 2px 0 var(--pc-bouton, #61008a)) drop-shadow(0 -2px 0 var(--pc-bouton, #61008a)) !important; }
 }
 
 /* Pages brutes du navigateur (image seule, vidéo seule, fichier texte) en noir.
@@ -1118,7 +1118,7 @@ tr.zA, tr.zA td {
   background-color: #000000 !important;
   border-color: var(--sm-violet-fonce) !important;
 }
-tr.zA { box-shadow: inset 0 -1px 0 var(--glime-fonce, #14001e) !important; }
+tr.zA { box-shadow: inset 0 -1px 0 var(--pc-fonce, #14001e) !important; }
 /* Non lus : blanc et gras */
 tr.zA.zE .yW, tr.zA.zE .yW span, tr.zA.zE .bog, tr.zA.zE .xW, tr.zA.zE .xW span {
   color: var(--sm-texte) !important;
@@ -1239,7 +1239,7 @@ a:not(:has(img,svg,video,picture)):hover{background-color:var(--sm-lien-survol-f
 .aHij0b-aLs .yQvuKd * { color: inherit !important; }
 .aHij0b-aLs .zVSmpd { background-color: var(--sm-surface) !important; border: 2px solid var(--sm-violet) !important; background-clip: padding-box !important; }
 .aHij0b-aLs .zVSmpd:focus-within { border-color: var(--sm-violet-vif) !important; }
-.aHij0b-aLs [contenteditable="true"]::before { color: var(--glime-gris, #9d8cb5) !important; } /* « Demander à Gemini » lisible */
+.aHij0b-aLs [contenteditable="true"]::before { color: var(--pc-gris, #9d8cb5) !important; } /* « Demander à Gemini » lisible */
 .aHij0b-aLs :is([role="list"], [role="listbox"], [role="menu"]) { border-radius: 14px !important; background-clip: padding-box !important; overflow: clip !important; }
 .aHij0b-aLs .W37tNe { display: none !important; } /* « Gemini dans Workspace peut faire des erreurs » */
 
@@ -1301,7 +1301,7 @@ html, html[dark], [dark] {
   --yt-spec-brand-background-secondary: #000000 !important;
   --yt-spec-text-primary: var(--sm-texte) !important;
   --yt-spec-text-secondary: var(--sm-pale) !important;
-  --yt-spec-text-disabled: var(--glime-gris, #6e6385) !important;
+  --yt-spec-text-disabled: var(--pc-gris, #6e6385) !important;
   --yt-spec-call-to-action: var(--sm-texte) !important;
   --yt-spec-themed-blue: var(--sm-texte) !important;
   --yt-spec-suggested-action: var(--sm-violet-fonce) !important;
@@ -1313,7 +1313,7 @@ html, html[dark], [dark] {
   --yt-spec-static-brand-red: var(--sm-rouge-vif) !important;
   --yt-sys-color-baseline--text-primary: var(--sm-texte) !important;
   --yt-sys-color-baseline--text-secondary: var(--sm-pale) !important;
-  --yt-sys-color-baseline--text-disabled: var(--glime-gris, #6e6385) !important;
+  --yt-sys-color-baseline--text-disabled: var(--pc-gris, #6e6385) !important;
 }
 
 /* ===== Fond noir pur, plus de bandes grises ===== */
@@ -1724,7 +1724,7 @@ yt-sheet-view-model, .ytSheetViewModelContextual {
     --cds-segmented-control-track: #000000 !important;
 
     /* Survols et zones foncées : violet très sombre */
-    --cds-fill-ghost-hover: var(--glime-fonce, #14001e) !important;
+    --cds-fill-ghost-hover: var(--pc-fonce, #14001e) !important;
     --cds-fill-secondary: var(--sm-violet-fonce) !important;
     --cds-fill-secondary-hover: var(--sm-survol) !important;
     --cds-fill-control: var(--sm-violet-fonce) !important;
@@ -2695,7 +2695,7 @@ body.dark {
     --ig-elevated-separator: 42, 0, 64 !important;
     --ig-separator: 42, 0, 64 !important;
     --ig-focus-stroke: 97, 0, 137 !important;
-    --ig-toast-prism-background-color: var(--glime-fonce, rgba(20, 0, 30, .95)) !important;
+    --ig-toast-prism-background-color: var(--pc-fonce, rgba(20, 0, 30, .95)) !important;
     --overlay-alpha-80: rgba(0, 0, 0, .7) !important;
   }
   /* Zone « Votre message… » : bord bleu, rouge quand tu tapes */
@@ -2837,7 +2837,7 @@ a[data-e2e="nav-profile"] button { background-color: var(--sm-violet) !important
 }
 /* ===== Gmail : mails non lus : texte en gras, expéditeur aqua, fine barre violet vif à gauche ===== */
 @-moz-document domain("mail.google.com") {
-  tr.zA.zE.zE { box-shadow: inset 3px 0 0 var(--sm-violet-vif), inset 0 -1px 0 var(--glime-fonce, #14001e) !important; }
+  tr.zA.zE.zE { box-shadow: inset 3px 0 0 var(--sm-violet-vif), inset 0 -1px 0 var(--pc-fonce, #14001e) !important; }
   tr.zA.zE :is(.yW, .yW span) { color: var(--sm-titre) !important; }
   tr.zA.zE :is(.bog, .y2) { color: var(--sm-texte) !important; }
 }
@@ -3066,7 +3066,7 @@ html,body,.x-viewport,.x-adePanel,.planningPanelBackground,.planningPanel,.x-pan
 .x-panel-header-text,.x-window-header-text,.x-panel-header *{color:var(--sm-texte)!important}
 table.legend,.legend td,.labelLegend,.legendSlot{background:#000!important;color:var(--sm-texte)!important;border-color:var(--sm-ligne)!important}
 .gridWhite,.gridWhite td{border-color:var(--sm-ligne)!important}
-table.hatching{background-image:repeating-linear-gradient(45deg,transparent 0 10px,var(--glime-survol, rgba(97,0,137,.18)) 10px 12px)!important}
+table.hatching{background-image:repeating-linear-gradient(45deg,transparent 0 10px,var(--pc-survol, rgba(97,0,137,.18)) 10px 12px)!important}
 .event{border:2px solid var(--sm-violet)!important;border-radius:6px!important;overflow:hidden;background-clip:padding-box!important}
 .event:is([style*="#FFFFFF" i],[style*="rgb(255, 255, 255)"]){background-color:#000!important}
 .eventText,.eventText *{color:var(--sm-texte)!important}
@@ -3595,7 +3595,7 @@ div[class*="_html_code__block_"],div[class*="_input_output__table_"],div[class*=
 
 /*@@ chatgpt @@*/
 @-moz-document domain("chatgpt.com"), domain("chat.openai.com") {
-html,html body{--x17e9krr:#000!important;--x1mzx15b:var(--sm-surface)!important;--xgmhk9z:var(--sm-surface)!important;--x7fwydj:var(--sm-violet-moyen)!important;--x1w9ml1o:var(--sm-violet-moyen)!important;--x1h28xhg:var(--glime-trait, #2a003b80)!important;--x1em6fjx:var(--glime-trait, #2a003bcc)!important;--x3od0vr:var(--glime-trait, #2a003bcc)!important;--x8cb1zg:var(--glime-trait, #2a003ba6)!important;--x130vrix:var(--sm-violet)!important;--x1hqqq8t:var(--sm-violet)!important;--x1fwcpeh:var(--sm-violet)!important;--x17gks54:var(--sm-violet-moyen)!important;--xnz65mj:var(--sm-violet-moyen)!important;--xiq9l3n:var(--sm-violet)!important;--x1vdwxib:var(--sm-violet-moyen)!important;--main-surface-primary:#000!important;--main-surface-secondary:var(--sm-surface)!important;--main-surface-tertiary:var(--sm-violet-fonce)!important;--sidebar-surface-primary:#000!important;--sidebar-surface-secondary:var(--sm-surface)!important;--message-surface:var(--sm-surface)!important;--composer-surface-primary:#000!important;--bg-primary:#000!important;--bg-secondary:var(--sm-surface)!important;--bg-tertiary:var(--sm-violet-fonce)!important;--bg-elevated-primary:var(--sm-fenetre-fond)!important;--bg-elevated-secondary:var(--sm-fenetre-fond)!important;--border-light:var(--sm-ligne)!important;--border-medium:var(--sm-ligne)!important;--border-default:var(--sm-ligne)!important;background:#000!important}
+html,html body{--x17e9krr:#000!important;--x1mzx15b:var(--sm-surface)!important;--xgmhk9z:var(--sm-surface)!important;--x7fwydj:var(--sm-violet-moyen)!important;--x1w9ml1o:var(--sm-violet-moyen)!important;--x1h28xhg:var(--pc-trait, #2a003b80)!important;--x1em6fjx:var(--pc-trait, #2a003bcc)!important;--x3od0vr:var(--pc-trait, #2a003bcc)!important;--x8cb1zg:var(--pc-trait, #2a003ba6)!important;--x130vrix:var(--sm-violet)!important;--x1hqqq8t:var(--sm-violet)!important;--x1fwcpeh:var(--sm-violet)!important;--x17gks54:var(--sm-violet-moyen)!important;--xnz65mj:var(--sm-violet-moyen)!important;--xiq9l3n:var(--sm-violet)!important;--x1vdwxib:var(--sm-violet-moyen)!important;--main-surface-primary:#000!important;--main-surface-secondary:var(--sm-surface)!important;--main-surface-tertiary:var(--sm-violet-fonce)!important;--sidebar-surface-primary:#000!important;--sidebar-surface-secondary:var(--sm-surface)!important;--message-surface:var(--sm-surface)!important;--composer-surface-primary:#000!important;--bg-primary:#000!important;--bg-secondary:var(--sm-surface)!important;--bg-tertiary:var(--sm-violet-fonce)!important;--bg-elevated-primary:var(--sm-fenetre-fond)!important;--bg-elevated-secondary:var(--sm-fenetre-fond)!important;--border-light:var(--sm-ligne)!important;--border-medium:var(--sm-ligne)!important;--border-default:var(--sm-ligne)!important;background:#000!important}
 .x11f8pvu,.x16hnadc,.xmkeg23,.x1pqu4bb.x1pqu4bb{border-width:2px!important;background-clip:padding-box!important}
 html body form{background-color:#000!important;border:2px solid var(--sm-violet)!important;border-radius:16px!important;background-clip:padding-box!important;box-shadow:none!important}
 html body form:focus-within{border-color:var(--sm-violet-vif)!important}
@@ -4350,7 +4350,7 @@ body.root-node,[class*=sectionTransitionOverlay],[class*=sidebarBackgroundPanel]
 [class*=wtButton]:hover{background-color:var(--sm-bouton-fond)!important;color:var(--sm-titre)!important;box-shadow:3px 3px 0 var(--sm-violet)!important}
 [class*=wtBadge]{background-color:var(--sm-violet)!important;color:#fff!important}
 .transfer :is(input,textarea,select){background-color:#000!important;color:var(--sm-texte)!important;border-color:var(--sm-ligne)!important}
-.transfer :is(input,textarea)::placeholder{color:var(--glime-gris, #8a7a99)!important}
+.transfer :is(input,textarea)::placeholder{color:var(--pc-gris, #8a7a99)!important}
 :is([class*=Modal],[class*=modal],[class*=dropdown]:not([class*=Target],[class*=Wrapper],[class*=Trigger]),[class*=popover],[class*=Popover],[class*=menu][role=menu],[role=dialog]){background-color:var(--sm-fenetre-fond)!important;color:var(--sm-texte)!important}
 :is([class*=wtButton],[class*=Modal],[class*=modal],[class*=card],[class*=Card],input,textarea){background-clip:padding-box!important}
 [class*=wtButton][class*=rounded],[class*=Card][style*=border],[class*=card][style*=border]{border-width:2px!important}
@@ -4405,7 +4405,7 @@ footer,#footer,.footer,.site-footer{display:none!important}
 html body{background-color:#000!important}
 .GalleryPage,.GalleryPage.Cover,.Gallery-Content,.MainContainer,.desktop-app.App{background-color:#000!important}
 .GalleryPage.Cover{background-image:none!important}
-.HomeCover-bg,.Navbar.HomeNavbar.isTop{background-image:linear-gradient(180deg,var(--glime-fonce, #14001e),#000)!important}
+.HomeCover-bg,.Navbar.HomeNavbar.isTop{background-image:linear-gradient(180deg,var(--pc-fonce, #14001e),#000)!important}
 .Navbar:not(.isTop){background-color:#000!important;background-image:none!important}
 a.Post-item,.Post-item,.hover-background,.GalleryComment,.Gallery-Sidebar-PostContainer{background-color:var(--sm-surface)!important}
 .Post-item-title-wrap,.Thumbnail,.Gallery-Content--media{background-color:var(--sm-violet-fonce)!important}
@@ -4555,12 +4555,12 @@ button.mUIrbf-I[disabled]{opacity:.55!important}
 .ii.gt .a3s :is([bgcolor^="#0"],[style*="background-color:#0" i],[style*="background-color: #0" i],[style*="background:#0" i],[style*="background: #0" i],[style*="gradient(#0" i],[style*="gradient(to bottom,#0" i],[style*="gradient(180deg,#0" i],[bgcolor^="#1"],[style*="background-color:#1" i],[style*="background-color: #1" i],[style*="background:#1" i],[style*="background: #1" i],[style*="gradient(#1" i],[style*="gradient(to bottom,#1" i],[style*="gradient(180deg,#1" i],[bgcolor^="#2"],[style*="background-color:#2" i],[style*="background-color: #2" i],[style*="background:#2" i],[style*="background: #2" i],[style*="gradient(#2" i],[style*="gradient(to bottom,#2" i],[style*="gradient(180deg,#2" i],[bgcolor^="#3"],[style*="background-color:#3" i],[style*="background-color: #3" i],[style*="background:#3" i],[style*="background: #3" i],[style*="gradient(#3" i],[style*="gradient(to bottom,#3" i],[style*="gradient(180deg,#3" i],[bgcolor="black" i],[style*="background-color:black" i],[style*="background-color: black" i],[style*="background-color:rgb(0" i],[style*="background-color: rgb(0" i]):not(:is([bgcolor^="#0"],[style*="background-color:#0" i],[style*="background-color: #0" i],[style*="background:#0" i],[style*="background: #0" i],[style*="gradient(#0" i],[style*="gradient(to bottom,#0" i],[style*="gradient(180deg,#0" i],[bgcolor^="#1"],[style*="background-color:#1" i],[style*="background-color: #1" i],[style*="background:#1" i],[style*="background: #1" i],[style*="gradient(#1" i],[style*="gradient(to bottom,#1" i],[style*="gradient(180deg,#1" i],[bgcolor^="#2"],[style*="background-color:#2" i],[style*="background-color: #2" i],[style*="background:#2" i],[style*="background: #2" i],[style*="gradient(#2" i],[style*="gradient(to bottom,#2" i],[style*="gradient(180deg,#2" i],[bgcolor^="#3"],[style*="background-color:#3" i],[style*="background-color: #3" i],[style*="background:#3" i],[style*="background: #3" i],[style*="gradient(#3" i],[style*="gradient(to bottom,#3" i],[style*="gradient(180deg,#3" i],[bgcolor="black" i],[style*="background-color:black" i],[style*="background-color: black" i],[style*="background-color:rgb(0" i],[style*="background-color: rgb(0" i]) *):not(#z){filter:invert(1) hue-rotate(180deg)!important}
 .ii.gt .a3s :is([bgcolor^="#0"],[style*="background-color:#0" i],[style*="background-color: #0" i],[style*="background:#0" i],[style*="background: #0" i],[style*="gradient(#0" i],[style*="gradient(to bottom,#0" i],[style*="gradient(180deg,#0" i],[bgcolor^="#1"],[style*="background-color:#1" i],[style*="background-color: #1" i],[style*="background:#1" i],[style*="background: #1" i],[style*="gradient(#1" i],[style*="gradient(to bottom,#1" i],[style*="gradient(180deg,#1" i],[bgcolor^="#2"],[style*="background-color:#2" i],[style*="background-color: #2" i],[style*="background:#2" i],[style*="background: #2" i],[style*="gradient(#2" i],[style*="gradient(to bottom,#2" i],[style*="gradient(180deg,#2" i],[bgcolor^="#3"],[style*="background-color:#3" i],[style*="background-color: #3" i],[style*="background:#3" i],[style*="background: #3" i],[style*="gradient(#3" i],[style*="gradient(to bottom,#3" i],[style*="gradient(180deg,#3" i],[bgcolor="black" i],[style*="background-color:black" i],[style*="background-color: black" i],[style*="background-color:rgb(0" i],[style*="background-color: rgb(0" i]) :is(img,video,picture,svg image,[style*="background-image"],[background]):not(#z#z){filter:none!important}
 a.aQy div.aSI::after{display:none!important}
-div.aSJ{border-right-color:var(--glime-surface, #0a0010)!important;border-bottom-color:var(--glime-surface, #0a0010)!important;border-top-color:var(--sm-violet)!important;border-left-color:var(--sm-violet)!important}
+div.aSJ{border-right-color:var(--pc-surface, #0a0010)!important;border-bottom-color:var(--pc-surface, #0a0010)!important;border-top-color:var(--sm-violet)!important;border-left-color:var(--sm-violet)!important}
 a.aQy .aYw{filter:invert(1) hue-rotate(180deg)!important;opacity:.85}
 a.aQy :is(.aYy,.aYz,.a12){border-color:var(--sm-ligne)!important}
 /* avatar par defaut (silhouette) : silhouette lilas sur rond noir, contour violet (couleurs pre-inversion) */
 img.ajn[src*="profile_mask"],img[src*="profile_mask"]{filter:invert(1)!important;background-color:#375d00!important;box-shadow:0 0 0 2px #9eff76!important;border-radius:50%!important}
-.ii.gt .a3s span.il{background-color:var(--glime-accent, #e4a5ff)!important;color:#000!important}
+.ii.gt .a3s span.il{background-color:var(--pc-accent, #e4a5ff)!important;color:#000!important}
 }
 
 /*@@ google-messages3 @@*/
@@ -4570,7 +4570,7 @@ mws-message-part-content.outgoing a{color:#fff!important;text-decoration:underli
 #gm-recherche input:not(#z){background:var(--sm-champ-fond)!important;border-color:var(--sm-champ-bord)!important;border-radius:var(--sm-r-champ)!important}
 #gm-recherche input:focus:not(#z){border-color:var(--sm-champ-actif)!important}
 mws-conversation-list-item a:is(.selected,[aria-selected=true],[aria-current=page],[aria-current=true]):not(#z){background-color:var(--sm-actif-fond)!important;box-shadow:inset 3px 0 0 var(--sm-violet-vif)!important}
-div.tombstone-message-part{background-color:var(--sm-surface)!important;border:2px solid var(--sm-ligne)!important;background-clip:padding-box!important;color:var(--glime-gris, #cfc8d8)!important}
+div.tombstone-message-part{background-color:var(--sm-surface)!important;border:2px solid var(--sm-ligne)!important;background-clip:padding-box!important;color:var(--pc-gris, #cfc8d8)!important}
 div.tombstone-message-part a,div.tombstone-message-part [role=button],div.tombstone-message-part button{color:var(--sm-lien)!important}
 mw-settings-container,mw-settings-container .settings,mws-settings{background-color:#000!important}
 h2.section-title{color:var(--sm-titre)!important}
@@ -4580,7 +4580,7 @@ h2.section-title{color:var(--sm-titre)!important}
 .mdc-switch.mdc-switch--selected .mdc-switch__handle::after{background:#fff!important}
 .mdc-switch.mdc-switch--selected .mdc-switch__icon{fill:var(--sm-violet-vif)!important}
 .mdc-switch.mdc-switch--unselected .mdc-switch__track::before{background:var(--sm-actif-fond)!important;border-color:var(--sm-ligne)!important}
-.mdc-switch.mdc-switch--unselected .mdc-switch__handle::after{background:var(--glime-gris, #a9a3b3)!important}
+.mdc-switch.mdc-switch--unselected .mdc-switch__handle::after{background:var(--pc-gris, #a9a3b3)!important}
 mw-banner:has(>.banner-container:empty),mw-banner:empty{display:none!important}
 mw-banner{border:0!important;box-shadow:none!important}
 div.input-background{background:none!important}
