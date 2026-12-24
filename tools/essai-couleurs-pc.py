@@ -56,6 +56,16 @@ def dire(quoi, vu, voulu):
     print(f"{'OUI' if vu == voulu else 'NON'}  {quoi} : {vu}" + ("" if vu == voulu else f" au lieu de {voulu}"), flush=True)
 
 
+def attendre(page, code, voulu=None, delai=15):
+    """La valeur dès qu'elle est celle voulue (ou présente), sinon la dernière vue : le PC peut être chargé."""
+    fin = time.time() + delai
+    while True:
+        vu = page.js(code)
+        if vu == voulu or voulu is None and vu or time.time() > fin:
+            return vu
+        time.sleep(0.2)
+
+
 def theme(couleur):
     (ext / "theme.css.neuf").write_text(f":root {{ --glime-accent: {couleur}; }}\n")
     (ext / "theme.css.neuf").replace(ext / "theme.css")
@@ -73,27 +83,26 @@ try:
 
     def ouvrir():
         ident = nav.appel("Target.createTarget", url=url)["targetId"]
-        time.sleep(1.5)
-        return ident, WS(f"ws://127.0.0.1:{h.port}/devtools/page/{ident}")
+        page = WS(f"ws://127.0.0.1:{h.port}/devtools/page/{ident}")
+        attendre(page, "window.debut")
+        return ident, page
 
     couleur = "getComputedStyle(document.getElementById('a')).color"
     id1, p1 = ouvrir()
     dire("sans theme.css", p1.js(couleur), LAVANDE)
     theme("#ff3344")
     id2, p2 = ouvrir()
-    time.sleep(1)
-    dire("page déjà ouverte, thème rouge", p1.js(couleur), ROUGE)
+    dire("page déjà ouverte, thème rouge", attendre(p1, couleur, ROUGE), ROUGE)
     id3, p3 = ouvrir()
     dire("page neuve, dès le début", p3.js("window.debut"), ROUGE)
     theme("#4c8dff")
     nav.appel("Target.activateTarget", targetId=id1)
-    time.sleep(1.5)
-    dire("rouge puis bleu, sans recharger", p3.js(couleur), BLEU)
+    dire("rouge puis bleu, sans recharger", attendre(p3, couleur, BLEU), BLEU)
     id4, p4 = ouvrir()
     dire("page neuve en bleu, dès le début", p4.js("window.debut"), BLEU)
     (ext / "theme.css").unlink()
     nav.appel("Target.activateTarget", targetId=id2)
-    time.sleep(1.5)
+    time.sleep(3)
     id5, p5 = ouvrir()
     dire("theme.css retiré, page neuve", p5.js("window.debut"), LAVANDE)
 finally:
@@ -108,29 +117,32 @@ liens = rouge + ":root { --glime-lien: var(--glime-accent); }"
 CAPTURES = Path.home() / "claude/point/captures"
 h = Helium(args=["--headless=new", "--hide-scrollbars"], port=0, profil=str(tmp / "profil2"), visible=True)
 try:
-    p = h.onglet()
-    p.appel("Emulation.setDeviceMetricsOverride", width=1280, height=800, deviceScaleFactor=1, mobile=False)
-    p.appel("Emulation.setEmulatedMedia", features=[{"name": "prefers-color-scheme", "value": "dark"}])
+    nav = h.onglet()
+    RELEVE = """[...document.querySelectorAll("*")].map(e => { const c = getComputedStyle(e);
+      return [c.color, c.backgroundColor, c.backgroundImage, c.borderTopColor, c.borderBottomColor, c.outlineColor, c.fill, c.boxShadow, c.textDecorationColor].join("|"); })"""
 
-    def capture(css, nom):
-        p.js("(c => { const f = new CSSStyleSheet(); f.replaceSync(c); document.adoptedStyleSheets = [f]; })(" + json.dumps(css) + ")")
-        time.sleep(1)
-        image = base64.b64decode(p.appel("Page.captureScreenshot", format="png")["data"])
-        (SORTIE / f"{nom}.png").write_bytes(image)
-        return image
-
-    for page, site in (("amazon-accueil", "https://www.amazon.fr/"), ("amazon-recherche-lampe", "https://www.amazon.fr/s?k=lampe"),
-                       ("wikipedia", "https://fr.wikipedia.org/wiki/Suite_(math%C3%A9matiques)")):
-        p.appel("Page.navigate", url=site if page == "wikipedia" else (CAPTURES / f"{page}.mhtml").as_uri())
-        time.sleep(4)
+    for page, adresse, site in (("amazon-accueil", (CAPTURES / "amazon-accueil.mhtml").as_uri(), "https://www.amazon.fr/"),
+                                ("amazon-recherche-lampe", (CAPTURES / "amazon-recherche-lampe.mhtml").as_uri(), "https://www.amazon.fr/s?k=lampe"),
+                                *[(n, u, u) for n, u in (("wikipedia", "https://fr.wikipedia.org/wiki/Suite_(math%C3%A9matiques)"), ("python", "https://docs.python.org/fr/3/tutorial/controlflow.html"))]):
+        ident = nav.appel("Target.createTarget", url="about:blank")["targetId"]
+        p = WS(f"ws://127.0.0.1:{h.port}/devtools/page/{ident}")
+        p.appel("Emulation.setDeviceMetricsOverride", width=1280, height=800, deviceScaleFactor=1, mobile=False)
+        p.appel("Emulation.setEmulatedMedia", features=[{"name": "prefers-color-scheme", "value": "dark"}, {"name": "prefers-reduced-motion", "value": "reduce"}])
+        p.appel("Page.navigate", url=adresse)
+        attendre(p, "location.href !== 'about:blank' && document.readyState === 'complete'", True, 20)
         neuf = css_pour(CIBLE, site)
-        a, b = capture(css_pour(ancien, site), page + "-avant"), capture(neuf, page + "-apres")
-        fichiers = [SORTIE / f"{page}-{x}.png" for x in ("avant", "apres")]
-        r = subprocess.run(["magick", "compare", "-metric", "AE", *fichiers, "null:"], capture_output=True, text=True).stderr.split()
-        dire(f"{page} ({p.js('document.querySelectorAll(`*`).length')} éléments), pixels différents", r[0] if r else "illisible", "0")
-        r = capture(neuf + rouge, page + "-rouge")
-        dire(f"{page}, le thème rouge change l'image", r != b, True)
-        capture(neuf + liens, page + "-rouge-liens")
+        releves = {}
+        for nom, css in (("avant", css_pour(ancien, site)), ("apres", neuf), ("rouge", neuf + rouge), ("rouge-liens", neuf + liens)):
+            # sans transition : une couleur en route ne doit pas passer pour un écart
+            p.js("(c => { const f = new CSSStyleSheet(); f.replaceSync(c); document.adoptedStyleSheets = [f]; })(" + json.dumps(css + "*, *::before, *::after { transition: none !important; }") + ")")
+            time.sleep(0.5)
+            releves[nom] = p.js(RELEVE)
+            (SORTIE / f"{page}-{nom}.png").write_bytes(base64.b64decode(p.appel("Page.captureScreenshot", format="png")["data"]))
+        ecarts = lambda a, b: abs(len(releves[a]) - len(releves[b])) + sum(x != y for x, y in zip(releves[a], releves[b]))  # noqa: E731
+        dire(f"{page}, {len(releves['apres'])} éléments, couleurs changées sans thème", ecarts("avant", "apres"), 0)
+        n = ecarts("apres", "rouge")
+        dire(f"{page}, des couleurs changent en thème rouge ({n})", n > 0, True)
+        nav.appel("Target.closeTarget", targetId=ident)
 finally:
     h.fin()
 shutil.rmtree(tmp, ignore_errors=True)
