@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus magique
 @namespace      glime32.stylus-magique
-@version        1.2.31
+@version        1.2.32
 @description    Noir OLED, violet et bleu, titres en Gloock : le style du Nouvel onglet sur plus de 250 sites
 @author         glime32
 @license        MIT
@@ -126,7 +126,12 @@ html:has(> body > pre:first-child[style]) > body > pre { color: var(--sm-texte) 
 html:root{color-scheme:dark!important;filter:none!important;background:#000!important}
 html:root :is(img,video,picture,canvas,iframe,svg image,embed,object,[style*="background-image"],[style*="background-image"] *):not(#z#z){filter:none!important}
 html body{background:#000!important;color:var(--sm-texte)!important}
-body :not(img,video,canvas,svg,svg *,picture,iframe,embed,object,[style*="background-image"],[role=img],[role=progressbar],[role=progressbar] *,progress,meter,:is([class*=progress i],[class*=milestone i],[class*=tracker i],[class*=stepper i],[class*=timeline i],[class*=meter i]):is(:empty,:has(> *):not(:has(> :not(:empty)))),:is([class*=progress i],[class*=milestone i],[class*=tracker i],[class*=stepper i],[class*=timeline i],[class*=meter i]) :empty){background-color:transparent!important;border-color:var(--sm-ligne)!important;box-shadow:none!important}
+/* « dans une barre », « dans un bouton » : une variable héritée. Avec un sélecteur du genre `[class*=x] *`, chaque changement
+   de classe faisait recalculer toute la page. */
+[role=progressbar]{--sm-barre:1}
+:is([class*=progress i],[class*=milestone i],[class*=tracker i],[class*=stepper i],[class*=timeline i],[class*=meter i]){--sm-suivi:1}
+@container not style(--sm-barre:1){body :not(img,video,canvas,svg,svg *,picture,iframe,embed,object,[style*="background-image"],[role=img],[role=progressbar],progress,meter,:is([class*=progress i],[class*=milestone i],[class*=tracker i],[class*=stepper i],[class*=timeline i],[class*=meter i]):is(:empty,:has(> *):not(:has(> :not(:empty)))),:empty){background-color:transparent!important;border-color:var(--sm-ligne)!important;box-shadow:none!important}}
+@container (not style(--sm-barre:1)) and (not style(--sm-suivi:1)){body :not(img,video,canvas,svg,svg *,picture,iframe,embed,object,[style*="background-image"],[role=img],[role=progressbar],progress,meter,:is([class*=progress i],[class*=milestone i],[class*=tracker i],[class*=stepper i],[class*=timeline i],[class*=meter i]):is(:empty,:has(> *):not(:has(> :not(:empty))))):where(:empty){background-color:transparent!important;border-color:var(--sm-ligne)!important;box-shadow:none!important}}
 body :is(header,[role=banner],nav,[role=navigation],[class*=navbar i],[class*=toolbar i],[class*=appbar i],button,[role=button],[role=tab],input[type=submit],input[type=button],[class*=button i],[class*=btn i]):not([class*=icon i],[class*=sprite i],[class*=logo i],input:not([value]),:not(input):empty){background-image:none!important}
 body :is(header,[role=banner],nav,[role=navigation],[class*=navbar i])::before,body :is(header,[role=banner],nav,[role=navigation],[class*=navbar i])::after{background-color:transparent!important;background-image:none!important}
 body :not(svg,svg *,a,a *,button,button *,[role=button],[role=button] *,[role=tab],[role=tab] *,mark,code,pre,input,textarea){color:var(--sm-texte)!important}
@@ -153,7 +158,8 @@ body :is([role=dialog],[role=alertdialog],dialog,[role=menu],[role=listbox],[cla
 body :is([role=menu],[role=listbox]) :is([role=menuitem],[role=option]):hover,body :is([role=menu],[role=listbox]) :is([role=menuitem],[role=option])[aria-selected=true]{background-color:var(--sm-survol)!important;color:var(--sm-titre)!important}
 
 body :is(button,[role=button],input[type=submit],input[type=button],input[type=reset],a[class*=button i],a[class*=btn i]):not([role=tab]){background-color:var(--sm-bouton-fond)!important;color:var(--sm-titre)!important;border:2px solid var(--sm-bouton-bord)!important;border-radius:var(--sm-r-bouton)!important;box-shadow:0 4px 0 var(--sm-violet)!important;background-clip:padding-box!important;transition:translate .3s var(--sm-snap),rotate .3s var(--sm-snap),box-shadow .3s var(--sm-snap)!important}
-body :is(button,[role=button],input[type=submit],a[class*=button i],a[class*=btn i]) :not(svg,svg *){color:inherit!important}
+body :is(button,[role=button],input[type=submit],a[class*=button i],a[class*=btn i]){--sm-bouton:1}
+@container style(--sm-bouton:1){body :not(svg,svg *):not(input.z){color:inherit!important}}
 body :is(button[type=submit],input[type=submit],:is(button,a,[role=button])[class*=primary i],:is(button,a,[role=button])[class*=cta i]){background-color:var(--sm-violet)!important;color:#fff!important;border-color:color-mix(in srgb,var(--sm-violet-vif) 60%,var(--sm-violet))!important;box-shadow:0 4px 0 color-mix(in srgb,var(--sm-violet) 45%,#000)!important}
 body :is(button,input[type=submit],input[type=button],input[type=reset],a[class*=button i],a[class*=btn i]):not([role=tab]):hover{translate:0 -3px!important;rotate:-3deg!important;box-shadow:-4px 7px 0 var(--sm-violet)!important}
 body [role=button]:not(button,a,[role=tab]):hover{translate:0 -3px!important;box-shadow:0 7px 0 var(--sm-violet)!important}
@@ -2800,7 +2806,8 @@ a[data-e2e="nav-profile"] button { background-color: var(--sm-violet) !important
   :is(h2, h3):is([class*="body-"], [class*="eyebrow"]):not(#z)::before { content: none !important; }
   :is(h2, h3):is([class*="body-"], [class*="eyebrow"]):not(#z) { --sm-et: non !important; }
   /* Noms dans les menus : aqua ; rubrique en cours : violet foncé et barre à gauche */
-  [class*="privateChannels_"] [class*="name_"], [class*="privateChannels_"] [class*="name_"] * { color: var(--sm-lien-menu) !important; }
+  [class*="privateChannels_"] [class*="name_"] { --sm-prive: 1; color: var(--sm-lien-menu) !important; }
+  @container style(--sm-prive: 1) { :not(.z.z) { color: var(--sm-lien-menu) !important; } }
   [class*="interactiveSelected_"] {
     background-color: var(--sm-actif-fond) !important;
     box-shadow: inset 3px 0 0 var(--sm-violet-vif) !important;
@@ -5356,7 +5363,11 @@ ytd-watch-metadata #bottom-row { margin-top: 10px !important; }
 [class*="linkTop_"] > [class*="iconContainer_"]:is([aria-label^="Texte"], [aria-label^="Text "]) { display: none !important; }
 [class*="linkTop_"]:has(> [class*="iconContainer_"]:is([aria-label^="Vocal"], [aria-label^="Voice"])) > [class*="name_"] { flex: 0 1 auto !important; min-width: 0; }
 [class*="linkTop_"] > [class*="iconContainer_"]:is([aria-label^="Vocal"], [aria-label^="Voice"]) { order: 1; margin: 0 0 0 6px !important; }
-[class*="linkTop_"]:has(> [class*="iconContainer_"]:is([aria-label^="Vocal"], [aria-label^="Voice"])) > :not([class*="iconContainer_"], [class*="name_"]) { order: 2; }
+[class*="linkTop_"]:has(> [class*="iconContainer_"]:is([aria-label^="Vocal"], [aria-label^="Voice"])) { --sm-vocal: 1; }
+@container style(--sm-vocal: 1) {
+  * { --sm-vocal: 0; }
+  :not([class*="iconContainer_"], [class*="name_"], .z.z.z.z) { order: 2; }
+}
 [class*="linkTop_"]:has(> [class*="iconContainer_"]:is([aria-label^="Vocal"], [aria-label^="Voice"])) > [class*="children_"] { margin-left: auto !important; }
 }
 @-moz-document domain("web.whatsapp.com") {

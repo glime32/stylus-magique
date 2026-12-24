@@ -17,7 +17,7 @@ from etude import CIBLE as ETUDE, fabriquer as assembler, lire, sans_theme  # no
 
 CIBLE = ETUDE.parent / "stylus-telephone.user.css"
 AJOUTS = ETUDE.parent / "etude" / "telephone.css"
-VERSION = "2.2.0"
+VERSION = "2.2.1"
 
 ENTETE = f"""/* ==UserStyle==
 @name           Stylus téléphone

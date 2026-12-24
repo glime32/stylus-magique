@@ -276,7 +276,8 @@ def fabriquer(pc=True):
         if any(d.nom == "--sm-texte" for d in decls):
             racine_jetons(n, jetons, suppr, rempl, inconnus)
             continue
-        if n.section in SECTIONS_ETOILES and not GARDE_ETOILES.search(n.tete) or COMPAGNONS.search(n.tete):
+        dans = n.parent.tete if n.parent is not None else ""
+        if n.section in SECTIONS_ETOILES and not GARDE_ETOILES.search(n.tete) and "--sm-vocal" not in dans or COMPAGNONS.search(n.tete):
             suppr.add(n)
             continue
         if n.parent is not None and n.parent.sorte == "bloc" and n.parent.tete.startswith("@keyframes"):

@@ -3,6 +3,15 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus étude 1.3.3, Stylus magique 1.2.32 et Stylus téléphone 2.2.1 · pages qui bougent, plus légères · 24 décembre 2026
+
+Changé, sans différence à l'écran :
+- Certaines règles du genre « tout ce qui est dans un bouton » ou « tout ce qui est dans un indicateur de chargement » faisaient recalculer le style de toute la page à chaque changement de classe, même sur une page sans bouton ni indicateur. Elles passent par une variable héritée et `@container style()`. Concernés : les animations d'Étude (tous les sites), le gabarit des sites sans mode sombre (Magique, Étude et téléphone), Startpage, Amazon et Discord.
+- Mesuré dans un Helium jetable, page fabriquée de 8 000 éléments, 200 changements : tous les sites 972 → 20 ms, gabarit 2171 → 14 ms, Startpage 2313 → 47 ms, Amazon 1108 → 16 ms, Discord 3884 → 1679 ms. En échange, le premier affichage de cette grosse page prend jusqu'à 18 ms de plus.
+- Aspect : 289 059 éléments comparés dans des arbres au hasard, aucun écart. Pas vu sur les vrais sites.
+
+Nouveau : `tools/rendu.py` mesure ce coût, trouve les règles chères et compare l'aspect avant et après.
+
 ## Stylus étude 1.3.2 et Stylus magique 1.2.31 · variables renommées · 24 décembre 2026
 
 Changé, sans différence à l'écran :
