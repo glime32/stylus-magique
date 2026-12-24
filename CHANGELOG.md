@@ -3,6 +3,16 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus étude 1.3.1 et Stylus magique 1.2.30 · prêts à suivre le thème du PC · 24 décembre 2026
+
+Changé, sans différence à l'écran :
+- Chaque couleur d'accent est lue dans une variable `--glime-*`, avec la couleur actuelle en secours : tant que rien ne donne ces variables, les sites sont exactement comme avant. `tools/meme-aspect.py` le vérifie sur toutes les déclarations des trois styles.
+- Les violets écrits en dur (Gmail, claude.ai, WhatsApp, Instagram, SoundCloud, barre de Bitwarden…) passent par les mêmes variables. Le fond reste #000, les erreurs et le curseur restent rouges.
+- Le téléphone ne suit pas le thème du PC : son fichier n'a pas changé.
+
+Nouveau, pas encore allumé :
+- `couleurs-pc/`, une petite extension qui donne aux sites les couleurs écrites par la commande `couleur`. Pas encore essayée dans un navigateur : `tools/essai-couleurs-pc.py` le fera.
+
 ## Stylus téléphone 2.2.0 · wikis en noir sur l'A54 · 23 décembre 2026
 
 Corrigé (téléphone seulement, pour l'écran OLED) :
