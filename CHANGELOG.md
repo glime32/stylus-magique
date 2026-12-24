@@ -3,6 +3,13 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus étude 1.3.6 et Stylus téléphone 2.2.4 · Startpage, page d'images figée · 24 décembre 2026
+
+Corrigé : dans une fenêtre d'au moins 1300 px, les deux colonnes de Startpage (depuis la 1.3.0) faisaient recalculer toute la page à chaque élément ajouté, même dans Images où elles ne servent pas. Le temps montait bien plus vite que le nombre de vignettes.
+- Fausse page, vignettes ajoutées une à une : 200 vignettes, 2 435 ms de calcul avant, 95 ms après (91 ms sans Étude) ; 100 vignettes avant, 862 ms ; 400 après, 387 ms.
+- Cause : `main:has(.w-gl) > … > *`. `:has()` ne porte plus que sur `main` ; les règles d'en dessous passent par `@container style()`.
+- Même aspect : 9 captures identiques au pixel, de 1100 à 1920 px, fiche, menu et filtres ouverts compris. Rien ne change sur téléphone.
+
 ## Stylus étude 1.3.5 et Stylus téléphone 2.2.3 · plus de texte clair sur fond clair · 24 décembre 2026
 
 Corrigé, contraste mesuré au pixel avec le fond sombre forcé d'Helium :
