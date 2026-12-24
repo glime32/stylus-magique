@@ -1,9 +1,0 @@
-{
-  "manifest_version": 3,
-  "name": "Couleurs du PC pour les sites",
-  "description": "Donne aux styles Magique et Étude la couleur du thème du PC. Ne lit aucune page.",
-  "version": "1.0.0",
-  "permissions": ["scripting", "storage", "tabs"],
-  "host_permissions": ["<all_urls>"],
-  "background": { "service_worker": "fond.js" }
-}

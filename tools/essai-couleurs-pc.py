@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""L'extension couleurs-pc donne-t-elle la couleur du thème aux pages, sans recharger ? Puis avant / après sur les pages enregistrées.
+"""L'extension Nouvel onglet (theme-sites.js) donne-t-elle la couleur du thème aux pages, sans recharger ? Puis avant / après sur les pages enregistrées.
 
     python3 tools/essai-couleurs-pc.py SORTIE [COMMIT]     sur le PC fixe, moins d'une minute
 
@@ -82,17 +82,17 @@ def ouvrir(adresse, pret):
 
 
 def theme(couleur):
-    (ext / "theme.css.neuf").write_text(f":root {{ --glime-accent: {couleur}; }}\n")
-    (ext / "theme.css.neuf").replace(ext / "theme.css")
+    (ext / "neuf.css").write_text(f":root {{ --glime-accent: {couleur}; }}\n")
+    (ext / "neuf.css").replace(ext / "theme-sites.css")
 
 
 LAVANDE, ROUGE, BLEU = "rgb(183, 166, 242)", "rgb(255, 51, 68)", "rgb(76, 141, 255)"
-ext = tmp / "couleurs-pc"
-shutil.copytree(ICI / "couleurs-pc", ext, ignore=shutil.ignore_patterns("theme.css", "actif"))
+ext = tmp / "nouvel-onglet"
+shutil.copytree(Path(os.environ.get("EXTENSION", "~/extensions/nouvel-onglet")).expanduser(), ext, ignore=shutil.ignore_patterns(".git", "_metadata", "theme-*.css"))
 serveur = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Page)
 threading.Thread(target=serveur.serve_forever, daemon=True).start()
 url = f"http://127.0.0.1:{serveur.server_port}/"
-h = Helium(extensions=[str(ext)], args=["--headless=new"], port=0, profil=str(tmp / "profil"), visible=True)
+h = Helium(extensions=[str(ext)], args=["--headless=new", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"], port=0, profil=str(tmp / "profil"), visible=True)
 try:
     nav = h.onglet()
 
@@ -109,7 +109,7 @@ try:
     dire("rouge puis bleu, sans recharger", attendre(p3, couleur, BLEU), BLEU)
     id4, p4 = ouvrir(url, "window.debut")
     dire("page neuve en bleu, dès le début", p4.js("window.debut"), BLEU)
-    (ext / "theme.css").unlink()
+    (ext / "theme-sites.css").unlink()
     nav.appel("Target.activateTarget", targetId=id2)
     time.sleep(3)
     id5, p5 = ouvrir(url, "window.debut")

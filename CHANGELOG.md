@@ -10,8 +10,8 @@ Changé, sans différence à l'écran :
 - Les violets écrits en dur (Gmail, claude.ai, WhatsApp, Instagram, SoundCloud, barre de Bitwarden…) passent par les mêmes variables. Le fond reste #000, les erreurs et le curseur restent rouges.
 - Le téléphone ne suit pas le thème du PC : son fichier n'a pas changé.
 
-Nouveau, pas encore allumé :
-- `couleurs-pc/`, une petite extension qui donne aux sites les couleurs écrites par la commande `couleur`. Essayée dans un Helium jetable (`tools/essai-couleurs-pc.py`) : les pages ouvertes changent sans recharger, les neuves ont la bonne couleur dès le début.
+Nouveau, allumé le 24 décembre :
+- L'extension [Nouvel onglet](https://github.com/glime32/nouvel-onglet-cours) 1.22.0 (`theme-sites.js`) donne aux sites les couleurs écrites par la commande `couleur` : boutons, cadres et traits dans la couleur du thème, liens clairs. Essayée dans un Helium jetable (`tools/essai-couleurs-pc.py`) : les pages ouvertes changent sans recharger, les neuves ont la bonne couleur dès le début.
 
 ## Stylus téléphone 2.2.0 · wikis en noir sur l'A54 · 23 décembre 2026
 
