@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus étude
 @namespace      glime32.stylus-etude
-@version        1.3.5
+@version        1.3.6
 @description    Noir OLED au calme pour travailler : texte gris clair, liens lavande, rien ne bouge, images adoucies, sur les mêmes sites que Stylus magique
 @author         glime32
 @license        MIT
@@ -217,6 +217,8 @@ section:has(p.MuiTypography-subheading) { background: var(--sm-surface) !importa
 [class*="hoverModal"]:not(#z) { background-color: transparent !important; border: 0 !important; box-shadow: none !important; }
 /* bande des soldes et des frais d'importation : son fond clair est une image, que le gabarit laissait sous un texte clair */
 [class*="cards2023--sale"][class*="Carousel"] { background: var(--sm-surface) !important; }
+/* panneau des cookies : le gabarit effaçait son fond, son texte se lisait par-dessus les produits */
+#gdpr-new-container:not(#z) { background-color: var(--sm-surface) !important; }
 /* étoiles et logo : dessins sombres faits pour une page blanche */
 [class*="star" i] img { filter: invert(1) !important; }
 [class*="logo" i]:not([class*="logo" i] *, [class*="login" i]) { filter: invert(1) hue-rotate(180deg) !important; }
