@@ -45,7 +45,7 @@ Le style de ma page [Nouvel onglet](https://github.com/glime32/nouvel-onglet-cou
    curl -fsSL https://raw.githubusercontent.com/glime32/stylus-magique/main/pdfjs/install.sh | bash
    ```
 
-   Le script trouve le lecteur, ajoute le CSS juste après `viewer.css` et installe un timer systemd qui le met à jour toutes les heures. Il remplace le thème PDF de stylus-oled s'il est là.
+   Le script trouve le lecteur, ajoute le CSS juste après `viewer.css` et installe un timer systemd qui le met à jour toutes les heures, seulement depuis un commit signé par ma clé (il faut `git`). Il remplace le thème PDF de stylus-oled s'il est là.
 
 ## Le style
 

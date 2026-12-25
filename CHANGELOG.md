@@ -3,6 +3,12 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Lecteur PDF, installateur · 25 décembre 2026
+
+`pdfjs/install.sh` pose la mise à jour qui vérifie la signature du commit (`pdfjs/magique-pdfjs-maj`). Déjà installé avec l'ancien script : relancer la commande du README une fois.
+- Dépôt cloné dans `~/.local/share/stylus-magique`, ou celui de `~/Projets` s'il existe.
+- Commit sans signature, ou signé par une autre clé : le style ne change pas.
+
 ## Stylus étude 1.3.6 et Stylus téléphone 2.2.4 · Startpage, page d'images figée · 24 décembre 2026
 
 Corrigé : dans une fenêtre d'au moins 1300 px, les deux colonnes de Startpage (depuis la 1.3.0) faisaient recalculer toute la page à chaque élément ajouté, même dans Images où elles ne servent pas. Le temps montait bien plus vite que le nombre de vignettes.
