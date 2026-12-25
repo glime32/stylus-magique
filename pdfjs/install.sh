@@ -1,11 +1,17 @@
 #!/usr/bin/env bash
 # Style « Stylus magique » pour le lecteur PDF.js (copie non empaquetée de l'extension « PDF Viewer »).
-# Ajoute magique-pdfjs.css juste après viewer.css, avec une mise à jour automatique (timer systemd).
+# Ajoute magique-pdfjs.css juste après viewer.css, avec une mise à jour automatique (timer systemd)
+# qui n'accepte que les commits signés par la clé ci-dessous.
 # Remplace l'ancien thème de stylus-oled (oled-pdfjs.css) s'il est installé.
 # Usage : curl -fsSL https://raw.githubusercontent.com/glime32/stylus-magique/main/pdfjs/install.sh | bash
 set -euo pipefail
 
-URL="https://raw.githubusercontent.com/glime32/stylus-magique/main/pdfjs/magique-pdfjs.css"
+for outil in git ssh-keygen; do
+  command -v "$outil" >/dev/null || { echo "Il manque $outil." >&2; exit 1; }
+done
+
+REPO="https://github.com/glime32/stylus-magique.git"
+CLE='205535516+glime32@users.noreply.github.com namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICTn+ZHpqlhkboQnYS+K3OQ9G5a7kmb8gKBB4BoR0k8f'
 
 trouver() {
   if [ -n "${PDFJS_DIR:-}" ]; then echo "$PDFJS_DIR"; return; fi
@@ -35,31 +41,36 @@ fi
 rm -f "$UNIT/oled-pdfjs-maj.timer" "$UNIT/oled-pdfjs-maj.service" "$HOME/.local/bin/oled-pdfjs-maj" "$WEB/oled-pdfjs.css"
 sed -i '/href="oled-pdfjs.css"/d' "$WEB/viewer.html"
 
-# Script local de mise à jour : il télécharge seulement le CSS, aucun code distant n'est exécuté
-mkdir -p "$HOME/.local/bin"
+# Dépôt : celui de ~/Projets s'il est déjà cloné, sinon un clone léger rien que pour le lecteur
+export PDFJS_WEB="$WEB"
+export STYLUS_DEPOT="$HOME/Projets/stylus-magique"
+if [ ! -d "$STYLUS_DEPOT/.git" ]; then
+  STYLUS_DEPOT="$HOME/.local/share/stylus-magique"
+  [ -d "$STYLUS_DEPOT/.git" ] || git clone --quiet --depth 1 --no-checkout "$REPO" "$STYLUS_DEPOT"
+fi
+export SIGNATURES="$HOME/.config/magique-pdfjs/allowed_signers"
+mkdir -p "$HOME/.local/bin" "$(dirname "$SIGNATURES")"
+printf '%s\n' "$CLE" > "$SIGNATURES"
+
+# Le script de mise à jour vient lui aussi d'un commit vérifié
+git -C "$STYLUS_DEPOT" fetch --quiet origin main
+commit=$(git -C "$STYLUS_DEPOT" rev-parse FETCH_HEAD)
+if ! git -C "$STYLUS_DEPOT" -c gpg.ssh.allowedSignersFile="$SIGNATURES" verify-commit "$commit" 2>/dev/null; then
+  echo "$commit n'a pas la signature attendue : rien n'est installé." >&2
+  exit 1
+fi
 MAJ="$HOME/.local/bin/magique-pdfjs-maj"
-cat > "$MAJ" <<EOF
-#!/usr/bin/env bash
-# Met à jour le style Stylus magique du lecteur PDF.js ($WEB)
-set -eu
-WEB="$WEB"
-code=0
-curl -fsSL --max-time 20 "$URL" -o "\$WEB/magique-pdfjs.css.tmp" || code=\$?
-case \$code in
-  0) ;;
-  5|6|7|28|35|52|56) rm -f "\$WEB/magique-pdfjs.css.tmp"; echo "pas de réseau : prochain tour" >&2; exit 0 ;;
-  *) rm -f "\$WEB/magique-pdfjs.css.tmp"; exit "\$code" ;;
-esac
-mv -f "\$WEB/magique-pdfjs.css.tmp" "\$WEB/magique-pdfjs.css"
-if ! grep -q 'magique-pdfjs.css' "\$WEB/viewer.html"; then
-  sed -i '0,/href="viewer.css"[^>]*>/s//&\n    <link rel="stylesheet" href="magique-pdfjs.css" \/>/' "\$WEB/viewer.html"
-fi
-if ! grep -q 'magique-pdfjs.css' "\$WEB/viewer.html"; then
-  sed -i '0,/<\/head>/s//  <link rel="stylesheet" href="magique-pdfjs.css" \/>\n<\/head>/' "\$WEB/viewer.html"
-fi
-EOF
-chmod +x "$MAJ"
+git -C "$STYLUS_DEPOT" show "$commit:pdfjs/magique-pdfjs-maj" > "$MAJ.neuf"
+chmod 755 "$MAJ.neuf"
+mv -f "$MAJ.neuf" "$MAJ"
 "$MAJ"
+
+if ! grep -q 'magique-pdfjs.css' "$WEB/viewer.html"; then
+  sed -i '0,/href="viewer.css"[^>]*>/s//&\n    <link rel="stylesheet" href="magique-pdfjs.css" \/>/' "$WEB/viewer.html"
+fi
+if ! grep -q 'magique-pdfjs.css' "$WEB/viewer.html"; then
+  sed -i '0,/<\/head>/s//  <link rel="stylesheet" href="magique-pdfjs.css" \/>\n<\/head>/' "$WEB/viewer.html"
+fi
 
 # Timer systemd utilisateur : au démarrage de la session, puis toutes les heures
 mkdir -p "$UNIT"
@@ -71,6 +82,7 @@ After=network-online.target
 
 [Service]
 Type=oneshot
+Environment="PDFJS_WEB=$PDFJS_WEB" "STYLUS_DEPOT=$STYLUS_DEPOT" "SIGNATURES=$SIGNATURES"
 ExecStart=$MAJ
 EOF
 

@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Met à jour le style du lecteur PDF depuis GitHub, seulement si le commit porte ma signature.
+# Posé dans ~/.local/bin, lancé toutes les heures par magique-pdfjs-maj.timer.
+set -eu
+WEB=${PDFJS_WEB:-$HOME/pdfjs-custom/content/web}
+DEPOT=${STYLUS_DEPOT:-$HOME/Projets/stylus-magique}
+SIGNATURES=${SIGNATURES:-$HOME/.config/git/allowed_signers}
+
+timeout 20 git -C "$DEPOT" fetch --quiet origin main 2>/dev/null || { echo "pas de réseau : prochain tour" >&2; exit 0; }
+commit=$(git -C "$DEPOT" rev-parse FETCH_HEAD)
+if ! git -C "$DEPOT" -c gpg.ssh.allowedSignersFile="$SIGNATURES" verify-commit "$commit" 2>/dev/null; then
+  echo "$commit n'a pas de signature connue : style pas mis à jour" >&2
+  exit 1
+fi
+neuf=$(mktemp "$WEB/.magique-pdfjs.XXXXXX")
+trap 'rm -f "$neuf"' EXIT
+git -C "$DEPOT" show "$commit:pdfjs/magique-pdfjs.css" > "$neuf"
+[ -s "$neuf" ]
+cmp -s "$neuf" "$WEB/magique-pdfjs.css" && exit 0
+chmod 644 "$neuf"
+mv -f "$neuf" "$WEB/magique-pdfjs.css"

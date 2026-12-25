@@ -45,7 +45,7 @@ The look of my [new-tab page](https://github.com/glime32/nouvel-onglet-cours) on
    curl -fsSL https://raw.githubusercontent.com/glime32/stylus-magique/main/pdfjs/install.sh | bash
    ```
 
-   The script finds the viewer, adds the CSS right after `viewer.css` and installs a systemd timer that updates it every hour. It replaces the stylus-oled PDF theme if it is there.
+   The script finds the viewer, adds the CSS right after `viewer.css` and installs a systemd timer that updates it every hour, only from a commit signed with my key (needs `git`). It replaces the stylus-oled PDF theme if it is there.
 
 ## The look
 
