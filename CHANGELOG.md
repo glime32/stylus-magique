@@ -3,6 +3,11 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus étude 1.3.8 et Stylus téléphone 2.2.6 · Startpage sans « mode anonyme » · 29 décembre 2026
+
+Changé :
+- Startpage : le lien « Consulter en mode anonyme » n'apparaît plus sous les résultats. Sa classe vient d'un relevé de la vraie page du 23 décembre, rubrique web.
+
 ## Stylus étude 1.3.7, Stylus magique 1.2.33 et Stylus téléphone 2.2.5 · cookies d'AliExpress, OpenClassrooms · 26 décembre 2026
 
 Corrigé :
