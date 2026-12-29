@@ -3,6 +3,12 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus étude 1.3.11 et Stylus téléphone 2.2.9 · Startpage, barre du haut opaque · 29 décembre 2026
+
+Corrigé :
+- Page défilée, les résultats se lisaient à travers la barre du haut. Elle a de nouveau un fond noir plein. Le défaut existait déjà en 1.2.9.
+- Fausse page, de 1100 à 1920 px, avec et sans encart, en haut et défilée : la barre est identique au pixel avec et sans les résultats dessous. Pas encore vu sur la vraie page.
+
 ## Stylus étude 1.3.10 et Stylus téléphone 2.2.8 · Startpage avec un encart à droite · 29 décembre 2026
 
 Corrigé, dans une fenêtre d'au moins 1300 px (deux colonnes) :

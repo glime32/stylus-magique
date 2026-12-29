@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus étude
 @namespace      glime32.stylus-etude
-@version        1.3.10
+@version        1.3.11
 @description    Noir OLED au calme pour travailler : texte gris clair, liens lavande, rien ne bouge, images adoucies, sur les mêmes sites que Stylus magique
 @author         glime32
 @license        MIT
@@ -4654,6 +4654,8 @@ section:has(p.MuiTypography-subheading) { background: var(--sm-surface) !importa
 /*@@ etude-startpage @@*/
 @-moz-document domain("startpage.com") {
 :is(header, nav.inline-nav, .header-inner-container, .mobile-nav) { background-color: #000 !important; }
+/* le gabarit vide le fond des conteneurs, avec une règle plus forte : les résultats se lisaient à travers la barre */
+.Layout header:not(#z) { background-color: #000 !important; }
 #search.search-form-form { background-color: var(--sm-champ-fond) !important; border: 2px solid var(--sm-champ-bord) !important; border-radius: 999px !important; }
 #search.search-form-form:focus-within { border-color: var(--sm-champ-actif) !important; }
 #search.search-form-form :is(input, button):not(#z) { background-color: transparent !important; border-color: transparent !important; box-shadow: none !important; }
@@ -4727,7 +4729,7 @@ html:is(:has(#anubis_challenge), :not(:has(body :is(header, nav, main, footer, f
   --sp-cherche: min(630px, 100vw - 2 * var(--sp-bord) - 820px); --sp-droite: calc(var(--sp-bord) + var(--sp-cherche) + 30px); }
 /* en-tête : filtres et onglets sur deux petites lignes à droite de la recherche, plus rien dessous.
    Les filtres partent avec la page, les onglets restent. Menu ouvert, les filtres se cachent. */
-.Layout header { height: 90px !important; padding: 17px var(--sp-bord) 0 !important; border-bottom: 1px solid var(--sm-ligne) !important; }
+.Layout header { z-index: 999 !important; height: 90px !important; padding: 17px var(--sp-bord) 0 !important; border-bottom: 1px solid var(--sm-ligne) !important; }
 .Layout header div:has(+ .search-form) { display: none !important; }
 .Layout header .search-form > div { max-width: var(--sp-cherche) !important; }
 .Layout .inline-nav { position: absolute !important; bottom: 0 !important; left: var(--sp-droite) !important; width: max-content !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
