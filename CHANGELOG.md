@@ -3,6 +3,13 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus étude 1.3.10 et Stylus téléphone 2.2.8 · Startpage avec un encart à droite · 29 décembre 2026
+
+Corrigé, dans une fenêtre d'au moins 1300 px (deux colonnes) :
+- Avec un encart de Wikipédia, le haut de la colonne de gauche restait vide. Les deux premiers résultats s'y mettent de nouveau. Cause : Startpage pose avant les résultats un bloc de vidéo caché, qui prenait une ligne entière sous l'encart.
+- « Voir plus », à cheval sur le bord de l'encart, n'est plus coupé, et « Retours » ne touche plus le cadre.
+- Fausse page, avec et sans encart, avec et sans ligne « Résultats pour … » : 22 contrôles sur 22 (17 avant). 200 résultats ajoutés un à un : 146 ms de calcul, 134 avant. Pas encore vu sur la vraie page.
+
 ## Stylus étude 1.3.9 et Stylus téléphone 2.2.7 · Instagram sans l'onglet Reels · 29 décembre 2026
 
 Changé :
