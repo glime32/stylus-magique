@@ -3,6 +3,11 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus étude 1.3.9 et Stylus téléphone 2.2.7 · Instagram sans l'onglet Reels · 29 décembre 2026
+
+Changé :
+- Instagram : l'onglet Reels du menu n'apparaît plus, et sa place non plus. Un reel reçu en message et les Reels d'un profil s'ouvrent toujours. La structure du menu vient des essais d'instagram-feed-blocker (licence MIT) ; vu sur une fausse page, pas encore sur la vraie.
+
 ## Stylus étude 1.3.8 et Stylus téléphone 2.2.6 · Startpage sans « mode anonyme » · 29 décembre 2026
 
 Changé :

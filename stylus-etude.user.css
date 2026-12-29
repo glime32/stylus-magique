@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus étude
 @namespace      glime32.stylus-etude
-@version        1.3.8
+@version        1.3.9
 @description    Noir OLED au calme pour travailler : texte gris clair, liens lavande, rien ne bouge, images adoucies, sur les mêmes sites que Stylus magique
 @author         glime32
 @license        MIT
@@ -4523,6 +4523,12 @@ html, body { background-color: #000 !important; }
 }
 }
 
+/*@@ etude-instagram @@*/
+@-moz-document domain("instagram.com") {
+/* onglet Reels du menu ; un reel reçu et les Reels d'un profil restent */
+a[href="/reels/"], div:has(> span > div > a[href="/reels/"]) { display: none !important; }
+}
+
 /*@@ etude-youtube @@*/
 @-moz-document domain("youtube.com") {
 ytd-watch-flexy #related,
@@ -4589,7 +4595,7 @@ div.body { font-size: 110% !important; }
 }
 
 /*@@ etude-amazon @@*/
-/* AZ1a. Amazon n'a pas de mode sombre : Helium assombrit la page lui-même (enable-force-dark), le style ne fait que réparer ce que
+/* Amazon n'a pas de mode sombre : Helium assombrit la page lui-même (enable-force-dark), le style ne fait que réparer ce que
    ce fond abîme. etude.py retire Amazon de tous les blocs venus de Magique, qui effaçaient la loupe, les flèches et des filtres. */
 @-moz-document domain("amazon.fr"), domain("amazon.com") {
 :root { color-scheme: light !important; }
@@ -4660,7 +4666,7 @@ section:has(p.MuiTypography-subheading) { background: var(--sm-surface) !importa
 /* sans logos Startpage (la place reste, la recherche ne bouge pas) ni icône cadeau devant « Achats » */
 form[aria-label^="Startpage home page"] { visibility: hidden !important; }
 .categories > [class*="vertical-link"] :is(svg, img) { display: none !important; }
-/* « Consulter en mode anonyme » sous chaque résultat (sa demande du 29/12) */
+/* « Consulter en mode anonyme » sous chaque résultat */
 [class*="anonymous-view"]:not(#z) { display: none !important; }
 
 /* écran « Vérification de votre demande » (anti-robot Anubis) : noir, sans logo */
@@ -4673,7 +4679,7 @@ html:has(#anubis_challenge) .sp-wrap > #progress:not(#z) {
 html:has(#anubis_challenge) .bar-inner:not(#z) { background: var(--sm-accent) !important; }
 }
 
-/* squelette gris de la page de résultats (SQ1a) : pendant la vérification, puis jusqu'au premier vrai contenu. Un script ou un
+/* squelette gris de la page de résultats : pendant la vérification, puis jusqu'au premier vrai contenu. Un script ou un
    bloc vide au début de la page ne compte pas : l'écran repassait au noir. Il s'efface seul au bout de 15 s, au cas où la
    page ne contiendrait qu'un message sans aucune de ces balises. */
 @-moz-document regexp("https://(www\\.)?startpage\\.com/(sp|do)/[a-z]*search.*") {
@@ -4713,13 +4719,13 @@ html:is(:has(#anubis_challenge), :not(:has(body :is(header, nav, main, footer, f
 }
 }
 
-/* deux colonnes (SDR1a), d'après la structure relevée le 23/12. Fenêtre large seulement : le téléphone et les demi-écrans gardent
+/* deux colonnes, d'après la structure de la page. Fenêtre large seulement : le téléphone et les demi-écrans gardent
    la page d'origine. Tout s'aligne sur --sp-bord ; les classes « css-… » changent à chaque version du site, jamais citées ici. */
 @-moz-document regexp("https://(www\\.)?startpage\\.com/(sp|do)/[a-z]*search.*") {
 @media (min-width: 1300px) {
 :root { --sp-bord: max(24px, (100vw - 1480px) / 2); --sp-col: calc((100vw - 2 * var(--sp-bord) - 60px) / 2);
   --sp-cherche: min(630px, 100vw - 2 * var(--sp-bord) - 820px); --sp-droite: calc(var(--sp-bord) + var(--sp-cherche) + 30px); }
-/* en-tête (sa demande du 23/12) : filtres et onglets sur deux petites lignes à droite de la recherche, plus rien dessous.
+/* en-tête : filtres et onglets sur deux petites lignes à droite de la recherche, plus rien dessous.
    Les filtres partent avec la page, les onglets restent. Menu ouvert, les filtres se cachent. */
 .Layout header { height: 90px !important; padding: 17px var(--sp-bord) 0 !important; border-bottom: 1px solid var(--sm-ligne) !important; }
 .Layout header div:has(+ .search-form) { display: none !important; }
@@ -4767,7 +4773,7 @@ html:is(:has(#anubis_challenge), :not(:has(body :is(header, nav, main, footer, f
 }
 }
 
-/* onglet actif (SH5a) : Startpage ne le marque que par un texte en gras, sans classe ni attribut, et l'adresse n'a souvent pas la
+/* onglet actif : Startpage ne le marque que par un texte en gras, sans classe ni attribut, et l'adresse n'a souvent pas la
    rubrique. Un « 0 » gras est plus large : on compare celui de l'étiquette à un « 0 » maigre de la même police. Sans écart, rien
    n'est souligné, jamais le mauvais onglet. « Achats » est toujours en gras : pas dans la liste. */
 @-moz-document domain("startpage.com") {
