@@ -15,6 +15,8 @@ Le style de ma page [Nouvel onglet](https://github.com/glime32/nouvel-onglet-cou
 
 ## Installer
 
+**Télécharger :** [dernière version](https://github.com/glime32/stylus-magique/releases/latest), prêt à servir.
+
 1. Les polices. Beaucoup de sites bloquent les polices chargées par un style, alors elles s'installent sur le PC :
 
    ```bash

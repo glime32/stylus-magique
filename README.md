@@ -15,6 +15,8 @@ The look of my [new-tab page](https://github.com/glime32/nouvel-onglet-cours) on
 
 ## Install
 
+**Download:** [latest release](https://github.com/glime32/stylus-magique/releases/latest), ready to use.
+
 1. The fonts. Many sites block fonts loaded by a userstyle, so they are installed on the system:
 
    ```bash
