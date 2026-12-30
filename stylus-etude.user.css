@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus étude
 @namespace      glime32.stylus-etude
-@version        1.3.12
+@version        1.3.13
 @description    Noir OLED au calme pour travailler : texte gris clair, liens lavande, rien ne bouge, images adoucies, sur les mêmes sites que Stylus magique
 @author         glime32
 @license        MIT
@@ -90,6 +90,9 @@ html:has(> body > pre:first-child[style]) > body > pre { color: var(--sm-texte) 
 html:root{color-scheme:dark!important;filter:none!important;background:#000!important}
 html:root :is(video,canvas,iframe,svg image,embed,object,[style*="background-image"],[style*="background-image"] *):not(#z#z){filter:none!important}
 html body{background:#000!important;color:var(--sm-texte)!important}
+body{color-scheme:light!important}
+body :is(img,svg,picture,video,canvas,iframe,embed,object,input,select,textarea,button),body *::before,body *::after{color-scheme:dark!important}
+body>*::before,body>*::after{color-scheme:light!important}
 [role=progressbar]{--sm-barre:1}
 :is([class*=progress i],[class*=milestone i],[class*=tracker i],[class*=stepper i],[class*=timeline i],[class*=meter i]){--sm-suivi:1}
 @container not style(--sm-barre:1){body :not(img,video,canvas,svg,svg *,picture,iframe,embed,object,[style*="background-image"],[role=img],[role=progressbar],progress,meter,:is([class*=progress i],[class*=milestone i],[class*=tracker i],[class*=stepper i],[class*=timeline i],[class*=meter i]):is(:empty,:has(> *):not(:has(> :not(:empty)))),:empty){background-color:transparent!important;border-color:var(--sm-ligne)!important;box-shadow:none!important}}
@@ -4610,7 +4613,7 @@ div.body { font-size: 110% !important; }
 .theming-card-background:hover { filter: none; }
 [class*="theming-background-override"] { background-color: transparent !important; }
 /* boutons jaunes et orange, badge vert de réduction : le fond forcé d'Helium y retournait le texte noir en blanc (1,4 de contraste) */
-:is([class*="a-button-primary"], [class*="a-button-oneclick"], [class*="a-button-buybox"], [class*="a-button-preorder"], .nav-action-button, [id^="greenBadge"]) {
+:is([class*="a-button-primary"], [class*="a-button-oneclick"], [class*="a-button-buybox"], [class*="a-button-preorder"], [class*="nav-action-"], [id^="greenBadge"]) {
   color-scheme: only light !important;
 }
 }

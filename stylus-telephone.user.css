@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus téléphone
 @namespace      glime32.stylus-telephone
-@version        2.2.10
+@version        2.2.11
 @description    Stylus étude pour le Galaxy A54 (Titanium) : à installer seul, sans Magique ni Étude
 @author         glime32
 @license        MIT
@@ -127,6 +127,9 @@ html:has(> body > pre:first-child[style]) > body > pre { color: var(--sm-texte) 
 html:root{color-scheme:dark!important;filter:none!important;background:#000!important}
 html:root :is(video,canvas,iframe,svg image,embed,object,[style*="background-image"],[style*="background-image"] *):not(#z#z){filter:none!important}
 html body{background:#000!important;color:var(--sm-texte)!important}
+body{color-scheme:light!important}
+body :is(img,svg,picture,video,canvas,iframe,embed,object,input,select,textarea,button),body *::before,body *::after{color-scheme:dark!important}
+body>*::before,body>*::after{color-scheme:light!important}
 [role=progressbar]{--sm-barre:1}
 :is([class*=progress i],[class*=milestone i],[class*=tracker i],[class*=stepper i],[class*=timeline i],[class*=meter i]){--sm-suivi:1}
 @container not style(--sm-barre:1){body :not(img,video,canvas,svg,svg *,picture,iframe,embed,object,[style*="background-image"],[role=img],[role=progressbar],progress,meter,:is([class*=progress i],[class*=milestone i],[class*=tracker i],[class*=stepper i],[class*=timeline i],[class*=meter i]):is(:empty,:has(> *):not(:has(> :not(:empty)))),:empty){background-color:transparent!important;border-color:var(--sm-ligne)!important;box-shadow:none!important}}

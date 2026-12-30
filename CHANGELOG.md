@@ -3,6 +3,17 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus étude 1.3.13, Stylus magique 1.2.34 et Stylus téléphone 2.2.11 · voiles blancs au chargement · 30 décembre 2026
+
+Corrigé :
+- Sites sans mode sombre : un voile de chargement en dégradé, un fond posé en `::before` ou une zone nommée « progress » restaient blancs, car le style, en déclarant la page sombre, coupe le fond sombre forcé d'Helium. Ce que le style ne repeint pas lui est rendu. Pages piégées fabriquées : 5,0 s de blanc avant, 1,0 s après.
+- Université de Montpellier : le panneau des cookies n'est plus blanc.
+- Amazon, menu « Compte et listes » : « Identifiez-vous » était écrit en blanc sur jaune. Il est en noir. Étude sur PC seulement.
+
+Reste blanc : un voile dessiné en SVG, et une page dont le script impose le blanc à la balise `html`. Sans fond forcé, par exemple sur un téléphone où il est éteint, les voiles ne changent pas.
+
+Nouveau : `tools/flash.py` filme l'ouverture des pages sur un écran invisible, `tools/avant-apres.py` compare une page avant et après un morceau de CSS. `tools/contraste.py` ne compte plus comme illisibles les textes des sites qui refusent les styles ajoutés.
+
 ## Stylus étude 1.3.12 et Stylus téléphone 2.2.10 · Startpage, encart déplié · 30 décembre 2026
 
 Corrigé, dans une fenêtre d'au moins 1300 px (deux colonnes) :

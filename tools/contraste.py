@@ -59,6 +59,7 @@ try:
     time.sleep(9)  # uBlock recharge les onglets d'un profil neuf
     w = h.onglet()
     w.appel("Page.enable")
+    w.appel("Page.setBypassCSP", enabled=True)  # un site qui refuse notre style faisait compter tous ses textes à 1,00
     w.appel("Network.enable")
     w.appel("Network.emulateNetworkConditions", offline=False, latency=0, downloadThroughput=1_000_000, uploadThroughput=200_000)
     if a.sans_images:

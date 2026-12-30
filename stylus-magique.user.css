@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus magique
 @namespace      glime32.stylus-magique
-@version        1.2.33
+@version        1.2.34
 @description    Noir OLED, violet et bleu, titres en Gloock : le style du Nouvel onglet sur plus de 250 sites
 @author         glime32
 @license        MIT
@@ -126,6 +126,11 @@ html:has(> body > pre:first-child[style]) > body > pre { color: var(--sm-texte) 
 html:root{color-scheme:dark!important;filter:none!important;background:#000!important}
 html:root :is(img,video,picture,canvas,iframe,svg image,embed,object,[style*="background-image"],[style*="background-image"] *):not(#z#z){filter:none!important}
 html body{background:#000!important;color:var(--sm-texte)!important}
+/* Se dire sombre coupe le fond forcé d'Helium : tout ce que ce bloc ne repeint pas (dégradé, voile de chargement) restait blanc.
+   Le corps se dit donc clair, sauf images, cadres, champs, et les petits dessins en ::before / ::after. */
+body{color-scheme:light!important}
+body :is(img,svg,picture,video,canvas,iframe,embed,object,input,select,textarea,button),body *::before,body *::after{color-scheme:dark!important}
+body>*::before,body>*::after{color-scheme:light!important}
 /* « dans une barre », « dans un bouton » : une variable héritée. Avec un sélecteur du genre `[class*=x] *`, chaque changement
    de classe faisait recalculer toute la page. */
 [role=progressbar]{--sm-barre:1}
