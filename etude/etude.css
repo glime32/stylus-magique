@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus étude
 @namespace      glime32.stylus-etude
-@version        1.3.11
+@version        1.3.12
 @description    Noir OLED au calme pour travailler : texte gris clair, liens lavande, rien ne bouge, images adoucies, sur les mêmes sites que Stylus magique
 @author         glime32
 @license        MIT
@@ -343,8 +343,11 @@ html:is(:has(#anubis_challenge), :not(:has(body :is(header, nav, main, footer, f
      Startpage prend une ligne : placé après la fiche, il laissait une case vide à gauche. */
   & .w-gl > * { order: 1; min-width: 0 !important; max-width: 100% !important; }
   & .w-gl ~ * { order: 2; }
+  /* encart déplié, plus long que tous les résultats : la place qui manque sous le dernier. --sp-rangs et --sp-reste viennent
+     de l'extension qui pose ce style ; sans elle, l'encart prend deux lignes. */
+  & .w-gl::after { content: "" !important; display: block !important; order: 1; height: var(--sp-reste, 0px) !important; }
   & .w-gl > .w-gl-attribution { grid-area: 1 / 1 / 2 / -1 !important; margin: 0 !important; }
-  & > section + section { grid-area: auto / 2 / span 2 / 3 !important; width: auto !important; max-width: none !important; padding: 12px 0 !important; margin: 0 !important; }
+  & > section + section { grid-area: auto / 2 / span var(--sp-rangs, 2) / 3 !important; width: auto !important; max-width: none !important; padding: 12px 0 !important; margin: 0 !important; }
   & > section + section:not(:has(a, p, img, h2, h3)) { display: none !important; }
   /* résultat caché du site : il garde sa place invisible sans prendre une case */
   & .result.h { position: absolute !important; }

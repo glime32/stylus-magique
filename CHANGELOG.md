@@ -3,6 +3,13 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus étude 1.3.12 et Stylus téléphone 2.2.10 · Startpage, encart déplié · 30 décembre 2026
+
+Corrigé, dans une fenêtre d'au moins 1300 px (deux colonnes) :
+- Encart de droite déplié par « Voir plus » : les résultats de gauche ne s'écartent plus. Ils restent serrés, plié, déplié, puis replié. Les suivants reprennent à deux colonnes sous l'encart.
+- Il faut pour ça un petit script qui mesure l'encart. L'extension qui pose Étude dans Helium l'a. Dans Stylus seul, rien ne change : l'encart prend deux lignes, et déplié il écarte toujours les résultats.
+- Fausse page : 16 contrôles sur 16 (7 avant), encart court, long, déplié, replié, absent, et avec quatre images au-dessus. 12 ms pour déplier. Pas encore vu sur la vraie page.
+
 ## Stylus étude 1.3.11 et Stylus téléphone 2.2.9 · Startpage, barre du haut opaque · 29 décembre 2026
 
 Corrigé :
