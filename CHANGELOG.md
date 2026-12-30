@@ -3,6 +3,14 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus étude 1.3.14, Stylus magique 1.2.35 et Stylus téléphone 2.2.12 · Les pages ne se recalculent plus en boucle · 30 décembre 2026
+
+Corrigé :
+- Deux règles valables sur tous les sites portaient un `:has()` sur `html` : celle qui met en noir une image, une vidéo ou un texte ouverts seuls, et, dans Étude et téléphone, celle du fond noir avant le premier contenu. Chaque élément ajouté dans `body` refaisait le style de toute la page. La première ne regarde plus que les pages sans `lang`, `class`, `id` ni `dir` sur `html`, comme celles du navigateur ; la seconde passe par `body`.
+- Mesuré dans un Helium jetable, sans compte, trois ouvertures de chaque côté, version 1.3.13 puis 1.3.14. Recherche Amazon : 10,3 s de calcul de style à l'ouverture, puis 1,9 s ; travail total du processeur, moins 59 %. Accueil d'Amazon : 3,0 s puis 1,2 s, moins 38 %. Page d'une vidéo YouTube : 2,2 s puis 0,8 s de style, sans gain net sur le total. Moodle, Discord et Snapchat, pages publiques : rien de mesurable.
+- Même aspect : page qui tarde (quatre cas), image, vidéo et texte seuls restent noirs, et `tools/flash.py --pieges` donne le même résultat avant et après. Pas mesuré dans Stylus ni sur le téléphone.
+- Limite : un site dont la balise `html` n'a aucun de ces quatre attributs garde l'ancien coût pour la première règle.
+
 ## Stylus étude 1.3.13, Stylus magique 1.2.34 et Stylus téléphone 2.2.11 · voiles blancs au chargement · 30 décembre 2026
 
 Corrigé :

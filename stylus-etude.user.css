@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus étude
 @namespace      glime32.stylus-etude
-@version        1.3.13
+@version        1.3.14
 @description    Noir OLED au calme pour travailler : texte gris clair, liens lavande, rien ne bouge, images adoucies, sur les mêmes sites que Stylus magique
 @author         glime32
 @license        MIT
@@ -74,15 +74,15 @@ bit-notification-bar-root { position: fixed !important; top: 0 !important; right
 }
 
 @-moz-document regexp("(?!https?://proseconsult\\.umontpellier\\.fr/)(https?|file):.*") {
-html:has(> body > img:only-child),
-html:has(> body > img:only-child) > body,
-html:has(> body > video:only-child),
-html:has(> body > video:only-child) > body,
-html:has(> body > pre:first-child[style]),
-html:has(> body > pre:first-child[style]) > body {
+html:not([lang], [class], [id], [dir]):has(> body > img:only-child),
+html:not([lang], [class], [id], [dir]):has(> body > img:only-child) > body,
+html:not([lang], [class], [id], [dir]):has(> body > video:only-child),
+html:not([lang], [class], [id], [dir]):has(> body > video:only-child) > body,
+html:not([lang], [class], [id], [dir]):has(> body > pre:first-child[style]),
+html:not([lang], [class], [id], [dir]):has(> body > pre:first-child[style]) > body {
   background: #000 !important;
 }
-html:has(> body > pre:first-child[style]) > body > pre { color: var(--sm-texte) !important; }
+html:not([lang], [class], [id], [dir]):has(> body > pre:first-child[style]) > body > pre { color: var(--sm-texte) !important; }
 }
 
 /*@@ sites sans mode sombre @@*/
@@ -4502,9 +4502,10 @@ html, body { background-color: #000 !important; }
 }
 
 /*@@ etude-anti-flash @@*/
-/* tant que la page n'a encore rien dans body, le fond reste noir au lieu du blanc par défaut */
+/* tant que la page n'a encore rien dans body, le fond reste noir au lieu du blanc par défaut. Pas de :has() sur :root :
+   chaque ajout dans body recalculait toute la page. L'ombre couvre un html au fond blanc. */
 @-moz-document url-prefix("http"), url-prefix("file:") {
-:root:not(:has(> body > *)) { background-color: #000 !important; }
+body:not(:has(> *)) { background-color: #000 !important; box-shadow: 0 0 0 100vmax #000 !important; }
 }
 
 /*@@ etude-images @@*/

@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus magique
 @namespace      glime32.stylus-magique
-@version        1.2.34
+@version        1.2.35
 @description    Noir OLED, violet et bleu, titres en Gloock : le style du Nouvel onglet sur plus de 250 sites
 @author         glime32
 @license        MIT
@@ -85,17 +85,19 @@ bit-notification-bar-root { position: fixed !important; top: 0 !important; right
 }
 
 /* Pages brutes du navigateur (image seule, vidéo seule, fichier texte) en noir.
+   Ces pages n'ont ni lang, ni class, ni id, ni dir sur html. Presque tous les sites en ont un : le navigateur s'arrête là, sans
+   lire le :has(), qui refaisait le style de toute la page à chaque ajout dans body.
    Pas sur Prose : ces :has() sur html ralentissent les recalculs qu'ADE force en dessinant le planning. */
 @-moz-document regexp("(?!https?://proseconsult\\.umontpellier\\.fr/)(https?|file):.*") {
-html:has(> body > img:only-child),
-html:has(> body > img:only-child) > body,
-html:has(> body > video:only-child),
-html:has(> body > video:only-child) > body,
-html:has(> body > pre:first-child[style]),
-html:has(> body > pre:first-child[style]) > body {
+html:not([lang], [class], [id], [dir]):has(> body > img:only-child),
+html:not([lang], [class], [id], [dir]):has(> body > img:only-child) > body,
+html:not([lang], [class], [id], [dir]):has(> body > video:only-child),
+html:not([lang], [class], [id], [dir]):has(> body > video:only-child) > body,
+html:not([lang], [class], [id], [dir]):has(> body > pre:first-child[style]),
+html:not([lang], [class], [id], [dir]):has(> body > pre:first-child[style]) > body {
   background: #000 !important;
 }
-html:has(> body > pre:first-child[style]) > body > pre { color: var(--sm-texte) !important; }
+html:not([lang], [class], [id], [dir]):has(> body > pre:first-child[style]) > body > pre { color: var(--sm-texte) !important; }
 }
 
 /*@@ sites sans mode sombre @@*/
