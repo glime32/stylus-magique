@@ -3,6 +3,13 @@
 Stylus n'installe une mise à jour que si le numéro `@version` change. Il monte à chaque modification :
 le dernier chiffre pour une correction, celui du milieu pour une nouveauté.
 
+## Stylus étude 1.3.15 · Startpage, une seule colonne · 1er janvier 2027
+
+Changé, dans une fenêtre d'au moins 1300 px :
+- Les résultats se lisent de haut en bas, sur une seule colonne, la fiche à droite.
+- Plus de rond, d'adresse longue ni de « Résultats Google » ; deux lignes de texte par résultat.
+- Les onglets Nouvelles, Achats et Cartes sont cachés. Les filtres reviennent quand la souris passe en haut.
+
 ## Stylus étude 1.3.14, Stylus magique 1.2.35 et Stylus téléphone 2.2.12 · Les pages ne se recalculent plus en boucle · 30 décembre 2026
 
 Corrigé :

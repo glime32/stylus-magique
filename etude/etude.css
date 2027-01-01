@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Stylus étude
 @namespace      glime32.stylus-etude
-@version        1.3.14
+@version        1.3.15
 @description    Noir OLED au calme pour travailler : texte gris clair, liens lavande, rien ne bouge, images adoucies, sur les mêmes sites que Stylus magique
 @author         glime32
 @license        MIT
@@ -301,11 +301,11 @@ html:is(:has(#anubis_challenge), :not(:has(body :is(header, nav, main, footer, f
 }
 }
 
-/* deux colonnes, d'après la structure de la page. Fenêtre large seulement : le téléphone et les demi-écrans gardent
+/* une colonne, la fiche à droite (SPL1a), d'après la structure de la page. Fenêtre large seulement : le téléphone et les demi-écrans gardent
    la page d'origine. Tout s'aligne sur --sp-bord ; les classes « css-… » changent à chaque version du site, jamais citées ici. */
 @-moz-document regexp("https://(www\\.)?startpage\\.com/(sp|do)/[a-z]*search.*") {
 @media (min-width: 1300px) {
-:root { --sp-bord: max(24px, (100vw - 1480px) / 2); --sp-col: calc((100vw - 2 * var(--sp-bord) - 60px) / 2);
+:root { --sp-bord: max(24px, (100vw - 1480px) / 2);
   --sp-cherche: min(630px, 100vw - 2 * var(--sp-bord) - 820px); --sp-droite: calc(var(--sp-bord) + var(--sp-cherche) + 30px); }
 /* en-tête : filtres et onglets sur deux petites lignes à droite de la recherche, plus rien dessous.
    Les filtres partent avec la page, les onglets restent. Menu ouvert, les filtres se cachent. */
@@ -316,7 +316,7 @@ html:is(:has(#anubis_challenge), :not(:has(body :is(header, nav, main, footer, f
 .Layout .header-nav-item-button { padding-inline: 0 !important; margin-right: 26px !important; }
 .Layout .header-nav-item-text { font-size: 15px !important; }
 .Layout .shopping-gift { display: none !important; }
-.Layout .vertical-link-shopping .header-nav-item { padding-left: 0 !important; }
+.Layout .categories > :is(.vertical-link-shopping, .vertical-link-maps, .vertical-link-news) { display: none !important; }
 .Layout header ~ nav { padding: 100px 0 0 !important; }
 .Layout header ~ nav > div { margin: 0 !important; padding: 0 !important; }
 .Layout header ~ nav form { position: absolute !important; z-index: 1000 !important; top: 8px !important; left: var(--sp-droite) !important; width: max-content !important; }
@@ -324,39 +324,42 @@ html:is(:has(#anubis_challenge), :not(:has(body :is(header, nav, main, footer, f
 .Layout header ~ nav form > div > div { margin-right: 0 !important; }
 .Layout header ~ nav form .dropdown-button:not(#z) { background-color: transparent !important; padding-inline: 0 !important; margin-right: 0 !important; }
 .Layout header ~ nav form .dropdown-button * { background-color: transparent !important; }
+/* filtres : seulement souris en haut */
+.Layout header ~ nav form { opacity: 0 !important; }
+.Layout:has(header:hover, header ~ nav form:is(:hover, :focus-within)) header ~ nav form { opacity: 1 !important; }
 .Layout header:has(.hamburger-button:focus, .hamburger-button ~ div :is(a, form *):focus) ~ nav form { visibility: hidden !important; }
 
-/* résultats : de gauche à droite, ligne par ligne ; la fiche prend le haut de la colonne de droite */
+/* résultats : une colonne de haut en bas, la fiche à droite */
 /* `:has()` seulement sur main, sans rien derrière : « main:has(.w-gl) > … > * » faisait recalculer toute la page à chaque
    vignette ajoutée dans Images (24/12, page noire). Le reste lit --sp-grille. */
 .Layout main:has(> section > .w-gl) {
   --sp-grille: 1;
-  display: grid !important; grid-template-columns: var(--sp-col) var(--sp-col) !important; column-gap: 60px !important; align-items: start !important;
-  grid-auto-flow: row dense !important;
+  display: grid !important; grid-template-columns: minmax(0, 720px) 1fr !important; column-gap: 60px !important; align-items: start !important;
   padding-inline: var(--sp-bord) !important;
 }
 @container style(--sp-grille: 1) {
 .Layout.Layout main {
   & > section:first-of-type, & .w-gl { display: contents !important; }
-  & > section:first-of-type > * { grid-column: 1 / -1 !important; min-width: 0 !important; }
+  & > section:first-of-type > * { grid-column: 1 !important; min-width: 0 !important; }
   & > section:first-of-type > :not(.w-gl):not(:has(a, button, p, img, iframe, h2, h3)) { display: none !important; }
-  /* ce qui précède les résultats (0), la fiche (0), les résultats (1), les numéros de page (2). Un bloc de vidéo caché de
-     Startpage prend une ligne : placé après la fiche, il laissait une case vide à gauche. */
-  & .w-gl > * { order: 1; min-width: 0 !important; max-width: 100% !important; }
-  & .w-gl ~ * { order: 2; }
-  /* encart déplié, plus long que tous les résultats : la place qui manque sous le dernier. --sp-rangs et --sp-reste viennent
-     de l'extension qui pose ce style ; sans elle, l'encart prend deux lignes. */
-  & .w-gl::after { content: "" !important; display: block !important; order: 1; height: var(--sp-reste, 0px) !important; }
-  & .w-gl > .w-gl-attribution { grid-area: 1 / 1 / 2 / -1 !important; margin: 0 !important; }
-  & > section + section { grid-area: auto / 2 / span var(--sp-rangs, 2) / 3 !important; width: auto !important; max-width: none !important; padding: 12px 0 !important; margin: 0 !important; }
+  & .w-gl > * { grid-column: 1 !important; min-width: 0 !important; max-width: 100% !important; }
+  /* beaucoup de lignes vides : une fiche plus haute que les résultats ne les écarte pas */
+  & > section + section { grid-area: 1 / 2 / span 200 !important; justify-self: end !important; width: 100% !important; max-width: 460px !important; padding: 12px 0 !important; margin: 0 !important; }
   & > section + section:not(:has(a, p, img, h2, h3)) { display: none !important; }
+  /* ni rond, ni adresse longue, ni « Résultats Google », deux lignes de texte */
+  & .result .upper > a, & .result .upper a:has(.structured-link-text), & .w-gl-attribution { display: none !important; }
+  & .result .upper { min-height: 0 !important; }
+  & .result .wgl-site-title { font-size: 14px !important; }
+  & .result .wgl-site-title, & .result .wgl-site-title * { color: var(--sm-pale) !important; }
+  & .result { padding-block: 15px !important; }
+  & section:first-of-type .result > p { display: -webkit-box !important; -webkit-box-orient: vertical !important; -webkit-line-clamp: 2 !important; overflow: hidden !important; }
   /* résultat caché du site : il garde sa place invisible sans prendre une case */
   & .result.h { position: absolute !important; }
   & .w-gl > .result { overflow: hidden !important; }
   /* encart de Wikipédia : « Voir plus » est à cheval sur son bord, il lui faut de la place dessous */
   & > section + section .result:has(> .see-more-container) { overflow: visible !important; margin-bottom: 36px !important; }
-  & .result .wgl-title { margin-block: 6px 4px !important; }
-  & .result > p { font-size: 16px !important; line-height: 1.5 !important; }
+  & .result .wgl-title { margin-block: 3px 5px !important; font-size: 21px !important; line-height: 1.25 !important; }
+  & section:first-of-type .result > p { font-size: 16px !important; line-height: 1.5 !important; }
   /* numéros de page au milieu, plus décalés vers la droite */
   & > section:first-of-type > :has(> nav) { justify-self: center !important; margin: 36px 0 !important; }
 }
